@@ -26,6 +26,7 @@ Status "agendável" significa que o repositório traz o .bat de agendamento. Nã
 
 | Robô | O que faz | Entrada → saída | Como roda | Status |
 |---|---|---|---|---|
+| **Vistoria** (`robos/vistoria/`) | Varre uma pasta de planilhas: atualização, erros, bugs e sugestões de layout | Pasta de planilhas → .html + .xlsx | `vistoria.bat` ou `python vistoria.py --pasta <pasta>` | Pronto (21/10) |
 | **Robô de KPIs** (`robos/kpis/`) | Calcula os KPIs das 13 planilhas, com validação e inconsistências | 13 planilhas → .xlsx + .html em saida/kpis/relatorios | `rodar_robo.bat` ou `python robo_kpis.py --entrada <pasta>` | Pronto (último relatório 20/10) |
 
 ## Exx (pipeline Python do dashboard estático)
