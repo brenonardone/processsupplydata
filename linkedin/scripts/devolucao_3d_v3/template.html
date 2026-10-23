@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fluxo de Devoluções</title>
+<style>
+/*FONTS*/
+/* Simulação 3D do fluxo de devoluções · mesma linguagem do Galpão 3D */
+:root{
+  --bg:#F5F2F0; --surface:#FFFFFF; --ink:#221A16; --ink-soft:#6B5F58; --ink-mute:#A3978F;
+  --line:#E0DCD9; --line-strong:#C9C1BC;
+  --acc:#F97316; --acc-hi:#FB923C; --rack:#6D28D9; --rack-deep:#3B0764;
+  --floor:#FBF9F8; --zone:#EFEAE7; --wood:#B08A5A;
+  --grad-card:linear-gradient(135deg,#FB923C 0%,#F97316 35%,#9333EA 70%,#6D28D9 100%);
+  --grad-bar:linear-gradient(90deg,#FB923C,#F97316,#6D28D9);
+  --shadow:0 1px 2px rgba(34,26,22,.05),0 8px 24px -12px rgba(34,26,22,.18);
+  --display:"Oswald","Arial Narrow",sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--body)}
+#cena{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#cena.drag{cursor:grabbing}
+.hud{position:fixed;pointer-events:none;z-index:2}
+.hud *{pointer-events:auto}
+.topo{top:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;pointer-events:none}
+.titulo{max-width:600px;pointer-events:none}
+.eyebrow{font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(24px,4vw,38px);margin:4px 0 0;line-height:1.05}
+.leg{font-family:var(--body);font-size:14px;color:var(--ink-soft);margin:6px 0 0;min-height:2.6em;line-height:1.35}
+.leg b{color:var(--ink)}
+.kpis{display:flex;flex-direction:column;gap:8px;width:236px}
+.kp{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
+.kp .lb{font-family:var(--mono);font-weight:700;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.kp .v{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.05;font-variant-numeric:tabular-nums}
+.kp .s{font-size:11.5px;color:var(--ink-soft)}
+.kp.final{background:var(--grad-card);border-color:transparent}
+.kp.final .lb,.kp.final .v,.kp.final .s{color:#fff}
+.kp.acc .v{color:var(--acc)}
+.bar{height:6px;border-radius:3px;background:var(--zone);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--grad-bar);border-radius:3px}
+.base{left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:var(--shadow)}
+.btn{font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--acc)}
+.btn[aria-pressed="true"]{background:var(--rack);border-color:var(--rack);color:#fff}
+.btn.ic{width:34px;padding:7px 0;text-align:center}
+.fases{display:flex;gap:4px;flex-wrap:wrap}
+.fase{font-family:var(--mono);font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:none;border:none;border-bottom:3px solid transparent;color:var(--ink-mute);padding:6px 8px;cursor:pointer}
+.fase.on{color:var(--ink);border-bottom-color:var(--acc)}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--acc)}
+.tempo{font-family:var(--mono);font-weight:700;font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums;width:44px;text-align:right}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--ink-soft);pointer-events:none}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.dica{font-family:var(--mono);font-size:10.5px;color:var(--ink-mute)}
+#tip{position:fixed;z-index:5;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;line-height:1.45;padding:8px 10px;border-radius:8px;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s;max-width:300px}
+#tip.on{opacity:1}
+#erro{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:15px;color:var(--ink-soft)}
+body.limpo .hud{display:none}
+body.rec .eyebrow,body.rec h1,body.rec .ctrl,body.rec .dica{display:none}
+body.rec .leg{margin-top:0;font-size:25px;max-width:900px}
+body.rec .kpis{width:310px;gap:10px}
+body.rec .kp .lb{font-size:13px} body.rec .kp .v{font-size:36px} body.rec .kp .s{font-size:15px}
+body.rec .legenda{font-size:16px} body.rec .sw{width:14px;height:14px}
+@media (max-width:760px){
+  .topo{flex-direction:column}
+  .kpis{flex-direction:row;width:100%;overflow-x:auto}
+  .topo{top:10px;left:10px;right:10px;gap:8px}
+  h1{font-size:22px} .eyebrow{font-size:9px}
+  .kpis{gap:6px}
+  .kp{min-width:118px;padding:7px 10px;border-radius:12px}
+  .kp .v{font-size:19px} .kp .s{display:none} .kp .lb{font-size:8.5px}
+  .base{left:10px;right:10px;bottom:10px}
+  .ctrl{gap:6px;padding:6px 8px}
+  .fases{flex-wrap:nowrap;overflow-x:auto;width:100%;order:5}
+  .legenda,.dica{display:none}
+  .leg{font-size:12.5px;min-height:0}
+}
+</style>
+</head>
+<body>
+<canvas id="cena" aria-label="Simulação 3D do fluxo de devoluções: doca, conferência, triagem, inspeção e destino"></canvas>
+<div id="erro">Este navegador não conseguiu abrir o 3D (WebGL desligado). Abra no Chrome, Edge ou Safari atualizados.</div>
+
+<div class="hud topo">
+  <div class="titulo">
+    <div class="eyebrow">CD Aurora · logística reversa · simulação 3D</div>
+    <h1>Fluxo de devoluções</h1>
+    <p class="leg" id="leg"></p>
+  </div>
+  <div class="kpis">
+    <div class="kp"><div class="lb">Registros conferidos</div><div class="v" id="k-reg">0</div><div class="s">1 palete na cena = 10 registros</div></div>
+    <div class="kp"><div class="lb">Unidades devolvidas</div><div class="v" id="k-un">0</div><div class="s">50 dias · 01/09 a 20/10</div></div>
+    <div class="kp acc"><div class="lb">Motivo principal</div><div class="v" id="k-mot">—</div><div class="s" id="k-mot-s">das unidades</div><div class="bar"><i id="k-bar"></i></div></div>
+    <div class="kp"><div class="lb">Descarte</div><div class="v" id="k-desc">—</div><div class="s" id="k-desc-s">das unidades</div></div>
+    <div class="kp final" id="k-fim" style="display:none"><div class="lb">Responsável principal</div><div class="v" id="k-fim-v"></div><div class="s" id="k-fim-s"></div></div>
+  </div>
+</div>
+
+<div class="hud base">
+  <div class="legenda" id="legenda"></div>
+  <div class="ctrl">
+    <button class="btn ic" id="b-play" title="Pausar / continuar" aria-label="Pausar ou continuar">❚❚</button>
+    <button class="btn ic" id="b-replay" title="Recomeçar" aria-label="Recomeçar">↺</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Linha do tempo">
+    <span class="tempo" id="tempo">0,0s</span>
+    <nav class="fases" id="fases"></nav>
+    <button class="btn" id="b-livre" aria-pressed="false" title="Arraste para girar, botão direito ou Shift para mover, roda para zoom">Modo livre</button>
+    <span class="dica">arraste para girar · roda para zoom · toque nas áreas</span>
+  </div>
+</div>
+<div id="tip"></div>
+
+@@THREE@@
+<script>
+/*APP*/
+</script>
+</body>
+</html>
