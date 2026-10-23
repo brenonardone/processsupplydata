@@ -1,5 +1,7 @@
 # Mapa · Armazenagem e movimentação (thread 08)
 
+> **23/10/2026:** recebimento (TRANSF. EG-GLP lado GLP, terceiros, controle_de_entrada_michele) passou para a thread 09 · Recebimento. Os itens 1–5 e 11 da seção 6 e os passos 1 (TRANSF) e 3 da seção 7 ficam como referência para a 09.
+
 Levantamento de 22/10/2026. Fontes: cópias na pasta do projeto (só leitura) de `armazenagem_.xlsx`, `movimentações.xlsx`, `arm40_unid.xlsx`, `controle_estoque_marketing_oficial.xlsx`, `controle_de_entrada_michele.xlsx`, `TRANSF. EG-GLP 2026.xlsx` e `retenção_vaga.xlsx`; painel `saida/mapa_ocupacao`; Vistoria de 21/10 (`saida/vistoria`); repositórios processsupplydata, Controle_Geral, Analogffkt e Exx.
 
 ## 1. Fluxo físico e de dados
