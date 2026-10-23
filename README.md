@@ -9,6 +9,7 @@ Repositório central do projeto Process Supply Data (Filial GLP). Aqui ficam os 
 | 03 · Assessor LinkedIn | Posts anonimizados: modelos e scripts | `linkedin/` |
 | 04 · DashboardX | Dashboards e guia de estilo | `dashboards/` |
 | 05 · Dev | Ferramentas e apps com tela (HTML, TypeScript, Streamlit) | `laboratorio/` |
+| 09 · Recebimento | Recebimento EG → GLP, MP-ME, terceiros e controle de entrada | `recebimento/` |
 
 - `threads/`: ficha curta de cada thread (feito, arquivos, decisões, pendências).
 - `TAREFAS.md`: quadro de pendências.
