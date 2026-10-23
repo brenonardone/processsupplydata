@@ -10,10 +10,10 @@ Extraído em 21/10/2026 de: Exx (Torre de Comando, Pulso Operacional, Nexus 2099
 - Abas com dado “foto” (saldo, ocupação) não ganham filtro de período artificial.
 - Rodapé: fonte do dado, data de geração, linhas lidas e totais conferidos.
 
-## 2. Temas (botão único no masthead que **cicla**; rótulo mostra o próximo; `localStorage` chave `glp-theme`; atributo `data-theme` no `<html>`; no Controle_Geral o valor é `orbital`)
+## 2. Temas (ciclo atual: Clean, Future, Órbita; botão único no masthead que **cicla**; rótulo mostra o próximo; `localStorage` chave `glp-theme`; atributo `data-theme` no `<html>`; no Controle_Geral o valor é `orbital`)
 Mesmos nomes de variável em todos os temas: `--bg --surface --surface-2 --line --ink --ink-soft --accent --accent-2 --good --warn --crit`.
 
-| Token | Clean (padrão) | Future | Órbita | Orion |
+| Token | Clean (padrão) | Future | Órbita | Orion (proposta, fora do ciclo) |
 |---|---|---|---|---|
 | --bg | #F5F4F1 | #0A0E17 | #040A09 | #020409 |
 | --surface | #FFFFFF | #141B2D | rgba(15,32,29,.55) + blur(14px) | rgba(12,26,48,.46) |
@@ -28,8 +28,10 @@ Mesmos nomes de variável em todos os temas: `--bg --surface --surface-2 --line 
 - **Clean** = identidade “Torre de Comando” (vermelho/bordô, papel claro). É o tema para liderança e impressão.
 - **Future** = linguagem Nexus 2099 / dashfuture (neon, ciano/magenta, grid de fundo).
 - **Órbita** = glassmorphism ciano/azul (cards translúcidos, `backdrop-filter`).
-- **Orion** = paleta azul profunda do Digtwin (galpão 3D) + Barlow. Criado neste guia e aprovado pelo Breno em 21/10/2026 (não existia nos repos).
+- **Orion** (proposta: paleta azul do Digtwin + Barlow) fica só no guia, **fora do ciclo de temas** dos dashboards até o Breno confirmar explicitamente. Ciclo padrão: Clean → Future → Órbita.
 - Variante editorial **Falcon** (P&B, Barlow Condensed) e **Dark Premium** (#0B0F19/#151B2B/#3B82F6/#22D3EE) ficam para peças de LinkedIn, não para dashboards operacionais.
+
+- **Catálogo de 60 paletas** (Breno, 23/10/2026): `paletas.md` / `paletas.json`, prévia em `paletas_previa.html`. Servem como tema extra quando pedido (mapear fundo→`--bg`, principal→`--accent`, destaque→`--accent-2`); Clean, Future e Órbita continuam como o ciclo padrão.
 
 ## 3. Layout
 - **Masthead**: marca pequena (“GLP · Controle”) + `h1` + subtítulo (período, atualização) + pills de status + botão de tema + exportar.
