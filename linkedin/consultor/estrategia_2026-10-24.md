@@ -18,6 +18,12 @@
 
 O 3D/motion é a embalagem dos pilares A e B, não um pilar à parte. Ele precisa carregar um achado.
 
+**E. Criatividade visual (transversal, ≥1 post por semana).** Princípio do Breno (24/10): pensar lá na frente, ser diferente no mercado, fazer bonito, prático, inovador, simples e minimalista. É o que diferencia o perfil. Referência na seção 8 de linkedin/referencias/guia_referencia_visual.md.
+- **O objeto vira o gráfico:** carreta como barra (baú preenchido = aproveitamento), palete como barra (pilha proporcional à ocupação). Base zero, escala só na altura, número escrito no objeto.
+- **Linguagem Interestelar:** fundo quase preto `#05070C`, anel de luz âmbar `#F2B66D`, vidro fosco (transparência + blur), tipografia fina e mínima, pouco neon.
+- **Um objeto central por tela** (galpão ou CD no meio, indicadores em volta) e uma única cor de dado.
+- **Teste:** se der para entender em 3 segundos sem ler a legenda, está pronto. Se precisar explicar o visual, simplificar.
+
 ## 3. Ganchos (a 1ª linha decide tudo)
 Regra: **número ou contraste na 1ª linha, em até 12 palavras, sem emoji no início.**
 1. **Contraste:** "O painel dizia 96%. A realidade era 94%."
@@ -42,11 +48,11 @@ Fechamento fixo: **uma pergunta específica** ("Você mede acurácia na contagem
 | Ter 27/10 | A | Acurácia: o painel dizia 96%, a realidade 94% (1) | Carrossel 6 telas |
 | Qua 28/10 | B | Da planta em Excel ao recebimento interativo (2) | Vídeo 30 s antes/depois |
 | Qui 29/10 | C | 3 validações no Excel que barram o erro (3) | Carrossel tutorial |
-| Ter 03/11 | A | Paletes parados no melhor endereço (4) | Vídeo 3D 30 s com mapa de calor |
+| Ter 03/11 | A+E | Carreta como barra: volume e aproveitamento numa imagem (10) | Imagem Interestelar + vídeo 30 s |
 | Qua 04/11 | D | De operação para dados: o que a planilha me ensinou (6) | Texto + 1 foto |
 | Qui 05/11 | B+enquete | O mesmo dado em 3 roupas: Clean, Future, Órbita (5) | Carrossel 3 telas + pergunta |
 
-Seg e sex ficam sem post: são dias só de convites e comentários.
+Seg e sex ficam sem post: são dias só de convites e comentários. Post diferenciado (pilar E): 28/10 (esboço → interativo) na semana 1 e 03/11 (carreta como barra) na semana 2. Na semana 3, entra a ideia 4 no formato "palete como barra".
 
 ## 6. Metas (até 06/11)
 | Indicador | Hoje | Meta |
