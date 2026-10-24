@@ -22,7 +22,7 @@ O 3D/motion é a embalagem dos pilares A e B, não um pilar à parte. Ele precis
 Regra: **número ou contraste na 1ª linha, em até 12 palavras, sem emoji no início.**
 1. **Contraste:** "O painel dizia 96%. A realidade era 94%."
 2. **Custo escondido:** "Dezenas de paletes ocupavam o melhor endereço do CD. Nenhum girava."
-3. **Antes/depois:** "Essa planta em Excel virou um mapa interativo."
+3. **Antes/depois:** "Esse esboço no Excel virou um mapa interativo."
 4. **Erro assumido:** "Errei um KPI por 2 semanas. Foi isso que aprendi."
 5. **Pergunta de gestor:** "Qual desses 3 painéis você levaria ao diretor?"
 6. **Atalho:** "3 validações no Excel que barram o erro."
