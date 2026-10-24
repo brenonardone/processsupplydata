@@ -1,6 +1,6 @@
 # Guia de referência visual · "dados na logística" (prints do Breno, 24/10)
 
-Fonte: 3 prints de busca no Google (cerca de 20 imagens de banco: eSales, TOTVS, Cargocenter, Magnific, Hublog, CNDL e outras). Usar só como **estilo**. Nunca copiar imagem, logo ou foto de banco.
+Fonte: 4 prints de busca no Google (cerca de 26 imagens de banco: eSales, TOTVS, Cargocenter, Magnific, Hublog, CNDL, Dreamstime, Shutterstock e outras). Usar só como **estilo**. Nunca copiar imagem, logo ou foto de banco.
 
 ## 1. O que se repete
 | Padrão | Frequência | Como aparece |
@@ -51,7 +51,30 @@ Regra que todas seguem: **fundo quente e desfocado, tela fria e nítida**. É o 
 - Variante "Magenta": `#1A0B12` / `#FF3B5C` / `#FFC2CF`. Serve para alerta ou para um painel de devolução.
 - Manter a legibilidade: no mínimo 12 px nos rótulos e contraste AA. Nas referências o texto é ilegível de propósito; no nosso não pode ser.
 
-## 6. Não fazer
+## 7. Cockpit sci-fi (4º print)
+Referências: tela curva panorâmica com mapa orbital, console com fileiras de botões coloridos, HUD ciano com explosão de luz central.
+
+**O que trazer**
+- **Tela curva com moldura grossa:** uma tela principal larga (proporção 3:1) com o título em caixa alta nos dois cantos de cima, por exemplo "RECEBIMENTO" à esquerda e "PLANO DO DIA" à direita. É a hierarquia: 1 tela grande + uma fileira de módulos pequenos embaixo.
+- **Mapa orbital:** elementos girando em órbitas elípticas em volta de um centro. Leitura nossa: o CD no centro, com docas, ruas e clientes em órbita, e o tamanho do ponto como volume. Encaixa direto no tema **Órbita**.
+- **Console de módulos:** 6–8 cartões pequenos e iguais, cada um com um mini-indicador. Os "LEDs" coloridos viram status: verde ok, âmbar atenção, vermelho parado. Funciona bem como linha de KPIs.
+- **HUD radial:** anéis concêntricos, réguas com tique, numeração "01/02", rótulos tipo "TARGET 57.15.22" em mono 9–10 px. Usar só como moldura, nunca como dado.
+
+**Paleta cockpit**
+- fundo `#03141A` / `#06222B`
+- ciano `#2EE6E6` · ciano claro `#9FF7F7` · linhas `rgba(46,230,230,.35)`
+- LEDs: verde `#3BE37A` · âmbar `#FFB020` · vermelho `#FF4D4D` · azul `#4DA3FF`
+- moldura e cabine (quente): `#3A2A20` · luz do céu `#E8B979`
+
+**Tipografia:** títulos em caixa alta, condensada e com espaçamento (Oswald 500, letter-spacing .12em). Rótulos e números em JetBrains Mono. Evitar fontes "espaciais" decoradas.
+
+**Como usar**
+- **Dashboard Future:** cabeçalho em forma de tela curva (borda superior em arco suave via `border-radius:50%/12px` ou um SVG) e uma fileira de cartões-console embaixo com LED de status.
+- **Dashboard Órbita:** mapa orbital do CD (Canvas ou Three.js), em que cada órbita é uma etapa (doca → stage → rua → expedição) e as partículas são os paletes. Destaque com brilho só no ponto parado.
+- **Posts:** vídeo de 30 s "cockpit do CD", com câmera lenta entrando na tela curva e o painel ganhando vida módulo a módulo. Para carrossel, capa com a tela curva e 1 número grande no centro.
+- **Cuidado:** o cockpit puxa para a ficção. Mantenha dados reais anonimizados, rótulos em português e no máximo 3 cores de LED.
+
+## 8. Não fazer
 - Usar imagem de banco, mãos ou logos de terceiros.
 - Usar mais de 2 cores de destaque.
 - Usar números falsos "decorativos".
