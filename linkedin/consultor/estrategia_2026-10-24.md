@@ -25,7 +25,7 @@ Regra: **número ou contraste na 1ª linha, em até 12 palavras, sem emoji no in
 3. **Antes/depois:** "Esse desenho a caneta virou um mapa interativo em 3 dias."
 4. **Erro assumido:** "Errei um KPI por 2 semanas. Foi isso que aprendi."
 5. **Pergunta de gestor:** "Qual desses 3 painéis você levaria ao diretor?"
-6. **Atalho:** "3 validações no Excel que eliminaram o retrabalho do meu controle."
+6. **Atalho:** "3 validações no Excel que barram o erro."
 
 Fechamento fixo: **uma pergunta específica** ("Você mede acurácia na contagem ou no sistema?"), nunca "o que acham?".
 
@@ -40,11 +40,11 @@ Fechamento fixo: **uma pergunta específica** ("Você mede acurácia na contagem
 | Data | Pilar | Post (ideia nº) | Formato |
 |---|---|---|---|
 | Ter 27/10 | A | Acurácia: o painel dizia 96%, a realidade 94% (1) | Carrossel 6 telas |
-| Qua 28/10 | B | Do esboço a caneta ao recebimento interativo (2) | Vídeo 30 s antes/depois |
-| Qui 29/10 | C | 3 validações no Excel da planilha de devolução (3) | Carrossel tutorial |
+| Qua 28/10 | B+enquete | O mesmo dado em 3 roupas: Clean, Future, Órbita (5) | Carrossel 3 telas + pergunta |
+| Qui 29/10 | C | 3 validações no Excel que barram o erro (3) | Carrossel tutorial |
 | Ter 03/11 | A | Paletes parados no melhor endereço (4) | Vídeo 3D 30 s com mapa de calor |
 | Qua 04/11 | D | De operação para dados: o que a planilha me ensinou (6) | Texto + 1 foto |
-| Qui 05/11 | B+enquete | O mesmo dado em 3 roupas: Clean, Future, Órbita (5) | Carrossel 3 telas + pergunta |
+| Qui 05/11 | C | NFs sem recebimento achadas com 4 linhas de Python (7); se chegar a foto do esboço, entra a ideia 2 | Imagem de código |
 
 Seg e sex ficam sem post: são dias só de convites e comentários.
 
