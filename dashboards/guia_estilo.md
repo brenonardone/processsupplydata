@@ -2,6 +2,9 @@
 
 Extraído em 21/10/2026 de: Exx (Torre de Comando, Pulso Operacional, Nexus 2099), Controle_Geral (webapp, 3 temas), FalconUX_UI (Nexus Command), Digtwin (galpão 3D), portif-lio2026 e saídas do projeto (`saida/kpis`, `saida/mapa_ocupacao`, `posts/*/anonimizado`). Bemidbar (estudos bíblicos) e Analogffkt (robô Python) não têm dashboards.
 
+## 0. Princípio (Breno, 24/10/2026)
+Bonito, prático, inovador, simples, minimalista e funcional, pensando lá na frente. Uma ideia forte por tela (ex.: carreta ou palete como barra, galpão no centro), poucos elementos, dado real escrito no gráfico, nada decorativo sem função. Não complicar o simples.
+
 ## 1. Regras fixas
 - HTML **arquivo único**, offline (`file://`), dados embutidos em `<script>` como JSON (`__DATA_JSON__`). Sem CDN obrigatória: fontes com fallback de sistema ou embutidas em base64 (Barlow já está em `posts/*/_fonte/fonts`).
 - **Toda cor via `var(--x)`**, inclusive em SVG gerado por JS (string literal `'var(--x)'`, nunca `getComputedStyle`). Isso permite trocar tema só no CSS.
@@ -31,6 +34,7 @@ Mesmos nomes de variável em todos os temas: `--bg --surface --surface-2 --line 
 - **Orion** (proposta: paleta azul do Digtwin + Barlow) fica só no guia, **fora do ciclo de temas** dos dashboards até o Breno confirmar explicitamente. Ciclo padrão: Clean → Future → Órbita.
 - Variante editorial **Falcon** (P&B, Barlow Condensed) e **Dark Premium** (#0B0F19/#151B2B/#3B82F6/#22D3EE) ficam para peças de LinkedIn, não para dashboards operacionais.
 
+- Referências SpaceX (objeto como barra, galpão no centro): seção 8 de `linkedin/referencias/guia_referencia_visual.md`.
 - **Catálogo de 60 paletas** (Breno, 23/10/2026): `paletas.md` / `paletas.json`, prévia em `paletas_previa.html`. Servem como tema extra quando pedido (mapear fundo→`--bg`, principal→`--accent`, destaque→`--accent-2`); Clean, Future e Órbita continuam como o ciclo padrão.
 
 ## 3. Layout
