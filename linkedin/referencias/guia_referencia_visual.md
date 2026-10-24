@@ -51,7 +51,7 @@ Regra que todas seguem: **fundo quente e desfocado, tela fria e nítida**. É o 
 - Variante "Magenta": `#1A0B12` / `#FF3B5C` / `#FFC2CF`. Serve para alerta ou para um painel de devolução.
 - Manter a legibilidade: no mínimo 12 px nos rótulos e contraste AA. Nas referências o texto é ilegível de propósito; no nosso não pode ser.
 
-## 7. Cockpit sci-fi (4º print)
+## 6. Cockpit sci-fi (4º print)
 Referências: tela curva panorâmica com mapa orbital, console com fileiras de botões coloridos, HUD ciano com explosão de luz central.
 
 **O que trazer**
@@ -74,7 +74,7 @@ Referências: tela curva panorâmica com mapa orbital, console com fileiras de b
 - **Posts:** vídeo de 30 s "cockpit do CD", com câmera lenta entrando na tela curva e o painel ganhando vida módulo a módulo. Para carrossel, capa com a tela curva e 1 número grande no centro.
 - **Cuidado:** o cockpit puxa para a ficção. Mantenha dados reais anonimizados, rótulos em português e no máximo 3 cores de LED.
 
-## 8. Não fazer
+## 7. Não fazer
 - Usar imagem de banco, mãos ou logos de terceiros.
 - Usar mais de 2 cores de destaque.
 - Usar números falsos "decorativos".
