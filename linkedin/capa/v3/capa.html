@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset=utf-8><style>
+*{box-sizing:border-box}body{margin:0;width:1584px;height:396px;overflow:hidden;background:#05070d;font-family:Inter,"DejaVu Sans",sans-serif}
+#bg{position:absolute;inset:0;filter:blur(3.5px) saturate(1.1)}
+.ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,14,.2) 0%,rgba(3,6,14,.78) 22%,rgba(3,6,14,.72) 52%,rgba(3,6,14,.25) 70%,rgba(3,6,14,.55) 100%)}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 160px 40px rgba(0,0,0,.75)}
+.tx{position:absolute;left:430px;top:78px;width:560px;color:#EAF2FF}
+.ey{font:700 13px "JetBrains Mono","DejaVu Sans Mono",monospace;letter-spacing:.24em;color:var(--a)}
+h1{margin:12px 0 0;font:700 54px/1.02 Oswald,"DejaVu Sans",sans-serif;letter-spacing:.005em}
+h1 em{font-style:normal;color:var(--a);text-shadow:0 0 22px var(--g)}
+.sb{margin-top:14px;font:500 17px Inter,sans-serif;color:#B9C6DD;letter-spacing:.02em}
+.sb b{color:#fff;font-weight:600}
+.ln{margin-top:16px;width:160px;height:3px;background:linear-gradient(90deg,var(--a),transparent)}
+svg#hud{position:absolute;left:0;top:0}
+</style></head><body>
+<canvas id=bg width=1584 height=396></canvas><div class=ov></div>
+<svg id=hud width=1584 height=396></svg><div class=vig></div>
+<div class=tx><div class=ey>LOGÍSTICA · DADOS · AUTOMAÇÃO</div>
+<h1>Dados que <em>movem</em><br>o armazém</h1>
+<div class=sb><b>Python · TypeScript · Excel · Three.js</b> — dashboards, robôs e mapas 3D</div><div class=ln></div></div>
+<script>
+const P=new URLSearchParams(location.search), RED=P.get('c')==='red';
+const A=RED?'#FF3B5C':'#38E1FF', B=RED?'#FF8A3D':'#3B82F6', G=RED?'rgba(255,59,92,.55)':'rgba(56,225,255,.55)';
+document.body.style.setProperty('--a',A);document.body.style.setProperty('--g',G);
+// ---- armazém desfocado em perspectiva (corredor) ----
+const c=document.getElementById('bg').getContext('2d'), W=1584,H=396, vx=760, vy=150;
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,RED?'#1a0b12':'#07142a');sky.addColorStop(.45,RED?'#2a1016':'#0c2142');sky.addColorStop(1,'#04060b');
+c.fillStyle=sky;c.fillRect(0,0,W,H);
+// piso com reflexo
+const fl=c.createLinearGradient(0,vy,0,H);fl.addColorStop(0,RED?'rgba(255,120,120,.10)':'rgba(120,180,255,.12)');fl.addColorStop(1,'rgba(0,0,0,.6)');
+c.fillStyle=fl;c.beginPath();c.moveTo(vx,vy);c.lineTo(W+400,H);c.lineTo(-400,H);c.closePath();c.fill();
+// luzes do teto
+for(let k=0;k<14;k++){const t=Math.pow(k/14,1.6), y=vy-(vy+40)*t*0.9, w=6+t*90;
+ const gr=c.createRadialGradient(vx,y,0,vx,y,w*1.8);gr.addColorStop(0,RED?'rgba(255,214,190,.95)':'rgba(220,240,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');
+ c.fillStyle=gr;c.fillRect(vx-w*2,y-w,w*4,w*2);
+ [-1,1].forEach(s=>{const x=vx+s*(40+t*620), yy=vy-(vy+30)*t*.8;const g2=c.createRadialGradient(x,yy,0,x,yy,8+t*50);g2.addColorStop(0,RED?'rgba(255,190,150,.7)':'rgba(170,215,255,.7)');g2.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g2;c.fillRect(x-80,yy-60,160,120);});}
+// estantes dos dois lados
+[-1,1].forEach(s=>{for(let k=0;k<26;k++){const t=k/26, t2=(k+1)/26, f=z=>Math.pow(z,1.7);
+  const x1=vx+s*(30+f(t)*1200), x2=vx+s*(30+f(t2)*1200);
+  const top1=vy-(20+f(t)*420), top2=vy-(20+f(t2)*420), bot1=vy+(10+f(t)*330), bot2=vy+(10+f(t2)*330);
+  // caixas por nível
+  for(let lv=0;lv<5;lv++){const a=lv/5,b=(lv+1)/5;
+   const hue=RED?[18,30,8,350][Math.floor(rnd()*4)]:[30,210,200,35][Math.floor(rnd()*4)];
+   c.fillStyle=`hsla(${hue},${30+rnd()*30}%,${18+rnd()*22}%,.95)`;
+   c.beginPath();c.moveTo(x1,top1+(bot1-top1)*a+3);c.lineTo(x2,top2+(bot2-top2)*a+3);c.lineTo(x2,top2+(bot2-top2)*b-2);c.lineTo(x1,top1+(bot1-top1)*b-2);c.closePath();c.fill();}
+  c.strokeStyle=RED?'rgba(255,110,80,.55)':'rgba(255,150,60,.55)';c.lineWidth=1+f(t)*5;
+  for(let lv=0;lv<=5;lv++){const a=lv/5;c.beginPath();c.moveTo(x1,top1+(bot1-top1)*a);c.lineTo(x2,top2+(bot2-top2)*a);c.stroke();}
+  c.strokeStyle=RED?'rgba(200,60,80,.7)':'rgba(70,120,230,.75)';c.lineWidth=1+f(t)*8;c.beginPath();c.moveTo(x1,top1);c.lineTo(x1,bot1);c.stroke();}});
+// névoa de profundidade
+const hz=c.createRadialGradient(vx,vy,0,vx,vy,520);hz.addColorStop(0,RED?'rgba(255,170,150,.35)':'rgba(170,210,255,.35)');hz.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=hz;c.fillRect(0,0,W,H);
+// ---- HUD ----
+const S=document.getElementById('hud');let h=`<defs><filter id=gl x=-50% y=-50% width=200% height=200%><feGaussianBlur stdDeviation=3 result=b/><feMerge><feMergeNode in=b/><feMergeNode in=SourceGraphic/></feMerge></filter>
+<linearGradient id=pn x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="${A}" stop-opacity=".16"/><stop offset=1 stop-color="${A}" stop-opacity=".03"/></linearGradient>
+<linearGradient id=lt x1=0 y1=1 x2=0 y2=0><stop offset=0 stop-color="${A}" stop-opacity=".55"/><stop offset=1 stop-color="${A}" stop-opacity="0"/></linearGradient></defs>`;
+// tablet em perspectiva (borda inferior direita) e feixe de luz subindo
+h+=`<polygon points="1060,396 1130,330 1500,330 1584,396" fill="#0b1220" stroke="${A}" stroke-opacity=".7" stroke-width="2"/>
+<polygon points="1080,392 1138,338 1492,338 1560,392" fill="${A}" fill-opacity=".18"/>
+<polygon points="1138,338 1492,338 1560,40 1060,40" fill="url(#lt)" opacity=".55"/>`;
+// painel principal (vidro)
+const pan=(x,y,w,hh,o)=>{h+=`<g opacity="${o||1}"><rect x=${x} y=${y} width=${w} height=${hh} rx=6 fill="url(#pn)" stroke="${A}" stroke-opacity=".55"/>
+<path d="M${x} ${y+14}V${y}H${x+14} M${x+w-14} ${y}H${x+w}V${y+14} M${x+w} ${y+hh-14}V${y+hh}H${x+w-14} M${x+14} ${y+hh}H${x}V${y+hh-14}" stroke="${A}" stroke-width=2 fill=none filter=url(#gl)/></g>`;};
+pan(1110,70,250,150);pan(1375,52,150,110);pan(1375,176,150,120,.9);pan(1010,150,88,120,.75);
+// barras
+for(let i=0;i<11;i++){const v=[.35,.5,.42,.62,.55,.7,.66,.82,.74,.9,.86][i];h+=`<rect x=${1126+i*20} y=${206-v*100} width=12 height=${v*100} rx=1.5 fill="${i>8?A:B}" opacity="${.55+i*.04}"/>`;}
+h+=`<polyline points="${[...Array(11)].map((_,i)=>`${1132+i*20},${[150,140,146,126,132,114,118,100,106,86,90][i]}`).join(' ')}" fill=none stroke="#fff" stroke-width=2 opacity=.85 filter=url(#gl)/>`;
+h+=`<text x=1124 y=90 fill="${A}" font-family="JetBrains Mono,DejaVu Sans Mono" font-size=10 letter-spacing=2>OCUPAÇÃO · SEMANA</text>`;
+// donuts
+[[1450,107,34,.72],[1450,236,30,.48]].forEach(([x,y,r,p])=>{const L=2*Math.PI*r;h+=`<circle cx=${x} cy=${y} r=${r} fill=none stroke="${A}" stroke-opacity=.18 stroke-width=7/>
+<circle cx=${x} cy=${y} r=${r} fill=none stroke="${A}" stroke-width=7 stroke-dasharray="${L*p} ${L}" transform="rotate(-90 ${x} ${y})" filter=url(#gl)/>
+<circle cx=${x} cy=${y} r=${r-12} fill=none stroke="${B}" stroke-opacity=.6 stroke-width=2 stroke-dasharray="3 4"/>`;});
+// linhas de texto/mini tabela
+for(let i=0;i<6;i++)h+=`<rect x=1020 y=${166+i*16} width=${30+((i*37)%40)} height=5 rx=2 fill="${A}" opacity=.45/><rect x=1080 y=${166+i*16} width=10 height=5 rx=2 fill="${B}" opacity=.7/>`;
+// rede de ícones
+const N=[[985,58,'pin'],[1065,300,'box'],[1280,282,'truck'],[1545,300,'cloud'],[1240,40,'chart'],[1560,30,'wifi'],[935,250,'box']];
+const E=[[0,4],[4,5],[0,6],[6,1],[1,2],[2,3],[4,2],[5,3],[0,1]];
+E.forEach(([a,b])=>h+=`<line x1=${N[a][0]} y1=${N[a][1]} x2=${N[b][0]} y2=${N[b][1]} stroke="${A}" stroke-opacity=.35 stroke-width=1.2/>`);
+for(let i=0;i<26;i++){const e=E[i%E.length],t=((i*.37)%1),x=N[e[0]][0]+(N[e[1]][0]-N[e[0]][0])*t,y=N[e[0]][1]+(N[e[1]][1]-N[e[0]][1])*t;h+=`<circle cx=${x.toFixed(1)} cy=${y.toFixed(1)} r=1.8 fill="#fff" opacity=.7/>`;}
+const IC={pin:'M0-8a6 6 0 0 1 6 6c0 5-6 11-6 11s-6-6-6-11a6 6 0 0 1 6-6zm0 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4',
+box:'M-8-4L0-8L8-4V5L0 9L-8 5Z M-8-4L0 0L8-4 M0 0V9',truck:'M-10-5H3V5H-10Z M3-2H7L10 1V5H3 M-6 7a2 2 0 1 0 0.1 0 M6 7a2 2 0 1 0 0.1 0',
+cloud:'M-8 5H7a4 4 0 0 0 0-8a6 6 0 0 0-11-1a4 4 0 0 0-4 9Z',chart:'M-8 7H8 M-6 7V1 M-1 7V-4 M4 7V-1',wifi:'M-9-2a13 13 0 0 1 18 0 M-6 2a8 8 0 0 1 12 0 M-3 5a3.5 3.5 0 0 1 6 0'};
+N.forEach(([x,y,k])=>h+=`<g transform="translate(${x} ${y})"><circle r=17 fill="#06101e" fill-opacity=.75 stroke="${A}" stroke-width=1.6 filter=url(#gl)/><path d="${IC[k]}" fill=none stroke="#fff" stroke-width=1.6 stroke-linecap=round stroke-linejoin=round/></g>`);
+// partículas
+for(let i=0;i<60;i++){const x=900+rnd()*684,y=rnd()*396;h+=`<circle cx=${x.toFixed(0)} cy=${y.toFixed(0)} r=${(rnd()*1.6+.4).toFixed(1)} fill="${rnd()>.5?A:'#fff'}" opacity=${(rnd()*.5+.15).toFixed(2)}/>`;}
+S.innerHTML=h;
+</script></body></html>

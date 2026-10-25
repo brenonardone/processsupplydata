@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="clean">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recebimento v2</title>
+<style>
+/* Planta do recebimento: carretas → docas → stage → faixa de pedestre → porta-paletes. Temas Clean e Future. */
+:root,[data-theme="clean"]{
+  --bg:#F5F2F0; --surface:#FFFFFF; --ink:#221A16; --ink-soft:#6B5F58; --ink-mute:#A3978F;
+  --line:#E0DCD9; --line-strong:#C9C1BC; --accent:#E60000; --accent-2:#7A1414;
+  --floor:#FBF9F8; --zone:#EFEAE7; --truck:#4A4A4A; --truck-soft:#E4E0DD;
+  --dock:#C2410C; --stage:#FDE8E6; --stage-line:#E60000; --zebra:#F6C9B8; --zebra-2:#FFFFFF;
+  --rack:#7A1414; --rack-soft:#F3E6E4; --flow:#E60000; --flow-soft:rgba(230,0,0,.14);
+  --shadow:0 1px 2px rgba(34,26,22,.05),0 8px 24px -12px rgba(34,26,22,.18);
+  --body-bg:var(--bg); color-scheme:light;
+}
+[data-theme="future"]{
+  --bg:#060A17; --surface:rgba(14,22,44,.82); --ink:#E6F1FF; --ink-soft:#9DB2D6; --ink-mute:#5E7398;
+  --line:rgba(80,140,220,.22); --line-strong:rgba(80,160,240,.4); --accent:#22D3EE; --accent-2:#A78BFA;
+  --floor:#0A1226; --zone:#13203D; --truck:#7FA3D9; --truck-soft:#13203D;
+  --dock:#FBBF24; --stage:rgba(34,211,238,.10); --stage-line:#22D3EE; --zebra:rgba(251,191,36,.55); --zebra-2:#0A1226;
+  --rack:#1D6FA3; --rack-soft:#0E2A44; --flow:#F472B6; --flow-soft:rgba(244,114,182,.18);
+  --shadow:0 0 0 1px rgba(34,211,238,.08),0 10px 30px -12px rgba(0,0,0,.6);
+  --body-bg:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px) 0 0/32px 32px,#060A17;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--body-bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:14.5px;line-height:1.5;padding:24px 16px 48px}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end}
+.eyebrow{font-family:Consolas,ui-monospace,monospace;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:"Oswald","Arial Narrow","Segoe UI",sans-serif;font-weight:700;font-size:clamp(26px,4.5vw,40px);margin:4px 0 0;line-height:1.05}
+.sub{color:var(--ink-soft);margin:6px 0 0;max-width:80ch}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:12px;font-weight:600;background:transparent;color:var(--ink-soft);border:0;padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+[data-theme="future"] .seg button[aria-pressed="true"]{color:#04121A}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.steps a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+.steps a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px}
+[data-theme="future"] .steps a b{color:#04121A}
+.steps a:hover,.steps a.on{border-color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);overflow-x:auto}
+svg{display:block;width:100%;height:auto;min-width:900px}
+svg text{font-family:Consolas,ui-monospace,monospace}
+.click{cursor:pointer}
+.click:hover>.hit{stroke:var(--accent);stroke-width:2}
+.zone-hl{opacity:0;transition:opacity .25s}
+.zone-hl.on{opacity:1}
+.info{font-size:13.5px;color:var(--ink-soft)}
+.info b{color:var(--ink)}
+.foot{font-size:12px;color:var(--ink-mute)}
+@media (prefers-reduced-motion:reduce){.pal{display:none}}
+/* v2: cores e elementos reais do galpão (fotos 23/10) */
+:root,[data-theme="clean"]{--upright:#1F4FB8;--beam:#E2621B;--guard:#F2C200;--door:#FFFFFF;--door-line:#B9B4B0;--badge:#1E8E3E;--plate:#9AA0A6;--colw:#FFFFFF;--hz:#1A1A1A}
+[data-theme="future"]{--upright:#3B82F6;--beam:#FB923C;--guard:#FACC15;--door:#1B2A4A;--door-line:#4E6A9A;--badge:#22C55E;--plate:#3A4A6B;--colw:#C9D6EA;--hz:#0A1226}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--ink-soft);margin:0;padding:0;list-style:none}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line-strong)}
+
+body.rec{padding:0;overflow:hidden;height:100vh}
+body.rec header,body.rec .steps,body.rec .info,body.rec .legend,body.rec .foot{display:none}
+body.rec .wrap{max-width:none;padding:0;margin:0}
+body.rec .panel{margin:0;border-radius:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:18px 24px;position:relative;border:0}
+body.rec #planta{height:100%;width:auto;max-width:100%}
+#esb{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#fff;padding:18px 24px;pointer-events:none}
+body.rec #esb{display:flex}
+#esb svg{height:100%;width:auto;max-width:100%}
+#div{position:absolute;top:0;bottom:0;width:4px;background:#22D3EE;box-shadow:0 0 18px #22D3EE;display:none;z-index:5}
+.tagv{position:absolute;top:22px;z-index:6;font:700 15px/1 "JetBrains Mono",Consolas,monospace;letter-spacing:.2em;padding:9px 14px;border-radius:999px;display:none}
+body.rec .tagv{display:block}
+#tA{left:24px;background:#1D6F42;color:#fff} #tD{right:24px;background:#22D3EE;color:#04121A;opacity:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">CD fictício · recebimento</div>
+      <h1>Planta do recebimento</h1>
+      <p class="sub">Fluxo do palete da carreta até o porta-palete: a carreta encosta na doca, o palete é descarregado e conferido no stage, cruza a faixa de pedestre e segue para a rua de armazenagem.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Tema">
+      <button type="button" data-theme-btn="clean" aria-pressed="true">Clean</button>
+      <button type="button" data-theme-btn="future" aria-pressed="false">Future</button>
+    </div>
+  </header>
+
+  <ul class="steps" id="steps">
+    <li><a href="#carretas" data-z="carretas"><b>1</b>Carretas</a></li>
+    <li><a href="#docas" data-z="docas"><b>2</b>Docas</a></li>
+    <li><a href="#stage" data-z="stage"><b>3</b>Stage de conferência</a></li>
+    <li><a href="#faixa" data-z="faixa"><b>4</b>Faixa de pedestre</a></li>
+    <li><a href="#ruas" data-z="ruas"><b>5</b>Ruas de porta-paletes</a></li>
+  </ul>
+
+  <section class="panel"><span class="tagv" id="tA">ANTES · ESBOÇO NO EXCEL</span><span class="tagv" id="tD">DEPOIS · PLANTA INTERATIVA</span><div id="esb"></div><div id="div"></div><svg id="planta" viewBox="0 0 1200 700" role="img" aria-label="Planta do recebimento com carretas, 9 docas, stage, faixa de pedestre e 8 ruas de porta-paletes"></svg></section>
+  <p class="info" id="info"></p>
+  <ul class="legend">
+    <li><i class="sw" style="background:var(--door)"></i>porta seccional</li>
+    <li><i class="sw" style="background:var(--badge);border-radius:50%"></i>número da doca</li>
+    <li><i class="sw" style="background:var(--plate)"></i>niveladora</li>
+    <li><i class="sw" style="background:var(--guard);border-radius:50%"></i>balizador</li>
+    <li><i class="sw" style="background:linear-gradient(90deg,var(--upright) 0 30%,var(--beam) 30%)"></i>porta-palete (montante azul, longarina laranja)</li>
+    <li><i class="sw" style="background:var(--guard)"></i>protetor de cabeceira</li>
+    <li><i class="sw" style="background:repeating-linear-gradient(45deg,var(--guard) 0 3px,var(--hz) 3px 6px)"></i>coluna com faixa zebrada</li>
+  </ul>
+  <p class="foot">Clique numa doca e depois numa rua para traçar o caminho do palete. Os números nas etapas levam à área correspondente da planta. Desenho esquemático feito a partir do esboço em Excel, sem escala.</p>
+</div>
+
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg', svg=document.getElementById('planta'), root=document.documentElement;
+  const DOCAS=[1,2,3,4,5,6,7,8,9], RUAS=['1','2','3','4','5','6','7','8'], NRUAS=8;
+  const Y0=150, DY=54;                       // linhas das docas
+  const X={truck0:30,truck1:196,wall:214,stage0:236,stage1:540,faixa0:572,faixa1:632,rua0:690,rua1:1160};
+  const rowY=i=>Y0+i*DY;
+  const ruaY=j=>120+j*(520/(NRUAS-1));
+  let sel={doca:0,rua:0};
+
+  const v=n=>`var(${n})`;
+  function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+  function txt(x,y,s,a,p){const t=el('text',Object.assign({x,y,'text-anchor':'middle','font-size':11,style:`fill:${v('--ink-soft')}`},a||{}),p);t.textContent=s;return t;}
+  const st=(fill,stroke,w,extra)=>`fill:${fill};stroke:${stroke||'none'};stroke-width:${w||0}${extra?';'+extra:''}`;
+
+  function desenha(){
+    svg.innerHTML='';
+    const defs=el('defs',{});
+    const pz=el('pattern',{id:'zebra',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+    el('rect',{width:6,height:6,style:st(v('--guard'))},pz); el('rect',{width:3,height:6,style:st(v('--hz'))},pz);
+    const pc=el('pattern',{id:'chapa',width:4,height:4,patternUnits:'userSpaceOnUse'},defs);
+    el('rect',{width:4,height:4,style:st(v('--plate'))},pc); el('path',{d:'M0 4L4 0',style:`stroke:${v('--floor')};stroke-width:.6;opacity:.6`},pc);
+    // piso
+    el('rect',{x:X.wall,y:70,width:X.rua1-X.wall+20,height:600,rx:6,style:st(v('--floor'),v('--line-strong'),2)});
+    // realces de zona (links das etapas)
+    const hl=(id,x,y,w,h)=>el('rect',{id:'hl-'+id,class:'zone-hl',x,y,width:w,height:h,rx:10,style:st(v('--flow-soft'),v('--flow'),2,'stroke-dasharray:6 4')});
+    hl('carretas',X.truck0-14,Y0-30,X.truck1-X.truck0+22,DY*8+60);
+    hl('docas',X.wall-14,Y0-30,28,DY*8+60);
+    hl('stage',X.stage0-8,Y0-30,X.stage1-X.stage0+16,DY*8+60);
+    hl('faixa',X.faixa0-8,80,X.faixa1-X.faixa0+16,580);
+    hl('ruas',X.rua0-14,95,X.rua1-X.rua0+28,590);
+
+    // títulos
+    const tt=(x,s,c)=>txt(x,58,s,{'font-size':13,'font-weight':700,'letter-spacing':'.12em',style:`fill:${v(c||'--ink')}`});
+    tt((X.truck0+X.truck1)/2,'CARRETAS'); tt((X.stage0+X.stage1)/2,'STAGE','--accent'); tt((X.faixa0+X.faixa1)/2,'FAIXA');
+    tt((X.rua0+X.rua1)/2,'RUAS / PORTA-PALETES');
+    txt((X.stage0+X.stage1)/2,100,'RECEBIMENTO',{'font-size':12,'font-weight':700,'letter-spacing':'.2em',style:`fill:${v('--ink-mute')}`});
+    txt(X.wall,690,'PÁTIO',{'font-size':10,'letter-spacing':'.2em',style:`fill:${v('--ink-mute')}`});
+
+    // faixa de pedestre (zebra)
+    const fw=X.faixa1-X.faixa0;
+    el('rect',{x:X.faixa0,y:80,width:fw,height:580,style:st(v('--zebra-2'),v('--dock'),1.5)});
+    for(let y=86;y<656;y+=16) el('rect',{x:X.faixa0+4,y,width:fw-8,height:8,rx:1,style:st(v('--zebra'))});
+    txt(X.faixa1+14,370,'FAIXA DE PEDESTRE',{'font-size':10,'font-weight':700,'letter-spacing':'.18em',transform:`rotate(90 ${X.faixa1+14} 370)`,style:`fill:${v('--dock')}`});
+
+    // carretas, docas e stage
+    DOCAS.forEach((d,i)=>{
+      const y=rowY(i), g=el('g',{class:'click','data-doca':i,tabindex:0,role:'button','aria-label':'Doca '+d});
+      // carreta: cavalo à esquerda, baú encostado na doca
+      el('rect',{class:'hit',x:X.truck0+34,y:y-15,width:X.truck1-X.truck0-34,height:30,rx:3,style:st(v('--truck-soft'),v('--truck'),1.4)},g);
+      el('rect',{x:X.truck0,y:y-11,width:30,height:22,rx:5,style:st(v('--truck'))},g);
+      el('rect',{x:X.truck0+3,y:y-7,width:8,height:14,rx:2,style:st(v('--floor'))},g);
+      [X.truck0+60,X.truck0+80,X.truck1-30,X.truck1-12].forEach(cx=>el('circle',{cx,cy:y+16,r:4,style:st(v('--truck'))},g));
+      // doca
+      // porta seccional na parede, niveladora para dentro e balizadores amarelos
+      el('rect',{x:X.wall-5,y:y-18,width:10,height:36,rx:1,style:st(v('--door'),v('--door-line'),1)},g);
+      for(let k=1;k<4;k++) el('line',{x1:X.wall-5,y1:y-18+k*9,x2:X.wall+5,y2:y-18+k*9,style:`stroke:${v('--door-line')};stroke-width:.8`},g);
+      el('rect',{x:X.wall+3,y:y-14,width:18,height:28,rx:1,style:st('url(#chapa)',v('--plate'),1)},g);
+      [y-21,y+21].forEach(cy=>el('circle',{cx:X.wall+12,cy,r:3.2,style:st(v('--guard'),v('--hz'),.6)},g));
+      // stage
+      el('rect',{class:'hit',x:X.stage0,y:y-20,width:X.stage1-X.stage0,height:40,rx:4,style:st(v('--stage'),v('--stage-line'),1,'stroke-dasharray:4 3')},g);
+      for(let k=0;k<6;k++) el('rect',{x:X.stage0+60+k*40,y:y-11,width:28,height:22,rx:2,style:st('none',v('--stage-line'),1,'opacity:.55')},g);
+      el('circle',{class:'lbl',cx:X.stage0+24,cy:y,r:14,style:st(v('--badge'),v('--floor'),2.5)},g);
+      txt(X.stage0+24,y+4.5,String(d),{class:'lbl','font-size':12.5,'font-weight':700,style:'fill:#fff'},g);
+      g.addEventListener('click',()=>{sel.doca=i;rota();});
+      g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel.doca=i;rota();}});
+    });
+    // parede da doca
+    el('line',{x1:X.wall,y1:70,x2:X.wall,y2:670,style:`stroke:${v('--ink')};stroke-width:3`});
+
+    // ruas de porta-paletes
+    for(let j=0;j<NRUAS;j++){
+      const y=ruaY(j), g=el('g',{class:'click','data-rua':j,tabindex:0,role:'button','aria-label':'Rua '+RUAS[j]});
+      el('rect',{class:'hit',x:X.rua0,y:y-13,width:X.rua1-X.rua0,height:26,rx:2,style:st(v('--rack-soft'),v('--beam'),1.2)},g);
+      [y-11,y+11].forEach(yy=>el('line',{x1:X.rua0,y1:yy,x2:X.rua1,y2:yy,style:`stroke:${v('--beam')};stroke-width:3`},g));
+      for(let x=X.rua0+2;x<=X.rua1-2;x+=52) el('rect',{x:x-2,y:y-13,width:4,height:26,style:st(v('--upright'))},g);
+      el('rect',{x:X.rua0-7,y:y-13,width:5,height:26,rx:1,style:st(v('--guard'),v('--hz'),.6)},g);
+      el('rect',{x:(X.rua0+X.rua1)/2-34,y:y-9,width:68,height:18,rx:2,style:st('#FFFFFF','#1A1A1A',1)},g);
+      txt((X.rua0+X.rua1)/2,y+4,'RUA '+RUAS[j],{'font-size':11.5,'font-weight':700,style:'fill:#1A1A1A'},g);
+      g.addEventListener('click',()=>{sel.rua=j;rota();});
+      g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel.rua=j;rota();}});
+    }
+    // corredores entre ruas
+    // colunas do corredor principal (brancas com faixa zebrada)
+    for(let j=0;j<NRUAS-1;j+=2){ const cy=(ruaY(j)+ruaY(j+1))/2; el('rect',{x:X.rua0-34,y:cy-7,width:14,height:14,style:st('url(#zebra)',v('--colw'),1.5)}); }
+    txt(X.rua0-27,ruaY(NRUAS-1)+34,'COLUNAS',{'font-size':9,'letter-spacing':'.12em',style:`fill:${v('--ink-mute')}`});
+
+    el('g',{id:'rota'});
+    rota();
+  }
+
+  function rota(){
+    const g=document.getElementById('rota'); g.innerHTML='';
+    const y1=rowY(sel.doca), y2=ruaY(sel.rua), xm=(X.faixa0+X.faixa1)/2;
+    const d=`M ${X.truck0+60} ${y1} L ${X.stage1-10} ${y1} L ${xm} ${y1} C ${xm+30} ${y1} ${X.rua0-50} ${y2} ${X.rua0-18} ${y2} L ${X.rua0+60} ${y2}`;
+    el('path',{d,style:`fill:none;stroke:${v('--flow')};stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.18`},g);
+    const p=el('path',{id:'rota-path',d,style:`fill:none;stroke:${v('--flow')};stroke-width:3;stroke-dasharray:8 6;stroke-linecap:round`},g);
+    el('animate',{attributeName:'stroke-dashoffset',from:'28',to:'0',dur:'0.9s',repeatCount:'indefinite'},p);
+    // marcadores das etapas
+    [[X.truck0+60,y1,1],[X.wall,y1,2],[(X.stage0+X.stage1)/2,y1,3],[xm,y1,4],[X.rua0+60,y2,5]].forEach(([x,y,n])=>{
+      el('circle',{cx:x,cy:y,r:11,style:st(v('--flow'),v('--surface'),2)},g);
+      txt(x,y+4,String(n),{'font-size':11,'font-weight':700,style:'fill:#fff'},g);
+    });
+    // palete animado
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const pal=el('rect',{class:'pal',x:-8,y:-8,width:16,height:16,rx:2,style:st(v('--accent-2'),v('--surface'),1.5)},g);
+      const am=el('animateMotion',{dur:'4s',repeatCount:'indefinite',rotate:'0'},pal);
+      el('mpath',{href:'#rota-path'},am);
+    }
+    document.querySelectorAll('#planta > g .lbl').forEach(t=>g.appendChild(t.cloneNode(true)));
+    document.querySelectorAll('[data-doca]').forEach(n=>n.querySelectorAll('.hit').forEach(h=>h.style.strokeWidth=+n.dataset.doca===sel.doca?2.5:''));
+    document.querySelectorAll('[data-rua]').forEach(n=>n.querySelector('.hit').style.strokeWidth=+n.dataset.rua===sel.rua?3:'');
+    document.getElementById('info').innerHTML=`Caminho atual: <b>carreta → Doca ${DOCAS[sel.doca]} → stage da doca ${DOCAS[sel.doca]} → faixa de pedestre → Rua ${RUAS[sel.rua]}</b>`;
+  }
+
+  // links das etapas: realçam a zona
+  document.querySelectorAll('#steps a').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();
+    const z=a.dataset.z, on=!a.classList.contains('on');
+    document.querySelectorAll('#steps a').forEach(b=>b.classList.remove('on'));
+    document.querySelectorAll('.zone-hl').forEach(h=>h.classList.remove('on'));
+    if(on){a.classList.add('on');document.getElementById('hl-'+z).classList.add('on');svg.scrollIntoView({behavior:'smooth',block:'center'});}
+    history.replaceState(null,'',on?'#'+z:'#');
+  }));
+
+  function setTheme(t){
+    root.setAttribute('data-theme',t);
+    document.querySelectorAll('[data-theme-btn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeBtn===t));
+    try{localStorage.setItem('rec-tema',t);}catch(e){}
+  }
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeBtn)));
+  let t='clean'; try{t=localStorage.getItem('rec-tema')||'clean';}catch(e){}
+  setTheme(t==='future'?'future':'clean');
+  desenha();
+  const h=(location.hash||'').slice(1); const a=document.querySelector(`#steps a[data-z="${h}"]`); if(a) a.click();
+})();
+</script>
+</body>
+</html>

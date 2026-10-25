@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventário cíclico 3D</title>
+<style>
+/*FONTS*/
+:root{
+  --bg:#060A14; --glass:rgba(13,20,38,.72); --line:rgba(34,211,238,.22); --ink:#E6F1FF; --ink-soft:#8FA3C0; --ink-mute:#5B6B85;
+  --cyan:#22D3EE; --purple:#A855F7; --ok:#22C55E; --div:#F43F5E; --base:#475569;
+  --display:"BarlowC","Arial Narrow",sans-serif; --body:"Barlow","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--body)}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;z-index:2;pointer-events:none}
+.topo{top:28px;left:36px;max-width:820px}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+h1{font-family:var(--display);font-weight:700;font-size:58px;line-height:1;margin:6px 0 0;
+   background:linear-gradient(90deg,#E6F1FF 0%,#22D3EE 55%,#A855F7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.leg{font-size:21px;line-height:1.35;color:var(--ink-soft);margin:12px 0 0;min-height:2.8em;max-width:760px;transition:opacity .3s}
+.leg b{color:var(--ink);font-weight:600}.leg .g{color:var(--ok)}.leg .r{color:var(--div)}
+.cena-n{display:flex;gap:6px;margin-top:14px}
+.cena-n i{width:34px;height:4px;border-radius:2px;background:rgba(143,163,192,.25)}
+.cena-n i.on{background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.painel{top:28px;right:32px;width:430px;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:20px 22px;
+  backdrop-filter:blur(10px);box-shadow:0 0 40px -10px rgba(34,211,238,.35),inset 0 0 0 1px rgba(168,85,247,.08);
+  opacity:0;transform:translateX(40px)}
+.p-h{display:flex;justify-content:space-between;align-items:baseline}
+.p-t{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.p-s{font-size:14px;color:var(--ink-soft)}
+.live{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--div)}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--div);box-shadow:0 0 10px var(--div)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px;max-height:0;overflow:hidden;opacity:0}
+.kp{background:rgba(6,10,20,.55);border:1px solid rgba(143,163,192,.14);border-radius:14px;padding:10px 12px}
+.kp.full{grid-column:1/3;display:flex;justify-content:space-between;align-items:center}
+.kp .lb{font-family:var(--display);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.kp .v{font-family:var(--display);font-weight:700;font-size:36px;line-height:1.05;font-variant-numeric:tabular-nums}
+.kp .s{font-size:13px;color:var(--ink-mute)}
+.kp.ac .v{font-size:54px;color:var(--cyan);text-shadow:0 0 18px rgba(34,211,238,.45)}
+.kp.dv .v{color:var(--div)}
+.bar{height:6px;border-radius:3px;background:rgba(143,163,192,.18);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.lista{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.rua{display:grid;grid-template-columns:72px 1fr 92px;gap:10px;align-items:center;font-size:16px;opacity:.35}
+.rua.on{opacity:1}
+.rua b{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.04em}
+.rua .bar{margin:0;height:7px}
+.rua .st{font-family:var(--display);font-weight:700;font-size:15px;text-align:right;letter-spacing:.06em;color:var(--ink-soft)}
+.rua .st.c{color:var(--cyan)}.rua .st.ok{color:var(--ok)}.rua .st.dv{color:#FBBF24}
+.base{left:36px;bottom:26px;display:flex;gap:22px;align-items:center;font-size:16px;color:var(--ink-soft)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+.nota{right:32px;bottom:26px;font-size:14px;color:var(--ink-mute)}
+.final{left:0;right:470px;bottom:110px;display:flex;justify-content:center;opacity:0}
+.card{background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(168,85,247,.22));border:1px solid rgba(34,211,238,.5);border-radius:26px;
+  padding:22px 44px;text-align:center;backdrop-filter:blur(8px);box-shadow:0 0 60px -10px rgba(168,85,247,.6)}
+.card .v{font-family:var(--display);font-weight:700;font-size:96px;line-height:1;color:#fff;text-shadow:0 0 30px rgba(34,211,238,.7)}
+.card .v small{font-size:44px;color:var(--cyan);letter-spacing:.04em}
+.card .s{font-size:20px;color:var(--ink);margin-top:6px}
+.ctrl{left:50%;bottom:64px;transform:translateX(-50%);pointer-events:auto;display:flex;gap:8px}
+.ctrl button{font:600 15px var(--body);color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+body.rec .ctrl{display:none}
+@media (max-width:900px){ .painel{transform:scale(.6);transform-origin:top right} h1{font-size:34px} .leg{font-size:15px} .final .card .v{font-size:56px} }
+</style>
+</head>
+<body>
+<canvas id="cena" aria-label="Simulação 3D de um inventário cíclico em um armazém de 8 ruas"></canvas>
+
+<div class="hud topo">
+  <div class="eyebrow">Empresa X · simulação 3D</div>
+  <h1>Inventário cíclico em 3D</h1>
+  <p class="leg" id="leg"></p>
+  <div class="cena-n" id="cn"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="hud painel" id="painel">
+  <div class="p-h"><span class="p-t" id="p-t">Lista do dia</span><span class="p-s" id="p-s">8 ruas · 1.669 paletes</span></div>
+  <div class="kpis" id="kpis">
+    <div class="kp"><div class="lb">Paletes contados</div><div class="v" id="k-c">0</div><div class="s">de 1.669 na lista</div><div class="bar"><i id="k-cb"></i></div></div>
+    <div class="kp dv"><div class="lb">Divergências</div><div class="v" id="k-d">0</div><div class="s" id="k-ds">contado ≠ sistema</div></div>
+    <div class="kp ac full"><div><div class="lb">Acurácia</div><div class="s">sem divergência ÷ contados</div></div><div class="v" id="k-a">—</div></div>
+  </div>
+  <div class="lista" id="lista"></div>
+</div>
+
+<div class="hud final" id="final"><div class="card"><div class="v">98,1% <small>de acurácia</small></div><div class="s">1.653 paletes contados · 8 ruas · 31 divergências para ajuste</div></div></div>
+
+<div class="hud base">
+  <span><i class="sw" style="background:var(--base)"></i>a contar</span>
+  <span><i class="sw" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan)"></i>lendo agora</span>
+  <span><i class="sw" style="background:var(--ok)"></i>confere com o sistema</span>
+  <span><i class="sw" style="background:var(--div)"></i>divergência</span>
+</div>
+<div class="hud nota">Dados fictícios/anonimizados para fins ilustrativos</div>
+<div class="hud ctrl"><button id="b-play">❚❚ Pausar</button><button id="b-re">↺ Recomeçar</button></div>
+
+<script>/*THREE*/</script>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const ease = u => u<.5 ? 2*u*u : 1-Math.pow(-2*u+2,2)/2;
+const fmt = n => Math.round(n).toLocaleString('pt-BR');
+const hash = i => { const s = Math.sin(i*12.9898+78.233)*43758.5453; return s-Math.floor(s); };
+const FIM = 30;
+
+// Dados do painel anonimizado (×0,42; percentuais preservados)
+const TOTAL_LISTA = 1669, CONTADOS = 1653, DIV_FINAL = 31, DIV_1A = 32;
+const RUAS = [
+  {n:'Rua 01', c:333, d:6,  ac:'98,2%'}, {n:'Rua 02', c:541, d:11, ac:'98,1%'},
+  {n:'Rua 03', c:54,  d:1,  ac:'98,4%'}, {n:'Rua 04', c:8,   d:0,  ac:'100,0%'},
+  {n:'Rua 05', c:145, d:1,  ac:'99,1%'}, {n:'Rua 06', c:489, d:10, ac:'98,0%'},
+  {n:'Rua 07', c:5,   d:1,  ac:'92,3%'}, {n:'Rua 08', c:78,  d:3,  ac:'96,8%'},
+];
+const SOMA_D = RUAS.reduce((a,r)=>a+r.d,0);
+const VERM = [2,3,1,0,1,3,1,1];       // posições vermelhas na tela por rua (representativas)
+
+// Cenas
+const S = { s1:0, s2:5, s3:9.2, s4:15, s5:22, fim:26.6 };
+const T_RUA = r => S.s3 + r*.38, DUR = 9.6;
+const REC = { ida:22.4, chega:24.2, ok:25.4 };
+
+// ================= 3D =================
+const canvas = $('cena');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1, 1.5));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#060A14');
+scene.fog = new THREE.Fog('#060A14', 120, 260);
+const camera = new THREE.PerspectiveCamera(36, 16/9, .5, 600);
+scene.add(new THREE.AmbientLight(0xffffff, .55));
+scene.add(new THREE.HemisphereLight(0x67E8F9, 0x3B0764, .45));
+const sol = new THREE.DirectionalLight(0xffffff, .75); sol.position.set(30, 60, 25); scene.add(sol);
+
+const NB = 14, NL = 4, BW = 1.45, LV = 1.55, FD = 1.15, AW = 3.6, P = 2*FD + .3 + AW;
+const L = NB*BW, H = NL*LV + .3;
+const xRow = k => (k-4)*P, xRua = r => (r-3.5)*P;
+const zBay = b => L/2 - BW/2 - b*BW;
+
+// piso, grade e contorno
+const piso = new THREE.Mesh(new THREE.PlaneGeometry(9*P+16, L+26), new THREE.MeshLambertMaterial({color:'#0B1222'}));
+piso.rotation.x = -Math.PI/2; scene.add(piso);
+const grade = new THREE.GridHelper(120, 60, 0x1E3A5F, 0x12233D); grade.position.y = .01; scene.add(grade);
+{ const w = 9*P/2+5, d = L/2+10, y = .03;
+  const pts = [[-w,-d],[w,-d],[w,d],[-w,d],[-w,-d]].map(([x,z])=>new THREE.Vector3(x,y,z));
+  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0x22D3EE, transparent:true, opacity:.55}))); }
+
+// faixas das ruas
+const faixas = [];
+for (let r=0; r<8; r++){
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(AW-.5, L+3), new THREE.MeshBasicMaterial({color:0x22D3EE, transparent:true, opacity:0, depthWrite:false}));
+  m.rotation.x = -Math.PI/2; m.position.set(xRua(r), .04, 0); scene.add(m); faixas.push(m);
+}
+// rótulos das ruas
+function rotulo(txt, x, z){
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+  const g = c.getContext('2d'); g.fillStyle = '#E6F1FF'; g.font = '700 64px BarlowC, Arial Narrow, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 128, 64);
+  const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(5, 2.5), new THREE.MeshBasicMaterial({map:tex, transparent:true, depthWrite:false}));
+  m.rotation.x = -Math.PI/2; m.position.set(x, .06, z); scene.add(m); return m;
+}
+const rotulos = RUAS.map((r,i)=>rotulo(r.n.toUpperCase(), xRua(i), L/2+4.2));
+
+// estrutura dos porta-paletes (instanciada)
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
+function inst(geo, mat, lista){
+  const im = new THREE.InstancedMesh(geo, mat, lista.length);
+  lista.forEach((p,i)=>{ m4.compose(v1.set(p[0],p[1],p[2]), q, v2.set(p[3]||1,p[4]||1,p[5]||1)); im.setMatrixAt(i, m4); });
+  scene.add(im); return im;
+}
+const montantes = [], vigas = [];
+for (let k=0; k<9; k++) for (const sx of [-1,1]){
+  const x = xRow(k) + sx*(FD+.15);
+  for (let b=0; b<=NB; b++) montantes.push([x, H/2, L/2 - b*BW]);
+  for (let l=1; l<=NL; l++) vigas.push([x, l*LV - .05, 0]);
+}
+inst(new THREE.BoxGeometry(.12, H, .12), new THREE.MeshLambertMaterial({color:'#7C3AED'}), montantes);
+inst(new THREE.BoxGeometry(.08, .14, L), new THREE.MeshLambertMaterial({color:'#A855F7', emissive:'#3B0764'}), vigas);
+
+// paletes
+const pal = [];   // {x,y,z,rua,verm}
+for (let k=0; k<9; k++) for (const sx of [-1,1]) for (let b=0; b<NB; b++) for (let l=0; l<NL; l++){
+  const id = ((k*2+(sx+1)/2)*NB + b)*NL + l;
+  if (hash(id) < .1) continue;
+  const rua = sx>0 ? (k<8 ? k : -1) : (k>0 ? k-1 : -1);
+  pal.push({x: xRow(k)+sx*(FD/2+.15), y: l*LV + .12 + .5, z: zBay(b), rua, verm:false, h:hash(id*7.1)});
+}
+for (let r=0; r<8; r++){
+  pal.filter(p=>p.rua===r).sort((a,b)=>a.h-b.h).slice(0, VERM[r]).forEach(p=>p.verm=true);
+}
+const ALVO = pal.filter(p=>p.rua===1 && p.verm).sort((a,b)=>b.z-a.z)[0];   // posição que vai para recontagem
+const SX = ALVO.x < xRua(1) ? 1 : -1;
+const marca = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.5, 1.3, 1.3)), new THREE.LineBasicMaterial({color:0xF43F5E, transparent:true, opacity:0}));
+marca.position.set(ALVO.x, ALVO.y, ALVO.z); scene.add(marca);
+const palIM = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 1.0, 1.0), new THREE.MeshLambertMaterial({color:0xffffff}), pal.length);
+pal.forEach((p,i)=>{ m4.compose(v1.set(p.x,p.y,p.z), q, v2.set(1,1,1)); palIM.setMatrixAt(i, m4); palIM.setColorAt(i, new THREE.Color('#475569')); });
+scene.add(palIM);
+const COR = { base:new THREE.Color('#475569'), cyan:new THREE.Color('#22D3EE'), ok:new THREE.Color('#22C55E'), div:new THREE.Color('#F43F5E'), branco:new THREE.Color('#ffffff') };
+const tmp = new THREE.Color();
+
+// robôs
+const robos = [];
+for (let r=0; r<8; r++){
+  const g = new THREE.Group();
+  const corpo = new THREE.Mesh(new THREE.BoxGeometry(1.3, .55, 1.6), new THREE.MeshLambertMaterial({color:'#0F172A', emissive:'#0B2533'}));
+  corpo.position.y = .38; g.add(corpo);
+  const aro = new THREE.Mesh(new THREE.BoxGeometry(1.38, .1, 1.68), new THREE.MeshBasicMaterial({color:0x22D3EE})); aro.position.y = .62; g.add(aro);
+  const mastro = new THREE.Mesh(new THREE.BoxGeometry(.14, H-.4, .14), new THREE.MeshLambertMaterial({color:'#1E293B'})); mastro.position.y = (H-.4)/2+.6; g.add(mastro);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(.5, .3, .5), new THREE.MeshBasicMaterial({color:0xA855F7})); cab.position.y = H+.3; g.add(cab);
+  const feixe = new THREE.Mesh(new THREE.PlaneGeometry(2*FD+AW+.2, H), new THREE.MeshBasicMaterial({color:0x22D3EE, transparent:true, opacity:0, side:THREE.DoubleSide, depthWrite:false}));
+  feixe.position.y = H/2+.15; g.add(feixe);
+  g.position.set(xRua(r), 0, L/2+2.2); g.scale.setScalar(0.001);
+  scene.add(g); robos.push({g, feixe, aro});
+}
+const Z0 = L/2+2.2, Z1 = -L/2-2.2;
+const progresso = (r, t) => clamp01((t - T_RUA(r))/DUR);
+const zRobo = (r, t) => {
+  let z = Z0 + (Z1-Z0)*progresso(r,t);
+  if (r===1 && t>REC.ida){ const u = ease(clamp01((t-REC.ida)/(REC.chega-REC.ida))); z = Z1 + (ALVO.z - Z1)*u; }
+  return z;
+};
+
+// câmera (quadros-chave: tempo, posição, alvo)
+const KF = [
+  [0,    [0, 76, 14],   [0, 0, 1]],
+  [5,    [0, 70, 22],   [0, 0, 2]],
+  [9.2,  [-6, 70, 40],  [0, 0, 0]],
+  [14,   [-44, 30, 40], [-4, 2, 0]],
+  [19,   [36, 28, 44],  [2, 2, -2]],
+  [22.4, [30, 26, 34],  [2, 2, -2]],
+  [24.2, [xRua(1)+SX*1.2, 12, ALVO.z+11], [ALVO.x, ALVO.y, ALVO.z]],
+  [26.2, [xRua(1)+SX*1.0, 10.5, ALVO.z+9.5], [ALVO.x, ALVO.y, ALVO.z]],
+  [30,   [14, 64, 52],  [0, 0, 2]],
+];
+const alvo = new THREE.Vector3();
+function cam(t){
+  let i = 0; while (i<KF.length-2 && t>KF[i+1][0]) i++;
+  const u = ease(clamp01((t-KF[i][0])/(KF[i+1][0]-KF[i][0])));
+  const a = KF[i], b = KF[i+1];
+  camera.position.set(...a[1].map((v,j)=>v+(b[1][j]-v)*u));
+  alvo.set(...a[2].map((v,j)=>v+(b[2][j]-v)*u));
+  camera.lookAt(alvo);
+}
+
+// ================= HUD =================
+const lista = $('lista');
+const linhas = RUAS.map(r=>{
+  const d = document.createElement('div'); d.className = 'rua';
+  d.innerHTML = `<b>${r.n}</b><div class="bar"><i></i></div><span class="st">na lista</span>`;
+  lista.appendChild(d); return {d, bar:d.querySelector('i'), st:d.querySelector('.st')};
+});
+const LEG = [
+  [S.s1, 'Visão de cima do armazém: <b>8 ruas</b> de porta-paletes com 4 níveis.'],
+  [S.s2, 'A <b>lista do dia</b> acende as ruas que serão contadas.'],
+  [S.s3, 'Robôs percorrem cada rua e leem as posições: <b class="g">verde</b> confere com o sistema, <b class="r">vermelho</b> é divergência.'],
+  [S.s4, 'O painel recebe cada leitura na hora: <b>paletes contados</b>, <b>divergências</b> e <b>acurácia</b>.'],
+  [S.s5, 'A divergência vai para <b>recontagem</b>: o robô volta à posição e ela fica <b class="g">verde</b>.'],
+];
+const cenaIdx = t => LEG.reduce((a,l,i)=> t>=l[0] ? i : a, 0);
+let legAt = -1;
+function hud(t){
+  const ci = cenaIdx(t);
+  if (ci !== legAt){ legAt = ci; $('leg').innerHTML = LEG[ci][1]; [...$('cn').children].forEach((e,i)=>e.classList.toggle('on', i<=ci)); }
+  const pIn = ease(clamp01((t-S.s2)/.8));
+  $('painel').style.opacity = pIn; $('painel').style.transform = `translateX(${(1-pIn)*40}px)`;
+  const kIn = ease(clamp01((t-S.s3+.3)/.9));
+  $('kpis').style.maxHeight = (kIn*260)+'px'; $('kpis').style.opacity = kIn;
+  const vivo = t >= S.s3;
+  $('p-t').textContent = vivo ? 'Painel ao vivo' : 'Lista do dia';
+  $('p-s').innerHTML = vivo ? (t < S.fim ? '<span class="live">AO VIVO</span>' : 'contagem fechada') : '8 ruas · 1.669 paletes';
+  let c = 0, d = 0;
+  RUAS.forEach((r,i)=>{
+    const p = progresso(i,t), on = t >= S.s2 + .5 + i*.32;
+    c += r.c*p; d += DIV_1A*r.d/SOMA_D*Math.sqrt(p);
+    const L_ = linhas[i]; L_.d.classList.toggle('on', on);
+    L_.bar.style.width = (p*100)+'%';
+    if (p>=1){ L_.st.textContent = r.ac; L_.st.className = 'st ' + (r.d ? (parseFloat(r.ac)<97 ? 'dv' : 'ok') : 'ok'); }
+    else if (p>0){ L_.st.textContent = 'contando'; L_.st.className = 'st c'; }
+    else { L_.st.textContent = on ? 'na lista' : ''; L_.st.className = 'st'; }
+  });
+  c = Math.round(c); d = Math.round(d);
+  if (t >= REC.ok) d = DIV_FINAL;
+  $('k-c').textContent = fmt(c); $('k-cb').style.width = (c/TOTAL_LISTA*100)+'%';
+  $('k-d').textContent = fmt(d);
+  $('k-ds').textContent = t >= REC.ok ? '1 resolvida na recontagem' : t >= REC.ida ? '1 em recontagem' : 'contado ≠ sistema';
+  $('k-a').textContent = c >= 40 ? ((c-d)/c*100).toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:1})+'%' : '—';
+  const fIn = ease(clamp01((t-S.fim)/.7));
+  $('final').style.opacity = fIn; $('final').style.transform = `translateY(${(1-fIn)*24}px)`;
+}
+
+// ================= RENDER =================
+function render(t){
+  // faixas: acendem na lista do dia, ficam verdes ao terminar
+  faixas.forEach((m,r)=>{
+    const on = clamp01((t - (S.s2+.5+r*.32))/.5), p = progresso(r,t);
+    m.material.color.copy(p>=1 ? COR.ok : COR.cyan);
+    m.material.opacity = on * (p>=1 ? .12 : .2 + .1*Math.sin(t*5+r));
+    rotulos[r].material.opacity = .45 + .55*on;
+  });
+  // robôs
+  robos.forEach((R,r)=>{
+    const s = ease(clamp01((t-(S.s3-1.2+r*.08))/.8));
+    R.g.scale.setScalar(Math.max(s, .001));
+    R.g.position.z = zRobo(r,t);
+    const p = progresso(r,t);
+    let op = p>0 && p<1 ? .22 : 0;
+    if (r===1 && t>=REC.chega && t<REC.ok+.3) op = .25 + .2*Math.sin((t-REC.chega)*14);
+    R.feixe.material.opacity = op;
+  });
+  // paletes
+  pal.forEach((p,i)=>{
+    let c = COR.base;
+    if (p.rua >= 0){
+      const zr = zRobo(p.rua, t), pr = progresso(p.rua, t);
+      const passou = pr>=1 || zr < p.z - .7, lendo = pr>0 && Math.abs(zr - p.z) <= .7 && !(p.rua===1 && t>REC.ida);
+      if (lendo) c = COR.cyan;
+      else if (passou && pr>0) c = p.verm ? COR.div : COR.ok;
+      if (p === ALVO && t >= REC.chega){
+        if (t < REC.ok) c = tmp.copy(COR.div).lerp(COR.cyan, .5+.5*Math.sin((t-REC.chega)*14));
+        else c = tmp.copy(COR.branco).lerp(COR.ok, clamp01((t-REC.ok)/.5));
+      }
+    }
+    palIM.setColorAt(i, c);
+  });
+  palIM.instanceColor.needsUpdate = true;
+  const mOn = clamp01((t-REC.ida)/.5) * (1-clamp01((t-S.fim)/.6));
+  marca.material.color.copy(t >= REC.ok ? COR.ok : COR.div);
+  marca.material.opacity = mOn * (t >= REC.ok ? 1 : .55+.45*Math.sin(t*10));
+  marca.scale.setScalar(1 + .08*Math.sin(t*6));
+  cam(t); hud(t);
+  renderer.render(scene, camera);
+}
+
+function ajusta(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w/h;
+  const off = w > 900 ? Math.round(w*.12) : 0;      // centraliza a cena na área à esquerda do painel
+  camera.setViewOffset(w, h, off, 0, w, h); camera.updateProjectionMatrix();
+}
+addEventListener('resize', ()=>{ ajusta(); render(t); }); ajusta();
+
+let t = 0, tocando = true, ult = performance.now();
+if (/rec=1/.test(location.search)){ document.body.classList.add('rec'); tocando = false; }
+$('b-play').onclick = ()=>{ tocando = !tocando; $('b-play').textContent = tocando ? '❚❚ Pausar' : '▶ Continuar'; };
+$('b-re').onclick = ()=>{ t = 0; tocando = true; $('b-play').textContent = '❚❚ Pausar'; };
+window.__seek = s => { t = s; tocando = false; render(t); };
+function loop(){
+  const ag = performance.now(), dt = Math.min(.1, (ag-ult)/1000); ult = ag;
+  if (tocando){ t += dt; if (t > FIM+2.5) t = 0; }
+  render(Math.min(t, FIM));
+  requestAnimationFrame(loop);
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ RUAS.forEach((r,i)=>{ scene.remove(rotulos[i]); rotulos[i] = rotulo(r.n.toUpperCase(), xRua(i), L/2+4.2); }); });
+render(0); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

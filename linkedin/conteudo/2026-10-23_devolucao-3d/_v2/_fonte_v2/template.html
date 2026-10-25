@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CD Aurora · Fluxo de Devoluções</title>
+<style>
+/*FONTS*/
+:root{
+  --bg:#0B1220; --glass:rgba(14,26,46,.55); --borda:rgba(120,200,255,.22); --ink:#EAF6FF; --ink-soft:#A9BBD6; --ink-mute:#6F84A3;
+  --ciano:#22D3EE; --verde:#22C55E; --ambar:#F59E0B; --verm:#EF4444;
+  --display:"BarlowC","Arial Narrow",sans-serif; --body:"Barlow","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--body)}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;z-index:2}
+.vidro{background:var(--glass);border:1px solid var(--borda);border-radius:16px;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 10px 40px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+.topo{top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px 18px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.04em}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--ink-soft);text-transform:uppercase}
+.sep{width:1px;height:30px;background:var(--borda)}
+.data{font-family:var(--display);font-weight:700;font-size:30px;font-variant-numeric:tabular-nums;color:var(--ciano);text-shadow:0 0 14px rgba(34,211,238,.6);min-width:84px;text-align:center}
+.data.pico{color:var(--verm);text-shadow:0 0 14px rgba(239,68,68,.7)}
+.data-s{font-size:12px;color:var(--ink-soft);letter-spacing:.1em;text-transform:uppercase}
+.kpis{top:16px;left:16px;display:flex;flex-direction:column;gap:9px;width:206px}
+.kp{padding:10px 14px}
+.kp .lb{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.kp .v{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.kp .s{font-size:12px;color:var(--ink-mute)}
+.kp.c .v{color:var(--ciano);text-shadow:0 0 12px rgba(34,211,238,.5)} .kp.r .v{color:var(--verm);text-shadow:0 0 12px rgba(239,68,68,.5)}
+.lado{top:16px;right:16px;width:320px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.tt{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.mot{display:grid;grid-template-columns:128px 1fr 40px;gap:8px;align-items:center;font-size:13px;cursor:pointer;padding:1px 0}
+.mot .bar{height:7px;background:rgba(148,180,220,.14);border-radius:4px;overflow:hidden}.mot .bar i{display:block;height:100%;width:0;border-radius:4px}
+.mot b{font-family:var(--display);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.mot.off{opacity:.25}
+.ofensor{display:flex;gap:12px;align-items:center}
+.of-l{display:flex;flex-direction:column;gap:3px;font-size:13px}
+.of-l span{cursor:pointer}.of-l span.off{opacity:.3}
+.of-l i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+#f-aviso{font-size:11.5px;color:var(--ink-mute);line-height:1.3}
+.baixo{left:16px;right:16px;bottom:14px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctrl button,.ctrl select{font:600 13.5px var(--body);color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--borda);border-radius:999px;padding:6px 12px;cursor:pointer}
+.ctrl select option{background:#0E1A2E}
+.ctrl button.on{background:var(--ciano);color:#04121C;border-color:var(--ciano);box-shadow:0 0 12px rgba(34,211,238,.5)}
+.ctrl .div{width:1px;height:22px;background:var(--borda);margin:0 3px}
+.ctrl .dc{font-size:12px;color:var(--ink-mute)}
+.tl{position:relative;padding-top:16px}
+.tl input{width:100%;margin:0;accent-color:var(--ciano)}
+.tl .pico{position:absolute;top:0;transform:translateX(-50%);font-family:var(--display);font-weight:700;font-size:11px;color:var(--verm);white-space:nowrap;text-shadow:0 0 8px rgba(239,68,68,.7)}
+.tl .pico:after{content:"";display:block;width:2px;height:8px;background:var(--verm);margin:1px auto 0;box-shadow:0 0 6px var(--verm)}
+.tl .dts{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-mute)}
+#titulo{position:fixed;left:50%;top:40%;transform:translate(-50%,0);text-align:center;pointer-events:none;z-index:3;opacity:0}
+#titulo h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,76px);letter-spacing:.02em;text-shadow:0 0 30px rgba(34,211,238,.55)}
+#titulo h1 span{color:var(--ciano)}
+#titulo p{margin:6px 0 0;font-size:clamp(13px,1.6vw,18px);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+#final{position:fixed;left:50%;bottom:150px;transform:translate(-50%,0);display:flex;gap:10px;opacity:0;pointer-events:none;z-index:3}
+#final .kp{min-width:170px;text-align:center}
+#tip{position:fixed;z-index:5;display:none;pointer-events:none;padding:8px 12px;font-size:13px;line-height:1.35;max-width:240px}
+.nota{right:18px;bottom:122px;font-size:11.5px;color:var(--ink-mute);pointer-events:none}
+body.rec .ctrl,body.rec #titulo,body.rec #final{display:none}
+body.rec .nota{bottom:80px}
+@media (max-width:820px){
+  .topo{top:8px;padding:6px 10px;gap:8px}.logo{font-size:15px}.logo small{display:none}.data{font-size:22px;min-width:60px}.data-s{display:none}.logo svg{width:22px}
+  .kpis{top:60px;left:8px;width:auto;flex-direction:row;flex-wrap:wrap;gap:6px;right:8px}.kp{padding:5px 9px;flex:1 1 40%}.kp .v{font-size:20px}.kp .lb{font-size:9.5px}.kp .s{display:none}
+  .lado{top:auto;bottom:214px;right:8px;width:190px;padding:8px 10px;gap:5px}.mot{grid-template-columns:82px 1fr 28px;font-size:10px}.ofensor svg{width:58px;height:58px}.of-l{font-size:10px}#f-aviso{display:none}
+  .baixo{left:6px;right:6px;bottom:6px}.ctrl button,.ctrl select{font-size:11.5px;padding:5px 8px}.ctrl .dc,.ctrl .div{display:none}.nota{display:none}.tl .pico{font-size:9px}
+  #final{flex-wrap:wrap;width:92vw;justify-content:center;bottom:200px}#final .kp{min-width:40%}
+}
+</style>
+</head>
+<body>
+<canvas id="cena" aria-label="Animação 3D cinematográfica do fluxo de devoluções de um centro de distribuição fictício"></canvas>
+
+<div class="hud topo vidro">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#22D3EE" stroke-width="2"/><path d="M8 17 l5 5 l9 -12" fill="none" stroke="#22C55E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>Vitalis Nutri<small>CD Aurora · devoluções</small></div></div>
+  <span class="sep"></span>
+  <div><div class="data" id="data">01/09</div><div class="data-s" id="data-s">turno da noite</div></div>
+</div>
+
+<div class="hud kpis">
+  <div class="kp vidro c"><div class="lb">Registros</div><div class="v" id="k-reg">0</div><div class="s">de devolução · total 853</div></div>
+  <div class="kp vidro"><div class="lb">Unidades</div><div class="v" id="k-un">0</div><div class="s">recebidas · total 47.768</div></div>
+  <div class="kp vidro r"><div class="lb">% Descarte</div><div class="v">1,6%</div><div class="s" id="k-desc-s">das unidades</div></div>
+  <div class="kp vidro"><div class="lb">Caminhões</div><div class="v" id="k-cam">0</div><div class="s" id="k-cam-s">na doca agora</div></div>
+</div>
+
+<div class="hud lado vidro">
+  <div class="tt">Motivos · registros</div>
+  <div id="motivos"></div>
+  <div class="tt">Responsável (ofensor)</div>
+  <div class="ofensor"><svg id="anel" width="96" height="96" viewBox="0 0 96 96"></svg><div class="of-l" id="of-l"></div></div>
+  <div id="f-aviso" style="display:none">Os dados não ligam motivo a responsável: o filtro destaca o anel, sem recolorir as caixas.</div>
+</div>
+
+<div class="hud baixo vidro">
+  <div class="ctrl">
+    <button id="b-play">❚❚ Pausar</button>
+    <button data-vel="1" class="on">1x</button><button data-vel="2">2x</button><button data-vel="4">4x</button>
+    <span class="div"></span>
+    <button id="b-modo">Modo livre</button>
+    <select id="f-mot" aria-label="Filtro por motivo"></select>
+    <select id="f-resp" aria-label="Filtro por responsável"></select>
+    <span class="div"></span>
+    <button id="b-som">🔇 Som</button>
+    <button id="b-qual">Qualidade: alta</button>
+    <span class="dc">arraste para girar · roda/pinça para zoom · clique numa zona para focar</span>
+  </div>
+  <div class="tl" id="tl">
+    <input type="range" id="linha" min="0" max="1000" value="0" aria-label="Linha do tempo">
+    <div class="dts"><span>01/09</span><span>15/09</span><span>01/10</span><span>20/10</span></div>
+  </div>
+</div>
+<div class="hud nota">Empresa, pessoas, transportadoras e produtos fictícios · distribuição diária ilustrativa</div>
+
+<div id="titulo"><h1>CD Aurora <span>|</span> Fluxo de Devoluções</h1><p>Vitalis Nutri · 01/09 a 20/10</p></div>
+<div id="final">
+  <div class="kp vidro c"><div class="lb">Registros</div><div class="v">853</div></div>
+  <div class="kp vidro"><div class="lb">Unidades</div><div class="v">47.768</div></div>
+  <div class="kp vidro r"><div class="lb">Descarte</div><div class="v">1,6%</div></div>
+  <div class="kp vidro"><div class="lb">Maior motivo</div><div class="v" style="font-size:22px">Div. Comercial 74%</div></div>
+</div>
+<div id="tip" class="vidro"></div>
+
+<script>/*APP*/</script>
+</body>
+</html>

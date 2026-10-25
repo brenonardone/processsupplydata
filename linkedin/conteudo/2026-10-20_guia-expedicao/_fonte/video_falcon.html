@@ -1,0 +1,71 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+@font-face{font-family:BC;src:url(fonts/BarlowCondensed-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:BC;src:url(fonts/BarlowCondensed-Bold.ttf);font-weight:700}
+@font-face{font-family:BC;src:url(fonts/BarlowCondensed-SemiBold.ttf);font-weight:600}
+@font-face{font-family:B;src:url(fonts/Barlow-Regular.ttf);font-weight:400}
+@font-face{font-family:B;src:url(fonts/Barlow-Medium.ttf);font-weight:500}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#fff;color:#000;font-family:B}
+#bgk{position:absolute;inset:0;background:#000}
+.top,.bot{position:absolute;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font:600 24px BC;letter-spacing:.18em;z-index:3}
+.top{top:40px;border-bottom:3px solid currentColor;padding-bottom:26px}.top i{display:inline-grid;place-items:center;width:38px;height:38px;background:currentColor;margin-right:18px;vertical-align:middle}.top i b{color:#fff;mix-blend-mode:difference;font-size:22px}
+.bot{bottom:40px;border-top:2px solid currentColor;padding-top:22px;font:400 24px B;letter-spacing:0}
+.sc{position:absolute;left:72px;right:72px;top:170px;opacity:0;z-index:2}
+.eb{font:600 24px BC;letter-spacing:.22em;color:#555;margin-bottom:18px}
+h1{font:800 120px/0.95 BC;text-transform:uppercase}
+h2{font:800 92px/0.98 BC;text-transform:uppercase;margin-bottom:40px}
+.k4{display:grid;grid-template-columns:1fr 1fr;gap:34px 44px}
+.k4 div{border-top:3px solid #000;padding-top:14px}.k4 b{display:block;font:800 120px/1 BC}.k4 span{font-size:30px;color:#333}
+.fun{background:#000;color:#fff;padding:40px 40px 30px;display:grid;gap:26px}
+.fr{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:20px}.fr span{font:700 32px BC;letter-spacing:.1em}
+.fr .bx{height:84px;position:relative}.fr .bx i{position:absolute;inset:0 auto 0 0;background:#fff}.fr .bx b{position:absolute;left:18px;top:12px;font:800 54px BC;color:#000;white-space:nowrap}
+.dv{display:grid;gap:26px}.dr{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:20px;border-bottom:1px solid #ccc;padding-bottom:20px}
+.dr b{font:700 44px BC}.dr .bx{height:70px;background:#eee;position:relative}.dr .bx i{position:absolute;inset:0 auto 0 0}.dr .bx em{position:absolute;top:8px;font:800 50px BC;font-style:normal}
+.hm{display:grid;grid-template-columns:110px repeat(7,1fr);gap:8px;font:700 30px BC}
+.hm .h{text-align:center;color:#555;letter-spacing:.1em}.hm .c{height:150px;display:flex;align-items:flex-end;padding:10px;font:800 36px BC}
+.cap{position:absolute;left:72px;right:72px;bottom:150px;background:#000;color:#fff;font:600 40px/1.25 B;padding:24px 30px;border-left:10px solid #fff;outline:3px solid #000;opacity:0;z-index:4}
+</style></head><body>
+<div id="bgk"></div>
+<div class="top" id="top"><span><i><b>F</b></i>FALCON · GUIA DE EXPEDIÇÃO</span><span>DADOS FICTÍCIOS</span></div>
+<div class="sc" id="s0" style="color:#fff;top:300px"><div class="eb" style="color:#aaa">FECHAMENTO DA EXPEDIÇÃO · 8 SEMANAS</div><h1>54 dias<br>de expedição<br>em 9 seções</h1></div>
+<div class="sc" id="s1"><div class="eb">§ 01 · INDICADORES DO PERÍODO</div><h2>Os 4 números<br>do período</h2><div class="k4">
+<div><b id="n0">0</b><span>pedidos no período</span></div><div><b id="n1">0</b><span>itens separados</span></div>
+<div><b id="n2">0</b><span>SLA de entrega no prazo</span></div><div><b id="n3">0</b><span>pedidos atrasados</span></div></div></div>
+<div class="sc" id="s2"><div class="eb">§ 02 · FLUXO DE EXPEDIÇÃO</div><h2>Só 3.174 entregues<br>de 19.060?</h2><div class="fun" id="fun"></div></div>
+<div class="sc" id="s3"><div class="eb">§ 05 · LIBERADO × APONTADO</div><h2>95% de divergência<br>não é erro de pessoa</h2><div class="dv" id="dv"></div></div>
+<div class="sc" id="s4"><div class="eb">§ 08 · DIA DA SEMANA E CANAL</div><h2>B2B para no fim<br>de semana. B2C não.</h2><div class="hm" id="hm"></div></div>
+<div class="sc" id="s5" style="color:#fff;top:380px"><h1>Todo número<br>tem leitura.</h1><p style="font:400 40px/1.4 B;color:#bbb;margin-top:40px">O que ele mede, o que não mede e qual ação pede.</p></div>
+<div class="cap" id="cap"></div>
+<div class="bot" id="bot"><span>[SEU NOME]</span><span>Empresa X · CD Norte · dados fictícios</span></div>
+<script>
+const $=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3);
+const win=(t,a,b,f=.4)=>Math.min(ease((t-a)/f),ease((b-t)/f));
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const K=[[19060,fmt],[62557,fmt],[5.9,v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%'],[3848,fmt]];
+const FUN=[['EMITIDO',19060],['FATURADO',18779],['EM TRANSPORTE',15244],['ENTREGUE',3174]];
+$('fun').innerHTML=FUN.map((f,i)=>`<div class="fr"><span>${f[0]}</span><div class="bx"><i id="fi${i}"></i><b id="fb${i}">${fmt(f[1])}</b></div></div>`).join('');
+const DV=[['Produto 01',95.8,'#000'],['Produto 02',94.1,'#000'],['Produto 03',26.4,'#888'],['Produto 04',12.7,'#888']];
+$('dv').innerHTML=DV.map((d,i)=>`<div class="dr"><b>${d[0]}</b><div class="bx"><i id="di${i}" style="background:${d[2]}"></i><em id="de${i}"></em></div></div>`).join('');
+const DIAS=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'], B2B=[1237,880,709,702,834,104,57], B2C=[2200,2443,2327,1963,1919,2007,1678];
+let h='<span></span>'+DIAS.map(d=>`<span class="h">${d}</span>`).join('');
+[['B2B',B2B],['B2C',B2C]].forEach(([n,v])=>{const m=Math.max(...v);h+=`<span style="align-self:center">${n}</span>`+v.map((x,i)=>{const p=x/m,g=Math.round(235-p*235);return `<div class="c" id="h${n}${i}" style="background:rgb(${g},${g},${g});color:${p>.45?'#fff':'#000'}">${fmt(x)}</div>`}).join('')});
+$('hm').innerHTML=h;
+const CAPS=[[0.4,4.2,'Duas exportações do sistema viraram um guia para a liderança.'],[4.6,11,'Quatro números resumem o período. Cada um vem com nota de leitura.'],
+[11.4,18,'Não é gargalo: é corte do período. O que saiu nas últimas semanas ainda não chegou.'],[18.4,25,'Erro que se repete no mesmo item aponta para o cadastro, não para o conferente.'],
+[25.4,30.6,'Escala da equipe: B2B de segunda a sexta, B2C sete dias por semana.'],[31,34,'Dados fictícios/anonimizados para fins ilustrativos.']];
+function render(t){
+  const dark=t<4.4||t>30.8; $('bgk').style.opacity=dark?1:0;
+  ['top','bot'].forEach(id=>$(id).style.color=dark?'#fff':'#000');
+  [[0,4.4],[4.4,11.2],[11.2,18.2],[18.2,25.2],[25.2,30.8],[30.8,35]].forEach(([a,b],i)=>{const o=win(t,a,b,.35);$('s'+i).style.opacity=o;$('s'+i).style.transform=`translateY(${(1-o)*24}px)`});
+  K.forEach((k,i)=>{$('n'+i).textContent=k[1](k[0]*ease((t-5-i*.6)/1.6));});
+  FUN.forEach((f,i)=>{const p=ease((t-12-i*.7)/1.2);$('fi'+i).style.width=f[1]/19060*100*p+'%';$('fb'+i).style.opacity=cl((t-12.6-i*.7)/.4);
+    if(i===3){$('fb3').style.color='#fff';$('fb3').style.left=(f[1]/19060*100+2)+'%';}});
+  DV.forEach((d,i)=>{const p=ease((t-19-i*.6)/1.2),w=d[1]*p;$('di'+i).style.width=w+'%';const e=$('de'+i);
+    e.textContent=(d[1]*p).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+    if(d[1]>50){e.style.right=(100-w+1.5)+'%';e.style.left='auto';e.style.color='#fff'}else{e.style.left=(w+1.5)+'%';e.style.color='#000'}});
+  DIAS.forEach((d,i)=>{$('hB2B'+i).style.opacity=cl((t-26-i*.15)/.4);$('hB2C'+i).style.opacity=cl((t-26.9-i*.15)/.4);
+    const fim=i>4&&t>28.6; $('hB2B'+i).style.outline=fim?'5px solid #000':'none';$('hB2B'+i).style.outlineOffset='-5px';});
+  const c=CAPS.find(([a,b])=>t>=a&&t<b),ce=$('cap'); if(c){ce.textContent=c[2];ce.style.opacity=win(t,c[0],c[1],.3)}else ce.style.opacity=0;
+}
+render(0);
+</script></body></html>
