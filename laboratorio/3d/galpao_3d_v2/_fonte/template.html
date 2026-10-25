@@ -77,6 +77,8 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--ciano)}
 #tip .cd{font:700 13px var(--mono);color:var(--ciano);letter-spacing:.08em}
 #tip .pd{color:var(--txt);font-weight:600}
 #tip .mt{font:500 10.5px var(--mono);color:var(--txt2)}
+#dbg{position:fixed;z-index:6;top:20px;left:50%;transform:translateX(-50%);display:none;padding:8px 12px;font:500 10.5px/1.6 var(--mono);color:var(--txt2);white-space:pre}
+#dbg.on{display:block}
 #erro{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--txt2)}
 #fim{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;background:radial-gradient(ellipse 900px 420px at center,rgba(3,6,12,.82),rgba(3,6,12,.35) 60%,transparent)}
 #fim .t{font-weight:300;font-size:clamp(26px,4.4vw,54px);letter-spacing:.42em;text-transform:uppercase;padding-left:.42em}
@@ -131,6 +133,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--ciano)}
   </div>
 </div>
 <div id="tip" class="vidro"></div>
+<div id="dbg" class="vidro" aria-live="off"></div>
 
 <script type="application/json" id="dados">/*DADOS*/</script>
 <script>/*THREE*/</script>
@@ -183,7 +186,7 @@ const canvas = $('cena');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true}); }
 catch(e){ $('erro').style.display='flex'; return; }
-const DPR = Math.min(window.devicePixelRatio||1, 1.5);
+let DPR = Math.min(window.devicePixelRatio||1, 1.5);
 renderer.setPixelRatio(DPR);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .82;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -547,7 +550,30 @@ function quadro(){
   if (sombraSuja && (palFim || ++nQ%10===0)){ renderer.shadowMap.needsUpdate = true; sombraSuja = false; }
   composer.render(); sujo = false;
 }
-function loop(){ quadro(); requestAnimationFrame(loop); }
+// ---------- desempenho: painel de medição (tecla D ou ?debug=1) e qualidade adaptativa ----------
+// Se a média ficar abaixo de 28 FPS por 2 s, desliga em ordem: bloom → sombra → resolução 1x. ?q=alta trava a qualidade.
+const QS = new URLSearchParams(location.search), NIVEIS = ['alta','sem bloom','sem sombra','resolução 1x'];
+let nivel = 0, jan = {t0:performance.now(), n:0}, fpsMed = 0;
+renderer.info.autoReset = false;
+function baixaQualidade(){
+  nivel++;
+  if (nivel===1) bloom.enabled = false;
+  if (nivel===2){ sol.castShadow = false; renderer.shadowMap.enabled = false; }
+  if (nivel===3){ DPR = 1; renderer.setPixelRatio(1); redimensiona(); }
+}
+if (QS.get('debug')==='1') $('dbg').classList.add('on');
+addEventListener('keydown', e=>{ if ((e.key==='d'||e.key==='D') && !e.target.closest('input')) $('dbg').classList.toggle('on'); });
+function mede(){
+  const agora = performance.now(); jan.n++;
+  if (agora-jan.t0 < 2000) return;
+  fpsMed = jan.n*1000/(agora-jan.t0); jan = {t0:agora, n:0};
+  if (fpsMed<28 && nivel<3 && QS.get('q')!=='alta' && !document.hidden && !window.__gravando) baixaQualidade();
+  if ($('dbg').classList.contains('on')){ const i = renderer.info;
+    $('dbg').textContent = `FPS ${fpsMed.toFixed(0)} · ${(1000/fpsMed).toFixed(1)} ms/quadro · qualidade: ${NIVEIS[nivel]}\n`+
+      `draw calls ${i.render.calls} · triângulos ${fmt(i.render.triangles)} · geometrias ${i.memory.geometries} · texturas ${i.memory.textures}\n`+
+      `pixel ratio ${DPR} · ${innerWidth}×${innerHeight} · ${livre?'modo livre':'roteiro '+t.toFixed(1)+'s'}${filtro?' · rua '+filtro:''}`; }
+}
+function loop(){ renderer.info.reset(); quadro(); mede(); requestAnimationFrame(loop); }
 
 // ---------- interação ----------
 const ptrs = new Map(); let modoPan = false, pinch0 = 0;
