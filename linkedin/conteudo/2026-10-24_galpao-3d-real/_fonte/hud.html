@@ -1,0 +1,26 @@
+<canvas id="cena" aria-label="Galpão 3D: estoque por posição e fluxo de um dia"></canvas>
+<div id="erro">Este navegador não conseguiu abrir o 3D (WebGL desligado).</div>
+<div class="hud topo">
+  <div class="kicker">CD Norte · Empresa X · Lado A</div>
+  <h1>Galpão <b>3D</b></h1>
+  <p class="leg" id="leg"></p>
+  <label class="vidro busca"><span>BUSCAR</span><input id="q" placeholder="ex.: Item 001" autocomplete="off"></label>
+</div>
+<div class="hud direita">
+  <div class="vidro kp"><div class="lb">Posições operantes</div><div class="v" id="k-op">0</div></div>
+  <div class="vidro kp"><div class="lb">Ocupação</div><div class="v" id="k-pal">0</div><div class="bar"><i id="k-bar"></i></div></div>
+  <div class="vidro kp" id="info"></div>
+</div>
+<div id="fim"><div class="t">Um dia · Lado A</div><div class="row" id="fim-row"></div></div>
+<div class="hud base">
+  <div class="legenda" id="legenda"></div>
+  <div class="nota">Dados fictícios/anonimizados para fins ilustrativos</div>
+  <div class="vidro ctrl">
+    <button class="btn ic" id="b-play" aria-label="Pausar ou continuar">❚❚</button>
+    <button class="btn ic" id="b-replay" aria-label="Recomeçar">↺</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Linha do tempo">
+    <span class="tempo" id="tempo">0,0s</span>
+    <button class="btn" id="b-livre" aria-pressed="false">Modo livre</button>
+  </div>
+</div>
+<div id="tip" class="vidro"></div>

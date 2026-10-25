@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de Ocupação do Armazém</title>
+<style>
+:root{
+  --bg:#0B0F19; --surface:#151B2B; --surface-2:#1C2438; --ink:#E6EDF7; --ink-soft:#9AA8C2; --ink-mute:#62708C;
+  --line:rgba(154,168,194,.16); --blue:#3B82F6; --cyan:#22D3EE;
+  --ok:#3B82F6; --warn:#FBBF24; --crit:#FB7185; --none:#334155;
+  --radius:16px; --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(59,130,246,.18),transparent 60%),radial-gradient(700px 400px at 0% 0%,rgba(34,211,238,.10),transparent 55%),var(--bg);
+  color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;padding:28px 16px 48px;min-height:100vh}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.num{font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-weight:800;font-size:clamp(26px,4vw,38px);margin:4px 0 0;line-height:1.1;letter-spacing:-.01em}
+.sub{color:var(--ink-soft);margin:6px 0 0;max-width:70ch}
+.stamp{font-size:12px;font-weight:600;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+.btn,.seg button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap}
+.seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kp{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.kp .lb{font-size:12px;font-weight:600;color:var(--ink-soft)}
+.kp .v{font-size:32px;font-weight:800;line-height:1.1}
+.kp .s{font-size:13px;color:var(--ink-soft)}
+.kp.hl{background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(34,211,238,.18));border-color:rgba(34,211,238,.45)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;min-width:0}
+.ph{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-bottom:14px}
+h2{font-size:14px;font-weight:700;margin:0;color:var(--ink)}
+.hint{font-size:13px;color:var(--ink-mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.bars{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr) 120px;align-items:center;gap:10px;font-size:13.5px}
+.row .k{font-weight:600;color:var(--ink-soft)}
+.track{position:relative;height:18px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--ok);transition:width .45s ease-out}
+.fill.w{background:var(--warn)} .fill.c{background:var(--crit)}
+.lim{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--ink-soft);opacity:.6}
+.row .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .val small{color:var(--ink-mute)}
+.heat{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:4px}
+.heat .col{display:grid;grid-template-rows:repeat(10,1fr);gap:3px}
+.heat .cell{aspect-ratio:2.6/1;border-radius:3px;background:var(--surface-2)}
+.heat .lbl{font-size:10px;color:var(--ink-mute);text-align:center;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--ink-soft);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sides{display:grid;gap:14px}
+.side .t{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink-soft)}
+.side .t b{font-size:20px;color:var(--ink)}
+.bar{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:5px}
+.alerts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.al{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.chip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;text-align:center;align-self:start}
+.chip.c{background:rgba(251,113,133,.16);color:var(--crit)} .chip.w{background:rgba(251,191,36,.16);color:var(--warn)} .chip.i{background:var(--surface-2);color:var(--ink-soft)}
+.al .m{display:block;color:var(--ink-soft);font-size:13px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.br .n{font-weight:700;font-variant-numeric:tabular-nums}
+.br.minus .n{color:var(--crit)} .br.tot{border-bottom:0;border-top:2px solid var(--ink-soft);font-weight:700}
+#tip{position:fixed;pointer-events:none;background:#0F172A;color:var(--ink);border:1px solid rgba(34,211,238,.5);font-size:12.5px;padding:7px 10px;border-radius:8px;opacity:0;transform:translate(-50%,-115%);z-index:9;white-space:nowrap}
+#tip.on{opacity:1}
+.foot{font-size:12.5px;color:var(--ink-mute)}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+@media (max-width:600px){.row{grid-template-columns:60px minmax(0,1fr) 90px}.row .val small{display:none}.heat{gap:2px}.heat .col{gap:2px}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Empresa X · Centro de Distribuição</div>
+      <h1>Ocupação do armazém por rua</h1>
+      <p class="sub">Posições operantes, ocupadas e livres por rua, com os pontos em que o controle manual e o cadastro do sistema não batem.</p>
+    </div>
+    <div class="seg"><span class="stamp" id="stamp"></span><button type="button" class="btn" id="csv">Exportar CSV</button></div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid2">
+    <section class="panel">
+      <div class="ph"><h2>Ocupação por rua</h2>
+        <div class="seg" role="group" aria-label="Filtro">
+          <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+          <button type="button" data-f="cheias" aria-pressed="false">Acima de 90%</button>
+          <button type="button" data-f="folga" aria-pressed="false">Abaixo de 75%</button>
+          <button type="button" data-f="ordem" aria-pressed="false">Ordenar por taxa</button>
+        </div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--ok)"></i>até 90%</span>
+        <span><i class="sw" style="background:var(--warn)"></i>90% a 95%</span>
+        <span><i class="sw" style="background:var(--crit)"></i>acima de 95%</span>
+        <span><i class="sw" style="border-left:2px dashed var(--ink-soft)"></i>meta 90%</span>
+      </div>
+    </section>
+    <div class="sides">
+      <section class="panel"><div class="ph"><h2>Ocupação por setor</h2></div><div class="sides" id="setores"></div></section>
+      <section class="panel"><div class="ph"><h2>De paletes a posições ocupadas</h2></div><div id="bridge"></div></section>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="ph"><h2>Mapa de calor · Setor A</h2><span class="hint">cada coluna é uma rua; cada bloco, 10% das posições operantes</span></div>
+    <div class="heat" id="heat"></div>
+  </section>
+
+  <section class="panel"><div class="ph"><h2>Pontos a corrigir</h2></div><ul class="alerts" id="alerts"></ul></section>
+
+  <p class="foot">Dados fictícios/anonimizados para fins ilustrativos. Ocupação = posições operantes com pelo menos um palete. [SEU NOME]</p>
+</div>
+<div id="tip"></div>
+<script>
+const D = /*__DADOS__*/{};
+(function(){
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n).toLocaleString('pt-BR');
+  const fp = v => v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+  const cls = t => t>95 ? 'c' : t>=90 ? 'w' : '';
+  const ruas = D.ruas.map(([nome,cap,ino,oc],i)=>({i,nome,cap,ino,op:cap-ino,oc,liv:cap-ino-oc,tx:oc/(cap-ino)*100}));
+  const tx = D.oc/D.op*100, cheias = ruas.filter(r=>r.tx>95).length, min = ruas.reduce((a,b)=>a.tx<b.tx?a:b);
+
+  $('stamp').textContent = D.ref;
+  $('kpis').innerHTML = [
+    ['Ocupação · Setor A', fp(tx), `${fmt(D.oc)} de ${fmt(D.op)} operantes`, 'hl'],
+    ['Posições livres', fmt(D.op-D.oc), 'prontas para receber palete'],
+    ['Posições inoperantes', fmt(D.ino), `${fp(D.ino/D.cap*100)} da estrutura`],
+    ['Ruas acima de 95%', cheias, `menor ocupação: ${min.nome} (${fp(min.tx)})`],
+    ['Paletes fora do cadastro', fmt(D.fora), 'alocados em endereço inexistente'],
+  ].map(([lb,v,s,c])=>`<div class="kp ${c||''}"><span class="lb">${lb}</span><span class="v num">${v}</span><span class="s">${s}</span></div>`).join('');
+
+  const tip = $('tip');
+  const hover = (n,h)=>{n.addEventListener('mousemove',e=>{tip.innerHTML=h;tip.classList.add('on');tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px'});n.addEventListener('mouseleave',()=>tip.classList.remove('on'));};
+  const tipRua = r => `<b>${r.nome}</b><br>${fmt(r.oc)} ocupadas de ${fmt(r.op)} · ${fp(r.tx)}<br>${fmt(r.liv)} livres · ${fmt(r.ino)} inoperantes`;
+
+  let filtro='todas';
+  function barras(){
+    let l = ruas.slice();
+    if(filtro==='cheias') l = l.filter(r=>r.tx>90);
+    if(filtro==='folga') l = l.filter(r=>r.tx<75);
+    if(filtro==='ordem') l.sort((a,b)=>b.tx-a.tx);
+    const box=$('bars'); box.innerHTML='';
+    l.forEach(r=>{
+      const d=document.createElement('div'); d.className='row';
+      d.innerHTML=`<span class="k">${r.nome}</span><div class="track"><div class="fill ${cls(r.tx)}" style="width:0"></div><span class="lim" style="left:90%"></span></div><span class="val">${fp(r.tx)} <small>${fmt(r.oc)}/${fmt(r.op)}</small></span>`;
+      box.appendChild(d); hover(d,tipRua(r));
+      requestAnimationFrame(()=>requestAnimationFrame(()=>d.querySelector('.fill').style.width=Math.min(100,r.tx)+'%'));
+    });
+  }
+  document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+    filtro=b.dataset.f; document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b)); barras();
+  }));
+  barras();
+
+  const B = D.setorB;
+  $('setores').innerHTML = [['Setor A',D.oc,D.op],['Setor B',B.oc,B.op],['Total',D.oc+B.oc,D.op+B.op]].map(([n,o,p])=>
+    `<div class="side"><div class="t"><span>${n}</span><span><b class="num">${fp(o/p*100)}</b> · ${fmt(o)}/${fmt(p)}</span></div><div class="bar"><i style="width:${o/p*100}%"></i></div></div>`).join('');
+
+  $('bridge').innerHTML = [
+    ['','Paletes alocados no sistema',D.paletes],
+    ['minus','Fora do cadastro de posições',-D.fora],
+    ['minus','Em posição marcada como inoperante',-D.em_inop],
+    ['minus','Segundo palete na mesma posição',-D.dup],
+    ['tot','Posições ocupadas',D.oc],
+  ].map(([c,t,n])=>`<div class="br ${c}"><span>${t}</span><span class="n">${n<0?'−'+fmt(-n):fmt(n)}</span></div>`).join('');
+
+  const heat=$('heat');
+  ruas.forEach(r=>{
+    const c=document.createElement('div'); c.className='col';
+    const n=Math.round(r.tx/10);
+    for(let k=9;k>=0;k--){const e=document.createElement('div');e.className='cell';
+      if(k<n) e.style.background = r.tx>95?'var(--crit)':r.tx>=90?'var(--warn)':`rgba(59,130,246,${.35+.065*k})`;
+      c.appendChild(e);}
+    const w=document.createElement('div'); w.appendChild(c);
+    const lb=document.createElement('div'); lb.className='lbl'; lb.textContent=r.nome.replace('Rua ','').replace('Drive-in','DI'); w.appendChild(lb);
+    heat.appendChild(w); hover(w,tipRua(r));
+  });
+
+  const al=[
+    ['c','Crítico',`${cheias} ruas acima de 95%`,`${ruas.filter(r=>r.tx>95).map(r=>r.nome).join(' e ')} quase sem posição livre; ${min.nome} está em ${fp(min.tx)}.`],
+    ['w','Atenção',`${fmt(D.fora)} paletes em endereço fora do cadastro`,`O controle manual somava ${fmt(D.mapa_manual)} ocupadas; o sistema confirma ${fmt(D.oc)}.`],
+    ['w','Atenção',`${fmt(D.em_inop)} paletes em posição inoperante`,'Posição bloqueada recebendo palete: corrigir cadastro ou realocar.'],
+    ['i','Info',`${fmt(D.dup)} posição com dois paletes`,'Conferir no endereço antes de liberar novas entradas.'],
+  ];
+  $('alerts').innerHTML = al.map(([c,l,b,m])=>`<li class="al"><span class="chip ${c}">${l}</span><span><b>${b}</b><span class="m">${m}</span></span></li>`).join('');
+
+  $('csv').addEventListener('click',()=>{
+    const l=[['rua','posicoes','inoperantes','operantes','ocupadas','livres','ocupacao_pct']].concat(ruas.map(r=>[r.nome,r.cap,r.ino,r.op,r.oc,r.liv,r.tx.toFixed(1)]));
+    const blob=new Blob(['﻿'+l.map(x=>x.join(';')).join('\n')],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ocupacao_por_rua.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
+</body>
+</html>

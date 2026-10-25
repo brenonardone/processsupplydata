@@ -1,0 +1,217 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+:root{--bg:#F5F5F5;--ink:#1E1614;--soft:#6B5F5A;--mute:#9C908B;--red:#E00000;--bar:#C8161D;--blue:#4A76B4;--gold:#C38E45;--green:#3E9B72;--card:#FDFCFC;--line:#ECE3E1}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"DejaVu Sans",sans-serif;position:relative}
+.mono{font-family:"Liberation Mono","DejaVu Sans Mono",monospace;font-weight:700}
+#bg{position:absolute;inset:0;background:
+ radial-gradient(1100px 380px at 50% 640px,rgba(230,120,120,.20),transparent 70%),
+ linear-gradient(180deg,#F6F6F6 0,#F5F4F4 520px,#F2E2E1 660px,#F5F3F3 700px,#F3EEEE 1080px)}
+#floor{position:absolute;left:-600px;right:-600px;top:680px;height:900px;transform-origin:50% 0;transform:perspective(420px) rotateX(62deg);
+ background:linear-gradient(rgba(214,90,90,.15) 1.2px,transparent 1.2px) 0 0/64px 64px,linear-gradient(90deg,rgba(214,90,90,.15) 1.2px,transparent 1.2px) 0 0/64px 64px}
+#sky{position:absolute;left:0;right:0;top:600px;height:80px;background:linear-gradient(180deg,transparent,rgba(232,150,150,.25))}
+.dot{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(150,120,120,.35)}
+.br{position:absolute;width:42px;height:42px;border-color:#E05A5A;border-style:solid;opacity:.85}
+.hd{position:absolute;left:64px;top:44px;display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.22em;color:var(--soft);z-index:3}
+.hd .ot{width:34px;height:34px;border:1.5px solid var(--red);border-radius:8px;display:grid;place-items:center;color:var(--red);font-size:12px;letter-spacing:0;box-shadow:0 0 14px rgba(224,0,0,.35);background:#fff}
+.hd b{color:var(--ink)}
+.hr{position:absolute;right:64px;top:50px;font-size:13px;letter-spacing:.22em;color:var(--soft);z-index:3;display:flex;align-items:center;gap:8px}
+.hr i{width:8px;height:8px;border-radius:50%;background:#1B8A5A;box-shadow:0 0 6px #1B8A5A}.hr b{color:var(--ink)}
+.prog{position:absolute;left:64px;right:64px;top:997px;display:grid;grid-template-columns:repeat(10,1fr);gap:6px;z-index:3}
+.prog span{height:3px;background:rgba(200,160,160,.35);position:relative}.prog span i{position:absolute;inset:0;background:linear-gradient(90deg,#7A1414,#C8161D);transform-origin:left}
+.ft{position:absolute;left:64px;top:1024px;font-size:13px;letter-spacing:.2em;color:var(--soft);z-index:3}
+.tm{position:absolute;right:64px;top:1024px;font-size:13px;letter-spacing:.2em;color:var(--soft);z-index:3}
+.sc{position:absolute;inset:0;opacity:0;z-index:2}
+.eb{position:absolute;left:120px;top:148px;font-size:16px;letter-spacing:.32em;color:var(--soft)}.eb em{font-style:normal;color:var(--red);margin-left:14px}
+.tt{position:absolute;left:120px;top:178px;font-size:66px;font-weight:400;letter-spacing:-.005em;white-space:nowrap}.tt b{font-weight:700}
+.card{position:absolute;background:var(--card);border:1px solid #EBE4E3;border-radius:18px;box-shadow:0 18px 40px -22px rgba(120,60,60,.28)}
+.card:before{content:"";position:absolute;left:18px;top:-1px;width:60px;height:2px;background:var(--red)}
+.lbl{font-size:13px;letter-spacing:.26em;color:var(--soft)}
+.huge{font-weight:700;letter-spacing:-.01em;background:linear-gradient(180deg,#1E1614 35%,#7E1414);-webkit-background-clip:text;color:transparent}
+.n{font-weight:700}
+.bar{height:16px;border-radius:8px;background:#F1E8E7;overflow:hidden;position:relative}.bar i{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.leg{display:inline-flex;align-items:center;gap:8px}.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style></head><body>
+<div id="bg"></div><div id="sky"></div><div id="floor"></div><div id="dots"></div>
+<div class="br" style="left:28px;top:24px;border-width:2px 0 0 2px"></div><div class="br" style="right:28px;top:24px;border-width:2px 2px 0 0"></div>
+<div class="br" style="left:28px;bottom:24px;border-width:0 0 2px 2px"></div><div class="br" style="right:28px;bottom:24px;border-width:0 2px 2px 0"></div>
+<div class="hd mono"><span class="ot">OT</span><b>ORBITAL TWIN</b> · CD NORTE · EMPRESA X</div>
+<div class="hr mono"><i></i>MÊS DE REFERÊNCIA · <b id="cnt">01/10</b> · <span id="sec">ABERTURA</span></div>
+<div class="prog" id="prog"></div>
+<div class="ft mono">DADOS FICTÍCIOS · ANONIMIZADOS PARA FINS ILUSTRATIVOS</div>
+<div class="tm mono" id="tm">00:00 / 01:20</div>
+<div class="sc" id="s0">
+ <svg id="orb" style="position:absolute;left:660px;top:240px" width="600" height="600" viewBox="0 0 600 600">
+  <circle cx="300" cy="300" r="270" fill="none" stroke="#C9A9A5" stroke-width="2" stroke-dasharray="2 8"/>
+  <circle id="o1" cx="300" cy="300" r="230" fill="none" stroke="#E05A5A" stroke-width="3" stroke-dasharray="130 30 220 26 300 40"/>
+  <circle id="o2" cx="300" cy="300" r="190" fill="none" stroke="#8C7A76" stroke-width="2" stroke-dasharray="3 7"/>
+  <circle id="o3" cx="300" cy="300" r="150" fill="none" stroke="#D9B98A" stroke-width="3" stroke-dasharray="60 160 50 200"/>
+  <circle cx="300" cy="300" r="110" fill="rgba(230,120,120,.10)" stroke="#E7A3A3" stroke-width="1.5"/></svg>
+ <div style="position:absolute;left:0;right:0;top:418px;text-align:center;font-size:150px;letter-spacing:.2em;white-space:nowrap"><b style="color:var(--red);text-shadow:0 0 24px rgba(224,0,0,.35)">ORBITAL</b> <span style="font-weight:400">TWIN</span></div>
+ <div class="mono" id="cap0" style="position:absolute;left:0;right:0;top:618px;text-align:center;font-size:16px;letter-spacing:.28em;color:var(--soft)">CD NORTE · EMPRESA X · DIGITAL TWIN OPERACIONAL</div>
+ <div class="mono" id="pill0" style="position:absolute;left:768px;width:384px;top:690px;height:46px;border:1.5px solid var(--red);border-radius:23px;display:grid;place-items:center;font-size:19px;letter-spacing:.24em;color:var(--red);background:rgba(255,255,255,.6)">RESUMO DO MÊS</div>
+</div>
+<div class="sc" id="s1"><div class="eb mono">02<em>O MÊS EM NÚMEROS</em></div><div class="tt">O mês <b>fechou assim</b></div>
+ <div class="huge" id="v_ped" style="position:absolute;left:112px;top:320px;font-size:220px">0</div>
+ <div class="lbl mono" style="position:absolute;left:112px;top:556px;font-size:20px;letter-spacing:.32em">PEDIDOS EMITIDOS NO MÊS</div>
+ <div style="position:absolute;left:120px;top:640px;width:860px;height:16px;display:flex;gap:4px"><i id="sb1" style="display:block;height:100%;border-radius:8px;background:var(--bar)"></i><i id="sb2" style="display:block;height:100%;border-radius:8px;background:var(--blue)"></i></div>
+ <div class="mono" style="position:absolute;left:120px;top:676px;font-size:17px;color:var(--soft);display:flex;gap:30px"><span class="leg"><i style="background:var(--bar)"></i>B2B <b style="color:var(--ink)" id="v_b2b"></b></span><span class="leg"><i style="background:var(--blue)"></i>B2C <b style="color:var(--ink)" id="v_b2c"></b></span></div>
+ <div class="card" id="c1a" style="left:1130px;top:300px;width:660px;height:330px">
+  <svg style="position:absolute;left:46px;top:46px" width="240" height="240" viewBox="0 0 240 240"><circle cx="120" cy="120" r="104" fill="none" stroke="#EEF3F0" stroke-width="16"/><circle id="ring" cx="120" cy="120" r="104" fill="none" stroke="#1B8A5A" stroke-width="16" stroke-dasharray="653.5" stroke-dashoffset="653.5" transform="rotate(-90 120 120)" style="filter:drop-shadow(0 0 6px rgba(27,138,90,.45))"/><text id="ringt" x="120" y="134" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="40" fill="#1E1614">0%</text></svg>
+  <div class="lbl mono" style="position:absolute;left:330px;top:70px;font-size:14px">PEDIDOS FATURADOS</div>
+  <div class="n" id="v_fat" style="position:absolute;left:330px;top:96px;font-size:62px">0</div>
+  <div style="position:absolute;left:330px;top:184px;width:300px;font-size:20px;line-height:1.45">só <b id="v_sn"></b> pedidos ficaram sem nota</div></div>
+ <div class="card" id="c1b" style="left:1130px;top:660px;width:314px;height:198px"><div class="lbl mono" style="position:absolute;left:30px;top:26px">UNIDADES PEDIDAS</div><div class="n" style="position:absolute;left:30px;top:50px;font-size:52px"><span id="v_un"></span> mi</div><div class="mono" style="position:absolute;left:30px;top:114px;font-size:16px;color:var(--soft)">no mês</div></div>
+ <div class="card" id="c1c" style="left:1474px;top:660px;width:316px;height:198px"><div class="lbl mono" style="position:absolute;left:30px;top:26px">PEDIDOS B2B</div><div class="n" style="position:absolute;left:30px;top:50px;font-size:46px;white-space:nowrap">R$ <span id="v_rs"></span> mi</div><div class="mono" style="position:absolute;left:30px;top:108px;font-size:16px;line-height:1.15;color:var(--soft)"><span id="v_cli"></span> clientes · ticket<br>R$ <span id="v_tk"></span> mil</div></div>
+</div>
+<div class="sc" id="s2"><div class="eb mono">03<em>TRAJETÓRIA</em></div><div class="tt">Do <b>caminhão</b> ao <b>cliente</b> em 7 estágios</div>
+ <svg style="position:absolute;left:0;top:0" width="1920" height="1080"><path id="trail" d="M120 600 L200 600 L453 661 L706 661 L960 600 L1212 539 L1465 539 L1718 600 L1800 600" fill="none" stroke="#E7B9B9" stroke-width="16" stroke-linecap="round" opacity=".5"/><path id="tr" d="M120 600 L200 600 L453 661 L706 661 L960 600 L1212 539 L1465 539 L1718 600 L1800 600" fill="none" stroke="#C8161D" stroke-width="4"/><circle id="trd" r="10" fill="#E00000" style="filter:drop-shadow(0 0 8px #E00000)"/><g id="nodes"></g></svg>
+ <div id="stl"></div>
+</div>
+<div class="sc" id="s3"><div class="eb mono">04<em>RECEBIMENTO</em></div><div class="tt">Entrou <b><span id="v_rec">0</span> mil</b> de unidades</div>
+ <div class="card" style="left:121px;top:331px;width:697px;height:246px"><div class="lbl mono" style="position:absolute;left:30px;top:30px;font-size:15px">FÁBRICA × TERCEIROS</div>
+  <div style="position:absolute;left:30px;top:76px;width:638px;height:22px;display:flex;gap:4px"><i id="rf" style="display:block;border-radius:11px;background:var(--bar)"></i><i id="rt" style="display:block;border-radius:11px;background:var(--blue)"></i></div>
+  <div class="mono" style="position:absolute;left:30px;top:124px;font-size:18px;line-height:1.8;color:var(--soft)"><span class="leg"><i style="background:var(--bar)"></i>Fábrica → CD <b style="color:var(--ink)"><span id="v_fab"></span> mil · 58%</b></span><br><span class="leg"><i style="background:var(--blue)"></i>Terceiros <b style="color:var(--ink)"><span id="v_ter"></span> mil · 42%</b></span></div></div>
+ <div class="card" style="left:121px;top:621px;width:216px;height:176px"><div class="lbl mono" style="position:absolute;left:24px;top:24px;font-size:11px;line-height:1.4">CARRETAS DE<br>TRANSFERÊNCIA</div><div class="n" id="v_car" style="position:absolute;left:24px;top:84px;font-size:42px">0</div></div>
+ <div class="card" style="left:361px;top:621px;width:215px;height:176px"><div class="lbl mono" style="position:absolute;left:24px;top:24px;font-size:11px;line-height:1.4">PALETES DA<br>FÁBRICA</div><div class="n" id="v_pal" style="position:absolute;left:24px;top:84px;font-size:42px">0</div></div>
+ <div class="card" style="left:600px;top:621px;width:218px;height:176px"><div class="lbl mono" style="position:absolute;left:24px;top:24px;font-size:11px;line-height:1.4">NFS DE<br>TERCEIROS</div><div class="n" id="v_nf" style="position:absolute;left:24px;top:84px;font-size:42px">0</div></div>
+ <div class="card" style="left:902px;top:331px;width:898px;height:466px"><div class="lbl mono" style="position:absolute;left:30px;top:30px;font-size:13px">UNIDADES RECEBIDAS POR DIA</div>
+  <div id="rb" style="position:absolute;left:30px;right:30px;top:80px;height:320px;display:flex;align-items:flex-end;gap:5px;border-bottom:1px solid #E5DADA"></div>
+  <div class="mono" style="position:absolute;left:30px;right:30px;top:410px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)"><span>dia 1</span><span>dia 6</span><span>dia 11</span><span>dia 16</span><span>dia 21</span><span>dia 26</span></div></div>
+ <div class="mono" style="position:absolute;left:902px;top:820px;font-size:13px;color:var(--mute)">Caixas e paletes de terceiros ficam fora: na origem são estimados.</div>
+</div>
+<div class="sc" id="s4"><div class="eb mono">05<em>EXPEDIÇÃO</em></div><div class="tt"><b><span id="v_ped2">0</span></b> pedidos · emissão → romaneio em <b>1 dia</b></div>
+ <div class="card" style="left:121px;top:320px;width:1078px;height:497px"><div class="lbl mono" style="position:absolute;left:30px;top:30px;font-size:13px">PEDIDOS EMITIDOS POR DIA · MÉDIA <span id="v_med"></span></div>
+  <svg style="position:absolute;left:30px;top:70px" width="1018" height="360"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E00000" stop-opacity=".22"/><stop offset="1" stop-color="#E00000" stop-opacity="0"/></linearGradient><clipPath id="cp"><rect id="cpr" x="0" y="0" width="0" height="360"/></clipPath></defs>
+   <line x1="0" x2="1018" y1="238" y2="238" stroke="#E3B5B5" stroke-dasharray="6 6"/><g clip-path="url(#cp)"><path id="ea" fill="url(#ga)"/><path id="el" fill="none" stroke="#D41F1F" stroke-width="3.5"/></g>
+   <circle id="ed" cx="990" cy="30" r="8" fill="#fff" stroke="#D41F1F" stroke-width="3" opacity="0"/><text id="et" x="980" y="14" text-anchor="end" font-family="DejaVu Sans" font-weight="700" font-size="22" opacity="0"></text><text id="et2" x="980" y="40" text-anchor="end" font-family="Liberation Mono" font-size="12" fill="#9C908B" opacity="0">pico · dia 30</text></svg>
+  <div class="mono" style="position:absolute;left:30px;right:30px;top:440px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)"><span>dia 1</span><span>dia 6</span><span>dia 11</span><span>dia 16</span><span>dia 21</span><span>dia 26</span><span></span></div></div>
+ <div class="card" style="left:1243px;top:320px;width:557px;height:497px"><div class="lbl mono" style="position:absolute;left:30px;top:30px;font-size:13px">CANAIS QUE MAIS PEDEM</div><div id="can" style="position:absolute;left:30px;right:30px;top:66px;display:grid;gap:22px"></div></div>
+ <div class="mono" style="position:absolute;left:1243px;top:842px;font-size:14px;color:var(--soft);display:flex;gap:20px"><span class="leg"><i style="background:var(--bar)"></i>B2B</span><span class="leg"><i style="background:var(--blue)"></i>B2C</span></div>
+</div>
+<div class="sc" id="s5"><div class="eb mono">06<em>PARA ONDE VAI</em></div><div class="tt">Pedidos faturados por <b>região</b></div>
+ <div id="map"></div>
+ <div class="mono" style="position:absolute;left:150px;top:958px;font-size:15px;color:var(--soft)">Intensidade em escala log · <span id="v_tuf"></span> pedidos com região de entrega</div>
+ <div class="card" style="left:1081px;top:300px;width:718px;height:580px"><div class="lbl mono" style="position:absolute;left:34px;top:30px;font-size:15px">TOP 5 REGIÕES</div><div id="t5" style="position:absolute;left:34px;right:34px;top:64px;display:grid;gap:22px"></div>
+  <div class="lbl mono" style="position:absolute;left:34px;top:462px;font-size:14px">PRAZO DE ENTREGA B2B</div><div class="n" style="position:absolute;left:34px;top:482px;font-size:50px">6 dias</div>
+  <div class="lbl mono" style="position:absolute;left:310px;top:462px;font-size:14px">COM DATA DE ENTREGA</div><div class="n" id="v_cde" style="position:absolute;left:310px;top:482px;font-size:50px">0%</div></div>
+</div>
+<div class="sc" id="s6"><div class="eb mono">07<em>PESSOAS</em></div><div class="tt">Quem <b>move</b> a operação</div>
+ <div class="card" style="left:121px;top:309px;width:799px;height:539px">
+  <div class="lbl mono" style="position:absolute;left:34px;top:30px;color:var(--red)">CONFERÊNCIA</div>
+  <div class="lbl mono" style="position:absolute;left:34px;top:62px;font-size:11px">CONFERENTES</div><div class="lbl mono" style="position:absolute;left:224px;top:62px;font-size:11px">UN POR CONFERENTE/DIA</div>
+  <div class="n" id="v_cf" style="position:absolute;left:34px;top:84px;font-size:68px">0</div><div class="n" id="v_ucd" style="position:absolute;left:224px;top:84px;font-size:68px">0</div>
+  <div class="lbl mono" style="position:absolute;left:34px;top:206px;font-size:11px">UNIDADES APONTADAS · <span id="v_ap"></span> MIL</div>
+  <div style="position:absolute;left:34px;top:236px;width:730px;height:16px;display:flex;gap:4px"><i id="pc1" style="display:block;border-radius:8px;background:var(--bar)"></i><i id="pc2" style="display:block;border-radius:8px;background:var(--blue)"></i></div>
+  <div class="mono" style="position:absolute;left:34px;top:268px;font-size:13px;display:flex;gap:22px;color:var(--soft)"><span class="leg"><i style="background:var(--bar)"></i>B2B <b style="color:var(--ink)">91%</b></span><span class="leg"><i style="background:var(--blue)"></i>B2C <b style="color:var(--ink)">9%</b></span></div>
+  <div class="lbl mono" style="position:absolute;left:34px;top:318px;font-size:11px">MAIS UNIDADES POR DIA TRABALHADO</div><div id="pp" style="position:absolute;left:34px;right:34px;top:346px;display:grid;gap:16px"></div></div>
+ <div class="card" style="left:961px;top:309px;width:839px;height:539px">
+  <div class="lbl mono" style="position:absolute;left:34px;top:30px;color:#1B8A5A">MOVIMENTAÇÃO NO WMS</div>
+  <div class="lbl mono" style="position:absolute;left:34px;top:62px;font-size:11px">MOVIMENTAÇÕES</div><div class="lbl mono" style="position:absolute;left:300px;top:62px;font-size:11px">TOP 3 OPERADORES</div>
+  <div class="n" id="v_mv" style="position:absolute;left:34px;top:84px;font-size:68px">0</div><div class="n" id="v_t3" style="position:absolute;left:300px;top:84px;font-size:68px">0%</div>
+  <div class="lbl mono" style="position:absolute;left:34px;top:206px;font-size:11px">MOVIMENTAÇÕES POR HORA · PICO ÀS 14H</div>
+  <div id="hb" style="position:absolute;left:34px;right:34px;top:236px;height:250px;display:flex;align-items:flex-end;gap:8px"></div>
+  <div class="mono" id="hl" style="position:absolute;left:34px;right:34px;top:496px;display:flex;font-size:11px;color:var(--mute)"></div></div>
+</div>
+<div class="sc" id="s7"><div class="eb mono">08<em>ARMAZENAGEM · GÊMEO DIGITAL</em></div><div class="tt">Armazém com <b><span id="v_oc">0</span>%</b> de ocupação</div>
+ <div style="position:absolute;left:121px;top:820px;width:1440px;height:26px;background:rgba(232,140,140,.25);transform:skewX(-55deg);transform-origin:left"></div>
+ <div id="b3" style="position:absolute;left:130px;top:400px;width:1420px;height:430px"></div>
+ <div id="b3l" class="mono" style="position:absolute;left:130px;top:855px;width:1420px;font-size:22px"></div>
+ <div class="mono" style="position:absolute;left:150px;top:902px;font-size:13px;color:var(--soft);display:flex;gap:22px"><span class="leg"><i style="background:var(--green)"></i>abaixo de 80%</span><span class="leg"><i style="background:var(--gold)"></i>80–92%</span><span class="leg"><i style="background:var(--bar)"></i>acima de 92%</span><span>% de ocupação por rua · foto do fim do mês</span></div>
+ <div id="sc8"></div>
+</div>
+<div class="sc" id="s8"><div class="eb mono">09<em>PONTOS DE ATENÇÃO</em></div><div class="tt">Onde <b>agir</b> primeiro</div><div id="al"></div></div>
+<div class="sc" id="s9"><div class="eb mono" style="">10<em style="color:#1B8A5A">FECHAMENTO</em></div><div class="tt">O mês em <b>três números</b></div>
+ <div id="f3"></div>
+ <div class="card" id="foco" style="left:121px;top:700px;width:1678px;height:188px"><div class="lbl mono" style="position:absolute;left:34px;top:30px;color:#1B8A5A">FOCO PARA O PRÓXIMO MÊS</div>
+  <div style="position:absolute;left:34px;top:62px;width:500px;font-size:25px;line-height:1.3">▸ Reduzir os <b>11,0%</b> de pedidos incompletos</div>
+  <div style="position:absolute;left:588px;top:62px;width:500px;font-size:25px;line-height:1.3">▸ Atacar a falha logística na devolução (<b>22,8%</b>)</div>
+  <div style="position:absolute;left:1142px;top:62px;width:520px;font-size:25px;line-height:1.3">▸ Liberar espaço nas ruas <b id="v_acima"></b></div></div>
+ <div class="mono" id="end" style="position:absolute;left:0;right:0;top:938px;text-align:center;font-size:16px;letter-spacing:.24em;color:var(--soft)">ORBITAL TWIN · [SEU NOME] · DADOS FICTÍCIOS</div>
+</div>
+
+<script>
+const D=/*__DADOS__*/{};
+const $=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3);
+const fmt=n=>Math.round(n).toLocaleString('pt-BR'), f1=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const num=s=>parseFloat(String(s).replace(',','.'));
+const T=[0,6,14,23,31,39,47,55,63,71,80.5], SEC=['ABERTURA','O MÊS EM NÚMEROS','DO CAMINHÃO AO CLIENTE','RECEBIMENTO','EXPEDIÇÃO','PARA ONDE VAI','QUEM MOVE A OPERAÇÃO','ARMAZENAGEM','PONTOS DE ATENÇÃO','FECHAMENTO'];
+// partículas
+let seed=5; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+$('dots').innerHTML=Array.from({length:70},()=>`<i class="dot" style="left:${rnd()*1920}px;top:${rnd()*1080}px"></i>`).join('');
+$('prog').innerHTML=Array.from({length:10},(_,i)=>`<span><i id="pg${i}"></i></span>`).join('');
+// 02
+$('v_b2b').textContent=fmt(D.b2b);$('v_b2c').textContent=fmt(D.b2c);$('v_sn').textContent=D.sem_nota;$('v_un').textContent=D.un_mi;$('v_rs').textContent=D.rs;$('v_cli').textContent=fmt(D.cli);$('v_tk').textContent=D.ticket;
+// 03 trajetória
+const NP=[[200,600],[453,661],[706,661],[960,600],[1212,539],[1465,539],[1718,600]];
+const ST=[['RECEBIMENTO',num(D.receb)/1000*1000>=1000?f1(num(D.receb)/1000)+' mi':D.receb+' mil','un recebidas',-1],['ARMAZENAGEM',fmt(D.mov),'movimentações',1],['SEPARAÇÃO',D.linhas+' mil','linhas geradas',-1],['CONFERÊNCIA',D.conf+' mil','un apontadas',1],['FATURAMENTO','99,6%','pedidos faturados',-1],['TRANSPORTE','6 d','prazo mediano B2B',1],['RETORNO',D.devol+' mil','un devolvidas',-1]];
+$('nodes').innerHTML=NP.map((p,i)=>`<g id="nd${i}" opacity="0"><circle cx="${p[0]}" cy="${p[1]}" r="33" fill="#fff" stroke="${i==6?'#7A1414':'#E00000'}" stroke-width="3"/><text x="${p[0]}" y="${p[1]+7}" text-anchor="middle" font-family="Liberation Mono" font-weight="700" font-size="19" fill="#1E1614">0${i+1}</text></g>`).join('');
+$('stl').innerHTML=ST.map((s,i)=>{const [x,y]=NP[i],up=s[3]<0,top=up?y-210:y+74;return `<div id="sl${i}" style="position:absolute;left:${x-200}px;width:400px;top:${top}px;text-align:center;opacity:0"><div class="mono" style="font-size:15px;letter-spacing:.24em;color:var(--red)">${s[0]}</div><div class="n" style="font-size:52px;line-height:1.25">${s[1]}</div><div class="mono" style="font-size:16px;color:var(--soft)">${s[2]}</div></div>`}).join('');
+const TRL=$('tr').getTotalLength(); $('tr').style.strokeDasharray=TRL;
+// 04
+const RB=[.35,.6,.55,.12,.1,0,0,.08,.55,.65,.6,.38,.18,0,0,.42,1.0,.42,.32,.42,.12,0,0,.38,.32,.36,.42,.18,.06,0,.42,.45];
+$('rb').innerHTML=RB.map((v,i)=>{const t=v*.45;return `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><i id="rbb${i}" style="display:block;height:${(v-t)*100}%;background:var(--blue);transform-origin:bottom"></i><i id="rbr${i}" style="display:block;height:${t*100}%;background:var(--bar);transform-origin:bottom"></i></div>`}).join('');
+// 05
+const EX=[.62,.45,.38,.43,.30,.22,.26,.42,.52,.41,.42,.18,.15,.32,.33,.36,.32,.38,.24,.24,.40,.41,.43,.32,.33,.22,.15,.36,.42,1.0];
+const ex=(i)=>[i/(EX.length-1)*960+20, 330-EX[i]*300];
+const pth=EX.map((_,i)=>(i?'L':'M')+ex(i).map(v=>v.toFixed(1)).join(' ')).join(' ');
+$('el').setAttribute('d',pth);$('ea').setAttribute('d',pth+' L980 360 L20 360 Z');$('v_med').textContent=fmt(D.media_dia);$('et').textContent=fmt(D.pico);
+const mxc=D.canais[0][1];
+$('can').innerHTML=D.canais.map((c,i)=>`<div><div style="display:flex;justify-content:space-between;font-size:17px;font-weight:700;margin-bottom:8px"><span>${c[0]} <span class="mono" style="font-size:11px;color:${c[2]=='B2B'?'var(--bar)':'var(--blue)'}">${c[2]}</span></span><span class="mono">${fmt(c[1])}</span></div><div class="bar" style="height:10px"><i id="cb${i}" style="background:${c[2]=='B2B'?'var(--bar)':'var(--blue)'}"></i></div></div>`).join('');
+// 06 mapa
+const mx=Math.max(...D.tiles.map(t=>t[3]));
+$('map').innerHTML=D.tiles.map((t,i)=>{const a=.30+.62*Math.log(t[3]+1)/Math.log(mx+1);return `<div id="tl${i}" style="position:absolute;left:${150+t[1]*116}px;top:${300+t[2]*92}px;width:104px;height:84px;border-radius:8px;background:rgba(200,22,29,${a.toFixed(2)});border:1px solid rgba(200,22,29,.5);color:${a>.62?'#fff':'#1E1614'};text-align:center;opacity:0"><div style="font-size:26px;font-weight:700;margin-top:12px">${t[0]}</div><div class="mono" style="font-size:14px">${fmt(t[3])}</div></div>`}).join('');
+$('v_tuf').textContent=fmt(D.tot_uf);
+$('t5').innerHTML=D.top5.map((t,i)=>`<div><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:30px;font-weight:700">Região ${t[0]}</span><span class="mono" style="font-size:20px"><b>${fmt(t[1])}</b> <span style="color:var(--soft);font-size:15px">· ${t[2]}%</span></span></div><div class="bar" style="height:13px;margin-top:6px"><i id="tb${i}" style="background:var(--red)"></i></div></div>`).join('');
+// 07
+$('v_ap').textContent=D.apont;
+$('pp').innerHTML=D.pessoas.map((p,i)=>`<div><div style="display:flex;justify-content:space-between;font-size:15px"><span><b>${p[0]}</b> <span class="mono" style="font-size:11px;color:var(--mute)">· ${p[1]} dias</span></span><span class="mono"><b>${fmt(p[2])} un/dia</b></span></div><div class="bar" style="height:6px;margin-top:6px"><i id="pb${i}" style="background:var(--red)"></i></div></div>`).join('');
+const HB=[.40,.62,.75,.70,.74,.48,.70,1.0,.71,.50,.26,.02,.29,.31,.15];
+$('hb').innerHTML=HB.map((v,i)=>`<i id="hh${i}" style="flex:1;display:block;height:${v*100}%;background:${i==7?'#7A1414':'var(--bar)'};transform-origin:bottom"></i>`).join('');
+$('hl').innerHTML=HB.map((_,i)=>`<span style="flex:1;text-align:center">${i+7}h</span>`).join('');
+// 08 barras 3D
+const n8=D.ruas.length, w8=1420/n8, cor=p=>p<80.5?'var(--green)':p<=92?'var(--gold)':'var(--bar)';
+const cor2=p=>p<80.5?'#8CC5AB':p<=92?'#DDBE93':'#E19A9B';
+$('b3').innerHTML=D.ruas.map(([n,p],i)=>{const h=p/100*300;return `<div style="position:absolute;left:${i*w8}px;bottom:0;width:${w8-14}px;height:430px"><div id="bb${i}" style="position:absolute;left:0;right:0;bottom:0;height:${h}px;transform-origin:bottom"><div style="position:absolute;inset:0;background:${cor(p)};opacity:.92"></div><div style="position:absolute;top:0;bottom:0;right:-18px;width:18px;background:${cor2(p)};transform:skewY(-30deg);transform-origin:left top"></div><div style="position:absolute;left:9px;right:-9px;top:-10px;height:10px;background:#fff;opacity:.6;transform:skewX(-60deg)"></div><div class="mono" style="position:absolute;left:0;right:0;top:-44px;text-align:center;font-size:17px">${p}</div></div></div>`}).join('');
+$('b3l').innerHTML=D.ruas.map(([n],i)=>`<span style="position:absolute;left:${i*w8}px;width:${w8-14}px;text-align:center;font-family:DejaVu Sans;font-weight:700">${n}</span>`).join('');
+const SC8=[['POSIÇÕES',fmt(D.posicoes),'total do porta-palete'],['LIVRES',fmt(D.livres),'para armazenagem'],['PICKING',fmt(D.picking),'nível 1'],['ACURÁCIA','98,7%',D.auditorias+' auditorias no mês']];
+$('sc8').innerHTML=SC8.map((c,i)=>`<div class="card" id="k8${i}" style="left:1602px;top:${298+i*151}px;width:246px;height:132px;opacity:0"><div class="lbl mono" style="position:absolute;left:22px;top:22px;font-size:12px">${c[0]}</div><div class="n" style="position:absolute;left:22px;top:42px;font-size:44px">${c[1]}</div><div class="mono" style="position:absolute;left:22px;top:98px;font-size:12px;color:var(--soft)">${c[2]}</div></div>`).join('');
+// 09
+const AL=[['⚠ COMPLETUDE','var(--red)',fmt(D.incomp),'pedidos faturados <b>incompletos</b> (11,0%): saíram com quantidade menor que a pedida.'],
+ ['⚠ DEVOLUÇÃO','var(--red)',D.devol_un+' mil un','<b>Desacordo Comercial</b> responde por 90% das unidades. Falha logística em <b>22,8%</b> das linhas.'],
+ ['⚠ PRAZO B2B','#B7791F','12 d vs 4 d','<b>Transportadora 1</b> leva 12 dias; <b>Transportadora 2</b>, 4 (mediana).'],
+ ['⚠ ESPAÇO','var(--red)','4 ruas','acima de 95%: '+D.acima.map(n=>'<b>'+n+'</b>').join(' · ')+'.']];
+$('al').innerHTML=AL.map((a,i)=>`<div class="card" id="a${i}" style="left:${i%2?970:121}px;top:${i<2?320:610}px;width:808px;height:246px;border:1.5px solid rgba(200,22,29,.55);opacity:0"><div class="mono" style="position:absolute;left:34px;top:30px;font-size:13px;letter-spacing:.24em;color:${a[1]}">${a[0]}</div><div class="n" style="position:absolute;left:34px;top:58px;font-size:58px">${a[2]}</div><div style="position:absolute;left:34px;right:34px;top:146px;font-size:20px;line-height:1.45">${a[3]}</div></div>`).join('');
+// 10
+const F3=[['#1B8A5A','99,6%','PEDIDOS FATURADOS'],['#E00000','98,7%','ACURÁCIA DO INVENTÁRIO'],['#4A76B4','6','DIAS DE PRAZO DE ENTREGA B2B<br>(MEDIANA)']];
+$('f3').innerHTML=F3.map((f,i)=>`<div id="f3${i}" style="position:absolute;left:${120+i*580}px;top:330px;opacity:0"><div style="width:120px;height:4px;background:${f[0]};border-radius:2px"></div><div class="huge" style="font-size:140px;letter-spacing:-.02em;line-height:1.15;margin-top:6px">${f[1]}</div><div class="mono" style="font-size:18px;letter-spacing:.3em;color:var(--soft);line-height:1.1">${f[2]}</div></div>`).join('');
+$('v_acima').textContent=D.acima.join(', ');
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function render(t){
+  let s=0; while(s<9&&t>=T[s+1]) s++;
+  const lt=t-T[s], dur=T[s+1]-T[s], p=(d=0,du=1.2)=>ease((lt-d)/du);
+  for(let i=0;i<10;i++){const o=i===s?Math.min(ease(lt/.5),i===9?1:ease((dur-lt)/.4)):0;$('s'+i).style.opacity=o;$('s'+i).style.transform=`translateY(${(1-cl(o))*14}px)`;
+    $('pg'+i).style.transform=`scaleX(${i<s?1:i>s?0:cl(lt/dur)})`;}
+  $('cnt').textContent=String(s+1).padStart(2,'0')+'/10';$('sec').textContent=SEC[s];$('tm').textContent=mmss(t)+' / 01:20';
+  $('floor').style.backgroundPosition=`0 ${(t*12)%64}px, 0 ${(t*12)%64}px`;
+  if(s===0){$('o1').setAttribute('transform',`rotate(${t*18} 300 300)`);$('o3').setAttribute('transform',`rotate(${-t*30} 300 300)`);$('o2').setAttribute('transform',`rotate(${t*8} 300 300)`);
+    $('cap0').style.opacity=cl((lt-.8)/.6);$('pill0').style.opacity=cl((lt-1.2)/.6);}
+  if(s===1){$('v_ped').textContent=fmt(D.ped*p(.3,1.8));$('sb1').style.width=D.b2b/D.ped*856*p(1,1.4)+'px';$('sb2').style.width=D.b2c/D.ped*856*p(1,1.4)+'px';
+    ['c1a','c1b','c1c'].forEach((c,i)=>{$(c).style.opacity=cl((lt-1.4-i*.4)/.5);$(c).style.transform=`translateY(${(1-cl((lt-1.4-i*.4)/.5))*20}px)`});
+    const q=p(1.8,1.6);$('ring').style.strokeDashoffset=653.5*(1-.996*q);$('ringt').textContent=f1(99.6*q)+'%';$('v_fat').textContent=fmt(D.fat*q);}
+  if(s===2){const q=cl((lt-.6)/4.2);$('tr').style.strokeDashoffset=TRL*(1-q);const pt=$('tr').getPointAtLength(TRL*q);$('trd').setAttribute('cx',pt.x);$('trd').setAttribute('cy',pt.y);
+    NP.forEach((n,i)=>{const on=cl((pt.x-n[0]+40)/60);$('nd'+i).setAttribute('opacity',on);$('sl'+i).style.opacity=on;});}
+  if(s===3){$('v_rec').textContent=fmt(num(D.receb)*p(.2,1.8));$('rf').style.width=638*.58*p(.6)+'px';$('rt').style.width=638*.42*p(.6)+'px';$('v_fab').textContent=D.fab;$('v_ter').textContent=D.terc;
+    $('v_car').textContent=fmt(D.carretas*p(1.2));$('v_pal').textContent=fmt(D.paletes*p(1.2));$('v_nf').textContent=fmt(D.nfs*p(1.2));
+    RB.forEach((_,i)=>{const q=p(1+i*.08,.6);$('rbb'+i).style.transform=`scaleY(${q})`;$('rbr'+i).style.transform=`scaleY(${q})`;});}
+  if(s===4){$('v_ped2').textContent=fmt(D.ped*p(.2,1.5));$('cpr').setAttribute('width',1018*cl((lt-.6)/4));const e=cl((lt-4.4)/.5);['ed','et','et2'].forEach(k=>$(k).setAttribute('opacity',e));
+    D.canais.forEach((c,i)=>$('cb'+i).style.width=c[1]/mxc*100*p(1+i*.25,1)+'%');}
+  if(s===5){D.tiles.forEach((_,i)=>$('tl'+i).style.opacity=cl((lt-.4-i*.08)/.4));D.top5.forEach((t,i)=>$('tb'+i).style.width=t[2]/D.top5[0][2]*100*p(1.2+i*.25,1)+'%');$('v_cde').textContent=f1(82.2*p(2.4,1.2))+'%';}
+  if(s===6){$('v_cf').textContent=fmt(D.conferentes*p(.3));$('v_ucd').textContent=fmt(D.un_conf*p(.3,1.6));$('v_mv').textContent=fmt(D.mov*p(.5,1.6));$('v_t3').textContent=Math.round(97*p(.5,1.6))+'%';
+    $('pc1').style.width=730*.91*p(1)+'px';$('pc2').style.width=730*.09*p(1)+'px';D.pessoas.forEach((q,i)=>$('pb'+i).style.width=q[2]/D.pessoas[0][2]*100*p(1.6+i*.3)+'%');
+    HB.forEach((_,i)=>$('hh'+i).style.transform=`scaleY(${p(1.2+i*.1,.6)})`);}
+  if(s===7){$('v_oc').textContent=f1(89.5*p(.2,1.6));D.ruas.forEach((_,i)=>$('bb'+i).style.transform=`scaleY(${p(.6+i*.12,.8)})`);SC8.forEach((_,i)=>$('k8'+i).style.opacity=cl((lt-1+-i*-.0-i*.4)/.5));}
+  if(s===8) AL.forEach((_,i)=>{const o=cl((lt-.5-i*.5)/.5);$('a'+i).style.opacity=o;$('a'+i).style.transform=`translateY(${(1-o)*20}px)`});
+  if(s===9){F3.forEach((_,i)=>$('f3'+i).style.opacity=cl((lt-.4-i*.4)/.5));$('foco').style.opacity=cl((lt-1.8)/.6);$('end').style.opacity=cl((lt-2.6)/.6);}
+}
+render(0);
+</script></body></html>

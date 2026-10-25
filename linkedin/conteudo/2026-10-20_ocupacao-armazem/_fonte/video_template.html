@@ -1,0 +1,61 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif;color:#E6EDF7;
+ background:radial-gradient(900px 600px at 90% -5%,rgba(59,130,246,.28),transparent 60%),radial-gradient(700px 500px at -10% 105%,rgba(34,211,238,.14),transparent 60%),#0B0F19}
+.sc{position:absolute;left:80px;right:80px;top:120px;opacity:0}
+.tag{font-size:28px;font-weight:700;letter-spacing:.08em;color:#22D3EE;margin-bottom:24px}
+h1{font-size:80px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:56px;font-weight:800;line-height:1.1;margin-bottom:36px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.k{background:#151B2B;border:1px solid rgba(154,168,194,.18);border-radius:24px;padding:30px 32px}
+.k.hl{background:linear-gradient(135deg,rgba(59,130,246,.4),rgba(34,211,238,.18));border-color:rgba(34,211,238,.5)}
+.k span{display:block;font-size:28px;color:#9AA8C2}.k b{font-size:76px;font-weight:800;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:11px}
+.row{display:grid;grid-template-columns:150px 1fr 130px;gap:18px;align-items:center;font-size:28px;transition:none}
+.tr{height:28px;background:#1C2438;border-radius:7px;overflow:hidden;position:relative}.tr i{position:absolute;inset:0 auto 0 0;border-radius:7px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.br{display:flex;justify-content:space-between;font-size:44px;padding:26px 0;border-bottom:1px solid rgba(154,168,194,.2)}
+.br.t{border:0;border-top:3px solid #9AA8C2;font-weight:800}
+.cap{position:absolute;left:80px;right:80px;bottom:150px;text-align:center;font-size:40px;font-weight:700;line-height:1.3;background:rgba(11,15,25,.85);border:1px solid rgba(34,211,238,.4);border-radius:20px;padding:22px 28px;opacity:0}
+.foot{position:absolute;left:80px;right:80px;bottom:56px;display:flex;justify-content:space-between;font-size:28px;color:#62708C;border-top:1px solid rgba(154,168,194,.18);padding-top:22px}
+.crit{color:#FB7185}.hl{color:#22D3EE}
+</style></head><body>
+<div class="sc" id="s0"><div class="tag">DADOS NA PRÁTICA · LOGÍSTICA</div><h1>Quanto do armazém está ocupado de verdade?</h1></div>
+<div class="sc" id="s1"><div class="tag">VISÃO GERAL</div><div class="kp" id="kp"></div></div>
+<div class="sc" id="s2"><div class="tag">RUA POR RUA</div><div class="bars" id="bars"></div></div>
+<div class="sc" id="s3"><div class="tag">DE PALETES A POSIÇÕES</div><h2><span class="crit" id="nfora"></span> paletes em endereços que não existem</h2><div id="bridge"></div></div>
+<div class="sc" id="s4" style="top:360px"><h1>Média de ocupação é conforto.</h1><h1 class="hl" style="margin-top:20px">A decisão está na rua.</h1></div>
+<div class="cap" id="cap"></div>
+<div class="foot"><span>[SEU NOME]</span><span>Dados fictícios/anonimizados</span></div>
+<script>
+const D=/*__DADOS__*/{};
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const f1=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const ruas=D.ruas.map(([n,c,i,o])=>({n,tx:o/(c-i)*100}));
+const TX=D.oc/D.op*100, cheias=ruas.filter(r=>r.tx>95).length, min=ruas.reduce((a,b)=>a.tx<b.tx?a:b);
+const cor=t=>t>95?'#FB7185':t>=90?'#FBBF24':'#3B82F6';
+const KP=[['Ocupação · Setor A',TX,v=>f1(v)+'%','hl'],['Posições livres',D.op-D.oc,fmt],['Inoperantes',D.ino,fmt],['Fora do cadastro',D.fora,fmt]];
+$('kp').innerHTML=KP.map((k,i)=>`<div class="k ${k[3]||''}" id="k${i}"><span>${k[0]}</span><b id="kv${i}">0</b></div>`).join('');
+$('bars').innerHTML=ruas.map((r,i)=>`<div class="row" id="r${i}"><span>${r.n}</span><div class="tr"><i id="f${i}" style="background:${cor(r.tx)}"></i></div><b>${f1(r.tx)}%</b></div>`).join('');
+$('nfora').textContent=D.fora;
+const BR=[['Controle manual',D.mapa_manual,''],['Fora do cadastro',-D.fora,'crit'],['Ocupadas de verdade',D.oc,'t']];
+$('bridge').innerHTML=BR.map((b,i)=>`<div class="br ${b[2]==='t'?'t':''}" id="b${i}"><span>${b[0]}</span><span class="${b[2]}">${b[1]<0?'−'+fmt(-b[1]):fmt(b[1])}</span></div>`).join('');
+const CAPS=[[0.6,3.6,'Uma pergunta simples, que o total não respondia.'],[3.8,9,'O total dizia '+f1(TX)+'% de ocupação.'],[9.2,16.6,'Rua por rua, a história muda.'],
+ [16.8,22,cheias+' ruas acima de 95%. '+min.n+' em '+Math.round(min.tx)+'%.'],[22.4,27.4,'O controle manual contava esses paletes como ocupação.'],[27.6,31,'Dados fictícios/anonimizados para fins ilustrativos.']];
+const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3);
+const win=(t,a,b,f=.5)=>Math.min(ease((t-a)/f),ease((b-t)/f));
+function render(t){
+  const sc=[[0,3.8],[3.8,9.2],[9.2,22.2],[22.2,27.4],[27.4,32]];
+  sc.forEach(([a,b],i)=>{const o=win(t,a,b,.4);const e=$('s'+i);e.style.opacity=o;e.style.transform=`translateY(${(1-o)*30}px)`;});
+  KP.forEach((k,i)=>{const p=ease((t-4.2-i*.5)/1.6);$('kv'+i).textContent=k[2](k[1]*p);$('k'+i).style.opacity=cl((t-4.0-i*.5)/.4);});
+  const hi=t>16.8;
+  ruas.forEach((r,i)=>{const p=ease((t-9.6-i*.18)/1.2);$('f'+i).style.width=Math.min(100,r.tx)*p+'%';
+    const foco=r.tx>95||r===min; $('r'+i).style.opacity=hi?(foco?1:.25+.75*(1-cl((t-16.8)/.6))):cl((t-9.5-i*.18)/.3);
+    $('r'+i).style.transform=hi&&foco?`scale(${1+.04*cl((t-16.8)/.6)})`:'none';});
+  BR.forEach((b,i)=>{$('b'+i).style.opacity=cl((t-23-i*1.1)/.5);});
+  const c=CAPS.find(([a,b])=>t>=a&&t<b); const ce=$('cap');
+  if(c){ce.textContent=c[2];ce.style.opacity=win(t,c[0],c[1],.3);} else ce.style.opacity=0;
+}
+render(0);
+</script></body></html>

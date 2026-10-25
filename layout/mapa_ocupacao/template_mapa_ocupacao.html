@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="clean">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa e Ocupação GLP</title>
+<style>
+/* Painel unificado: Mapa do Galpão (estrutura e extensão) + Ocupação WMS por rua. Temas Clean e Future. */
+:root,[data-theme="clean"]{
+  --bg:#F5F2F0; --surface:#FFFFFF; --ink:#221A16; --ink-soft:#6B5F58; --ink-mute:#A3978F;
+  --line:#E0DCD9; --line-strong:#C9C1BC;
+  --accent:#E60000; --accent-2:#7A1414;
+  --rack:#7A1414; --rack-soft:#F3E6E4; --ext:#E60000; --ext-soft:#FDE8E6; --col:#B7791F;
+  --floor:#FBF9F8; --zone:#EFEAE7;
+  --ok:#1B8A5A; --warn:#C27A12; --crit:#C81E1E; --none:#BDB3AD;
+  --ok-soft:#E3F3EA; --warn-soft:#FBEFD9; --crit-soft:#FBE4E4;
+  --hl-bg:linear-gradient(135deg,#FF2D1F 0%,#E60000 35%,#A80D0D 70%,#7A1414 100%); --hl-ink:#FFFFFF;
+  --radius:16px; --shadow:0 1px 2px rgba(34,26,22,.05),0 8px 24px -12px rgba(34,26,22,.18);
+  --glow:none; --panel-bg:var(--surface); --body-bg:var(--bg);
+  --display:"Oswald","Arial Narrow","Segoe UI",sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --mono:Consolas,"SFMono-Regular",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+[data-theme="future"]{
+  --bg:#060A17; --surface:rgba(14,22,44,.78); --ink:#E6F1FF; --ink-soft:#9DB2D6; --ink-mute:#5E7398;
+  --line:rgba(80,140,220,.22); --line-strong:rgba(80,160,240,.4);
+  --accent:#22D3EE; --accent-2:#A78BFA;
+  --rack:#1D6FA3; --rack-soft:#0E2A44; --ext:#F472B6; --ext-soft:rgba(244,114,182,.12); --col:#FBBF24;
+  --floor:#0A1226; --zone:#13203D;
+  --ok:#34D399; --warn:#FBBF24; --crit:#FB7185; --none:#3A4A6B;
+  --ok-soft:rgba(52,211,153,.14); --warn-soft:rgba(251,191,36,.14); --crit-soft:rgba(251,113,133,.16);
+  --hl-bg:linear-gradient(135deg,rgba(34,211,238,.28),rgba(167,139,250,.22)); --hl-ink:#E6F1FF;
+  --radius:14px; --shadow:0 0 0 1px rgba(34,211,238,.08),0 10px 30px -12px rgba(0,0,0,.6);
+  --glow:0 0 18px rgba(34,211,238,.28);
+  --panel-bg:var(--surface);
+  --body-bg:radial-gradient(1200px 600px at 80% -10%,rgba(167,139,250,.16),transparent 60%),
+            radial-gradient(900px 500px at 0% 0%,rgba(34,211,238,.14),transparent 55%),
+            linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px) 0 0/32px 32px,
+            linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px) 0 0/32px 32px,#060A17;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--body-bg);background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:14.5px;line-height:1.5;padding:24px 16px 56px}
+.wrap{max-width:1560px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.num,td{font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end}
+.eyebrow{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,4.5vw,40px);margin:4px 0 0;line-height:1.05;letter-spacing:.01em}
+[data-theme="future"] h1{text-shadow:0 0 22px rgba(34,211,238,.35)}
+.sub{color:var(--ink-soft);margin:6px 0 0;max-width:80ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stamp{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);background:var(--panel-bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;background:var(--panel-bg)}
+.seg button{font:inherit;font-size:12px;font-weight:600;background:transparent;color:var(--ink-soft);border:0;padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+[data-theme="future"] .seg button[aria-pressed="true"]{color:#04121A;box-shadow:var(--glow)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:inherit;font-size:12px;font-weight:600;border:1px solid var(--line-strong);background:var(--panel-bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line-strong);flex-wrap:wrap}
+.tab{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink-mute);padding:10px 14px;margin-bottom:-1px;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .n{display:inline-block;margin-left:6px;background:var(--crit-soft);color:var(--crit);border-radius:999px;padding:0 6px;letter-spacing:0}
+.pane{display:flex;flex-direction:column;gap:18px}
+.pane[hidden]{display:none}
+.panel{background:var(--panel-bg);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+[data-theme="future"] .panel,[data-theme="future"] .kp{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ph{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+h2{font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--ink-soft)}
+.hint{font-size:12.5px;color:var(--ink-mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kp{background:var(--panel-bg);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow);min-width:0}
+.kp .lb{font-family:var(--mono);font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.kp .v{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.1}
+.kp .s{font-size:12px;color:var(--ink-soft)}
+.kp.hl{background:var(--hl-bg);border-color:transparent}
+.kp.hl .lb,.kp.hl .v,.kp.hl .s{color:var(--hl-ink)}
+[data-theme="future"] .kp.hl{border:1px solid rgba(34,211,238,.5);box-shadow:var(--glow)}
+[data-theme="future"] .kp .v{text-shadow:0 0 14px rgba(34,211,238,.25)}
+.bar{height:7px;border-radius:4px;background:var(--zone);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.bar.ext i{background:var(--ext)}
+.kp.hl .bar{background:rgba(255,255,255,.25)} .kp.hl .bar i{background:#fff}
+.mapwrap{overflow-x:auto}
+svg{display:block;width:100%;height:auto;min-width:1100px}
+svg text{font-family:var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--ink-soft);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.occ .orow{display:grid;grid-template-columns:170px 1fr 1fr;gap:8px 20px;align-items:center;padding-block:10px;border-top:1px solid var(--line)}
+.orow .nm{font-weight:700}
+.orow .nm small{display:block;font-weight:500;font-size:11.5px;color:var(--ink-mute)}
+.orow .t{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink-soft)}
+.orow .t b{font-family:var(--display);font-size:18px;color:var(--ink)}
+.orow .e .t b{color:var(--ext)}
+.orow.hd{border-top:0;padding-block:0}
+.orow.hd span{font-family:var(--mono);font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
+.inputs label{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.inputs input{font:inherit;font-weight:600;font-size:14px;width:110px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--bg);color:var(--ink);letter-spacing:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.bars{display:grid;gap:5px}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) 130px;align-items:center;gap:10px;font-size:13px}
+.row .k{font-family:var(--mono);font-weight:700;text-align:center}
+.track{position:relative;height:18px;background:var(--zone);border-radius:3px}
+.track .fill{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--ok)}
+.track .fill.w{background:var(--warn)} .track .fill.c{background:var(--crit)}
+[data-theme="future"] .track .fill{box-shadow:0 0 10px currentColor}
+.track .lim{position:absolute;top:-3px;bottom:-3px;border-left:1.5px dashed var(--ink);opacity:.5}
+.row .val{font-family:var(--mono);text-align:right;white-space:nowrap}
+.row .val small{color:var(--ink-mute)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--mono);font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+thead tr.grp th{text-align:center;color:var(--ink-soft);border-bottom:1px solid var(--line-strong)}
+td{font-family:var(--mono)}
+td.rua{font-family:var(--body);font-weight:700}
+.sep{border-left:1px solid var(--line-strong)}
+.ext{color:var(--ext)} .dim{color:var(--ink-mute)}
+.d-neg{color:var(--crit);font-weight:700} .d-pos{color:var(--warn);font-weight:700}
+tr.total td{border-top:2px solid var(--line-strong);border-bottom:0;font-weight:700}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.w{background:var(--warn-soft);color:var(--warn)} .pill.c{background:var(--crit-soft);color:var(--crit)}
+.bridge .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.br small{display:block;color:var(--ink-mute);font-size:12px}
+.br .n{font-family:var(--mono);font-weight:700}
+.br.minus .n{color:var(--crit)} .br.plus .n{color:var(--ok)}
+.br.tot{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}
+.alerts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.al{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.chip{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;text-align:center;margin-top:2px}
+.chip.c{background:var(--crit-soft);color:var(--crit)} .chip.w{background:var(--warn-soft);color:var(--warn)} .chip.i{background:var(--zone);color:var(--ink-soft)}
+.al b{font-weight:700} .al .m{display:block;color:var(--ink-soft);font-size:13px}
+.foot{font-size:12px;color:var(--ink-mute);line-height:1.6}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:12px;padding:7px 10px;border-radius:8px;line-height:1.5;opacity:0;transform:translate(-50%,-110%);z-index:9;white-space:nowrap}
+[data-theme="future"] #tip{background:#0B1630;color:#E6F1FF;border:1px solid rgba(34,211,238,.5);box-shadow:var(--glow)}
+#tip.on{opacity:1}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:no-preference){.track .fill,.bar i{transition:width .4s ease-out}[data-theme="future"] .crit-pulse{animation:pulse 2.4s ease-in-out infinite}}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+@media (max-width:640px){.occ .orow{grid-template-columns:1fr}.orow.hd{display:none}.row{grid-template-columns:24px minmax(0,1fr) 100px}.row .val small{display:none}}
+@media print{.tools,.tabs{display:none}.pane[hidden]{display:flex!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Integralmedica · Filial GLP · armazenagem</div>
+      <h1>Mapa e Ocupação do Galpão</h1>
+      <p class="sub">Planta do galpão com a ocupação real de cada rua (WMS) e a capacidade que entra com a extensão dos Lados A e B, o drive-in M e as linhas novas do E-COM.</p>
+    </div>
+    <div class="tools">
+      <span class="stamp" id="stamp"></span>
+      <div class="seg" role="group" aria-label="Tema">
+        <button type="button" data-theme-btn="clean" aria-pressed="true">Clean</button>
+        <button type="button" data-theme-btn="future" aria-pressed="false">Future</button>
+      </div>
+      <button type="button" class="btn" id="csv">Exportar CSV</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="geral" aria-selected="true">Visão geral</button>
+    <button class="tab" role="tab" data-tab="ruas" aria-selected="false">Ruas</button>
+    <button class="tab" role="tab" data-tab="ext" aria-selected="false">Extensão</button>
+    <button class="tab" role="tab" data-tab="div" aria-selected="false">Divergências<span class="n" id="ndiv"></span></button>
+  </nav>
+
+  <div class="pane" id="pane-geral" role="tabpanel">
+    <section class="kpis" id="kpis"></section>
+    <section class="panel">
+      <div class="ph"><h2>Planta · ocupação por rua</h2><span class="hint">Passe o mouse numa rua para ver posições e ocupação</span></div>
+      <div class="mapwrap"><svg id="mapa" role="img" aria-label="Planta do galpão com Lado A, E-COM e Lado B coloridos pela ocupação"></svg></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--ok)"></i>até 90%</span>
+        <span><i class="sw" style="background:var(--warn)"></i>90% a 95%</span>
+        <span><i class="sw" style="background:var(--crit)"></i>acima de 95%</span>
+        <span><i class="sw" style="background:var(--none)"></i>sem ocupação por rua (Lado B) ou fora do cadastro (Y)</span>
+        <span><i class="sw" style="background:var(--ext-soft);border:1.5px dashed var(--ext)"></i>extensão proposta</span>
+        <span><i class="sw" style="background:var(--col)"></i>coluna</span>
+      </div>
+    </section>
+    <section class="panel occ">
+      <div class="ph"><h2>Ocupação por lado</h2>
+        <div class="inputs"><label for="oc-B">Ocupadas hoje · Lado B <input id="oc-B" type="number" min="0" inputmode="numeric"></label></div>
+      </div>
+      <div id="occ-rows"></div>
+    </section>
+  </div>
+
+  <div class="pane" id="pane-ruas" role="tabpanel" hidden>
+    <div class="grid2">
+      <section class="panel">
+        <div class="ph"><div><h2>Lado A · ocupação por rua (WMS)</h2><span class="hint" id="hint-ruas"></span></div>
+          <div class="seg" role="group" aria-label="Ordenar ruas">
+            <button type="button" data-ord="fis" aria-pressed="true">Ordem física</button>
+            <button type="button" data-ord="tax" aria-pressed="false">Mais cheias</button>
+          </div>
+        </div>
+        <div class="bars" id="bars"></div>
+      </section>
+      <section class="panel">
+        <div class="ph"><h2>Lado B · estrutura (mapa)</h2><span class="hint">ocupação só no total do lado</span></div>
+        <div class="tablewrap"><table id="tbl-B0"></table></div>
+      </section>
+    </div>
+    <section class="panel">
+      <div class="ph"><h2>Lado A · mapa x cadastro WMS</h2><span class="hint">Δ = WMS − mapa, em posições operantes</span></div>
+      <div class="tablewrap"><table id="tbl-ruas"></table></div>
+    </section>
+  </div>
+
+  <div class="pane" id="pane-ext" role="tabpanel" hidden>
+    <section class="kpis" id="kpis-ext"></section>
+    <section class="panel"><div class="ph"><h2>Lado A · Expedição</h2><span class="hint">hoje pelo cadastro WMS; Y e diferença do R seguem o mapa só na extensão</span></div><div class="tablewrap"><table id="tbl-A"></table></div></section>
+    <section class="panel"><div class="ph"><h2>E-COM · linhas novas</h2></div><div class="tablewrap"><table id="tbl-E"></table></div></section>
+    <section class="panel"><div class="ph"><h2>Lado B · Almoxarifado</h2></div><div class="tablewrap"><table id="tbl-B"></table></div></section>
+    <p class="foot">Inoperantes da extensão: o túnel tira 6 vagas por rua no Lado A e 6 por lado de rua no Lado B; colunas tiram 6 por rua na extensão do A (B, F, K, N), 10 por rua no B (D, H) e 12 nas linhas L1 e L5 do E-COM. Cada lado de rua da extensão tem 162 vagas; cada face das linhas do E-COM tem 234. Drive-in M novo: 20 drives × 5 de altura × 4 de profundidade.</p>
+  </div>
+
+  <div class="pane" id="pane-div" role="tabpanel" hidden>
+    <div class="grid2">
+      <section class="panel"><div class="ph"><h2>Pontos a corrigir ou confirmar</h2></div><ul class="alerts" id="alerts"></ul></section>
+      <section class="panel"><div class="ph"><h2>De paletes a posições ocupadas</h2></div><div class="bridge" id="bridge"></div></section>
+    </div>
+  </div>
+
+  <p class="foot" id="fonte"></p>
+</div>
+<div id="tip"></div>
+
+<script>
+const D = /*__DADOS__*/{};
+(function(){
+  const fmt = n => Number(n).toLocaleString('pt-BR');
+  const pct = (a,b) => b ? a/b*100 : null;
+  const fp = v => v==null ? '—' : v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+  const cls = t => t==null ? '' : t>95 ? 'c' : t>=90 ? 'w' : 'ok';
+  const $ = id => document.getElementById(id);
+
+  // ---------- estrutura do Mapa do Galpão (projeto de extensão) ----------
+  const mapaA = {A:[528,96],B:[528,111],C:[528,96],D:[528,96],E:[528,96],F:[528,111],G:[528,96],H:[528,96],I:[528,12],J:[528,30],
+    K:[528,12],L:[528,12],M:[528,12],N:[528,30],O:[528,12],P:[528,30],Q:[264,6],R:[720,4],Z:[528,96],Y:[216,0]};
+  const colA = new Set(['N','K','F','B']), colB = new Set(['D','H']), VL = 162;
+  const extA = {}; 'ONMLKJIHGFEDCBAZY'.split('').forEach(l=>{ const lados=['O','Y'].includes(l)?1:2; extA[l]={lados,cap:lados*VL,inop:6+(colA.has(l)?6:0)}; });
+  const curB = {M:[640,0],A:[220,6],J:[220,6]}; 'BCDEFGHI'.split('').forEach(l=>curB[l]=[440,12+(colB.has(l)?10:0)]);
+  const extB = {}; [['A',1],['B',2],['C',2],['D',2],['E',2],['F',2],['G',2],['H',2],['I',2],['J',1]].forEach(([l,lados])=>{ extB[l]={lados,cap:lados*VL,inop:6*lados+(colB.has(l)?10:0)}; });
+  const DRIVE_EXT = {drives:20, alt:5, prof:4}; DRIVE_EXT.cap = DRIVE_EXT.drives*DRIVE_EXT.alt*DRIVE_EXT.prof;
+  extB.M = {lados:0, cap:DRIVE_EXT.cap, inop:0};
+  const ecom = [1,2,3,4,5,6].map(i=>({i, cap:468, inop:(i===1||i===5)?12:0}));
+
+  // ---------- ocupação WMS (armazenagem_.xlsx) ----------
+  const wms = {}; D.ruas.forEach(([k,cap,ino,oc])=>wms[k]={cap,ino,op:cap-ino,oc,liv:cap-ino-oc,tx:pct(oc,cap-ino)});
+  const sum = (o,f) => Object.values(o).reduce((s,v)=>s+f(v),0);
+  const W = {cap:sum(wms,v=>v.cap), ino:sum(wms,v=>v.ino), oc:sum(wms,v=>v.oc)}; W.op = W.cap-W.ino;
+  const MA = {cap:sum(mapaA,v=>v[0]), ino:sum(mapaA,v=>v[1])}; MA.op = MA.cap-MA.ino;
+  const MB = {cap:sum(curB,v=>v[0]), ino:sum(curB,v=>v[1])}; MB.op = MB.cap-MB.ino;
+  const EA = {cap:sum(extA,v=>v.cap), ino:sum(extA,v=>v.inop)}; EA.op = EA.cap-EA.ino;
+  const EB = {cap:sum(extB,v=>v.cap), ino:sum(extB,v=>v.inop)}; EB.op = EB.cap-EB.ino;
+  const EC = {cap:ecom.reduce((s,o)=>s+o.cap,0), ino:ecom.reduce((s,o)=>s+o.inop,0)}; EC.op = EC.cap-EC.ino;
+  const foraTot = Object.values(D.fora).reduce((s,v)=>s+v,0);
+  const palTot = Object.values(D.paletes).reduce((s,v)=>s+v,0);
+
+  $('stamp').textContent = 'Base WMS ' + D.data_base;
+  $('fonte').innerHTML = `Fontes: ${D.fonte} (abas Capacidade e bases glp, arm40 e bloqueados, cálculo de ${D.data_base}) para o Lado A; Mapa do Galpão (projeto de extensão) para a estrutura do Lado B, da rua Y e da extensão; ocupação do Lado B informada manualmente. Ocupação = posições operantes com ao menos um palete. Gerado em ${D.gerado}.`;
+
+  // ---------- tema ----------
+  const root = document.documentElement;
+  function setTheme(t){
+    root.setAttribute('data-theme', t);
+    document.querySelectorAll('[data-theme-btn]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.themeBtn===t));
+    try{ localStorage.setItem('glp-mapa-tema', t); }catch(e){}
+    desenhaMapa();
+  }
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeBtn)));
+
+  // ---------- abas ----------
+  const tabs = document.querySelectorAll('.tab');
+  function abrir(t){
+    tabs.forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===t));
+    ['geral','ruas','ext','div'].forEach(k=>$('pane-'+k).hidden = k!==t);
+    try{ localStorage.setItem('glp-mapa-aba', t); }catch(e){}
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>abrir(b.dataset.tab)));
+
+  // ---------- tooltip ----------
+  const tip = $('tip');
+  const mv = e => { tip.style.left=e.clientX+'px'; tip.style.top=(e.clientY-8)+'px'; };
+  function hover(node, html){
+    node.addEventListener('mouseenter',e=>{tip.innerHTML=html;tip.classList.add('on');mv(e)});
+    node.addEventListener('mousemove',mv);
+    node.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+  }
+
+  // ---------- mapa ----------
+  const NS='http://www.w3.org/2000/svg', svg=$('mapa');
+  function desenhaMapa(){
+    svg.innerHTML='';
+    const cs=getComputedStyle(root), C=n=>cs.getPropertyValue(n).trim();
+    const fut = root.getAttribute('data-theme')==='future';
+    const el=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
+    const txt=(x,y,s,a)=>{const t=el('text',Object.assign({x,y,'text-anchor':'middle','font-size':10,fill:C('--ink-soft')},a||{}));t.textContent=s;return t;};
+    const corTx = t => t==null ? C('--none') : t>95 ? C('--crit') : t>=90 ? C('--warn') : C('--ok');
+    const txB = pct(+inB.value||0, MB.op);
+    if (fut){
+      const defs=el('defs',{}); const f=el('filter',{id:'glow',x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);
+      el('feGaussianBlur',{stdDeviation:'2.2',result:'b'},f); const m=el('feMerge',{},f); el('feMergeNode',{in:'b'},m); el('feMergeNode',{in:'SourceGraphic'},m);
+    }
+    const RK=8, AI=20, TOP=40, EXT0=64, EXT1=226, TUN0=226, TUN1=262, CUR0=262, CUR1A=520, CUR1B=420, WALL=600, X0=24;
+    const ladoA=[{k:'R',tipo:'drive'},{k:'Q',L:false,R:true,ext:null}];
+    'PONMLKJIHGFEDCBAZ'.split('').forEach(k=>ladoA.push({k,L:true,R:true,ext:(k in extA)?(k==='O'?{L:false,R:true}:{L:true,R:true}):null}));
+    ladoA.push({k:'Y',L:true,R:false,ext:{L:true,R:false}});
+    const W_M=84;
+    const ladoB=[{k:'J',L:false,R:true,ext:{L:false,R:true}}];
+    'IHGFEDCB'.split('').forEach(k=>ladoB.push({k,L:true,R:true,ext:{L:true,R:true}}));
+    ladoB.push({k:'A',L:true,R:false,ext:{L:true,R:false,fL:'I'},fL:'I'});
+    ladoB.push({k:'M',tipo:'drive',w:W_M});
+    const W_RUA=RK+AI+RK, W_BLOCO=44, wOf=it=>it.w||(it.tipo?W_BLOCO:W_RUA);
+    const wA=ladoA.reduce((s,i)=>s+wOf(i),0), wB=ladoB.reduce((s,i)=>s+wOf(i),0);
+    const GAPZ=18, W_ECOM=330, xA=X0+8, xE=xA+wA+GAPZ, xB=xE+W_ECOM+GAPZ, totalW=xB+wB+8+X0, totalH=690;
+    svg.setAttribute('viewBox',`0 0 ${totalW} ${totalH}`);
+    el('rect',{x:X0,y:TOP-12,width:totalW-2*X0,height:WALL-TOP+12,fill:C('--floor'),stroke:fut?C('--accent'):C('--line-strong'),'stroke-width':fut?1.5:2.5,'stroke-opacity':fut?.6:1});
+    txt(totalW/2,TOP-18,'FUNDO DO GALPÃO',{fill:C('--ink-mute'),'font-size':10.5,'letter-spacing':'.12em'});
+    [xE-GAPZ/2,xB-GAPZ/2].forEach(x=>el('line',{x1:x,y1:TOP-12,x2:x,y2:WALL,stroke:C('--line-strong'),'stroke-dasharray':'5 4'}));
+    const tunel=(x,w)=>{el('rect',{x,y:TUN0,width:w,height:TUN1-TUN0,fill:C('--zone')});txt(x+w/2,(TUN0+TUN1)/2+3.5,'TÚNEL',{fill:C('--ink-mute'),'font-size':9.5,'letter-spacing':'.2em'});};
+    function rack(x,y0,y1,novo,face,cor){
+      const r=el('rect',{x,y:y0,width:RK,height:y1-y0,fill:novo?C('--ext-soft'):cor,stroke:novo?C('--ext'):'none','stroke-width':1.2,'stroke-dasharray':novo?'3 2':'none',rx:1});
+      if(fut && !novo) r.setAttribute('filter','url(#glow)');
+      txt(x+RK/2,novo?y0-4:y1+11,face,{'font-size':8,fill:novo?C('--ext'):C('--ink-mute'),'font-weight':600});
+      return r;
+    }
+    const coluna=(x,y)=>el('rect',{x:x-5,y:y-5,width:10,height:10,fill:C('--col')});
+    const tipA = k => {
+      const w=wms[k], m=mapaA[k];
+      if(!w) return `<b>Rua ${k} · fora do cadastro WMS</b><br>mapa: ${fmt(m[0]-m[1])} operantes<br>${fmt(D.fora['Rua Y']||0)} paletes alocados aqui, fora da ocupação`;
+      return `<b>${k==='R'?'Drive-in R':'Rua '+k} · hoje</b><br>${fmt(w.oc)} ocupadas de ${fmt(w.op)} operantes · ${fp(w.tx)}<br>${fmt(w.liv)} livres · ${fmt(w.ino)} inoperantes${(m[0]-m[1])!==w.op?`<br><span style="color:${C('--warn')}">mapa diz ${fmt(m[0]-m[1])} operantes</span>`:''}`;
+    };
+    const tipB = k => `<b>${k==='M'?'Drive-in M':'Rua '+k} · Lado B · hoje</b><br>${fmt(curB[k][0])} brutas · ${fmt(curB[k][1])} inop. · ${fmt(curB[k][0]-curB[k][1])} operantes<br>ocupação por rua não informada (lado: ${fp(txB)})`;
+    const tipExt = (k,o) => `<b>Rua ${k} · extensão</b><br>${o.lados} lado${o.lados>1?'s':''} · ${fmt(o.cap)} brutas · ${fmt(o.cap-o.inop)} operantes`;
+    function lado(lista,x0,ext,cols,nome,faces){
+      const CUR1=nome==='B'?CUR1B:CUR1A; let x=x0;
+      lista.forEach(it=>{
+        const w=wOf(it);
+        const cor = nome==='A' ? corTx(wms[it.k]?wms[it.k].tx:null) : C('--none');
+        const tt = nome==='A' ? tipA(it.k) : tipB(it.k);
+        if(it.tipo==='drive'){
+          const g=el('g',{});
+          el('rect',{x:x+3,y:CUR0,width:w-6,height:CUR1-CUR0,fill:C('--rack-soft'),stroke:cor,'stroke-width':2},g);
+          if(nome==='A'&&wms[it.k]){ const h=(CUR1-CUR0)*Math.min(1,wms[it.k].tx/100); el('rect',{x:x+3,y:CUR1-h,width:w-6,height:h,fill:cor,opacity:.35},g); }
+          for(let yy=CUR0+12;yy<CUR1;yy+=14) el('line',{x1:x+8,y1:yy,x2:x+w-8,y2:yy,stroke:cor,'stroke-width':.8,opacity:.5},g);
+          const cy=CUR0+(CUR1-CUR0)/2;
+          g.appendChild(txt(x+w/2,cy,'DRIVE-IN '+it.k+(nome==='A'&&wms[it.k]?' · '+fp(wms[it.k].tx):''),{'font-size':10.5,fill:C('--ink'),'font-weight':600,transform:`rotate(-90 ${x+w/2} ${cy})`}));
+          hover(g,tt);
+        } else {
+          const g=el('g',{});
+          el('rect',{x:x+RK,y:CUR0,width:AI,height:CUR1-CUR0,fill:'transparent'},g);
+          if(it.L) g.appendChild(rack(x,CUR0,CUR1,false,it.fL||faces.L,cor));
+          if(it.R) g.appendChild(rack(x+RK+AI,CUR0,CUR1,false,faces.R,cor));
+          g.appendChild(txt(x+RK+AI/2,CUR0+18,it.k,{'font-family':'Oswald,Arial Narrow,sans-serif','font-size':14,'font-weight':800,fill:C('--ink')}));
+          if(nome==='A'&&wms[it.k]){
+            const t=txt(x+RK+AI/2,CUR0+40,Math.round(wms[it.k].tx)+'',{'font-size':9,'font-weight':700,fill:cor});
+            if(wms[it.k].tx>95) t.setAttribute('class','crit-pulse'); g.appendChild(t);
+          }
+          hover(g,tt);
+        }
+        if(it.ext){
+          const g=el('g',{});
+          el('rect',{x:x+RK,y:EXT0,width:AI,height:EXT1-EXT0,fill:'transparent'},g);
+          if(it.ext.L) g.appendChild(rack(x,EXT0,EXT1,true,it.ext.fL||faces.L));
+          if(it.ext.R) g.appendChild(rack(x+RK+AI,EXT0,EXT1,true,faces.R));
+          g.appendChild(txt(x+RK+AI/2,EXT1-10,it.k,{'font-family':'Oswald,Arial Narrow,sans-serif','font-size':14,'font-weight':800,fill:C('--ext')}));
+          hover(g,tipExt(it.k,ext[it.k]));
+        }
+        if(cols.has(it.k)&&!it.tipo) coluna(x+RK+AI/2,(TUN0+TUN1)/2-12);
+        x+=w;
+      });
+    }
+    const idxO=ladoA.findIndex(i=>i.k==='O'), xTunA=xA+ladoA.slice(0,idxO).reduce((s,i)=>s+wOf(i),0), wTunA=xA+wA-xTunA;
+    tunel(xTunA,wTunA);
+    const sala=(x,y,w,h,linhas,fs)=>{ el('rect',{x,y,width:w,height:h,fill:C('--zone'),stroke:C('--ink-mute'),'stroke-width':1.2,rx:3}); linhas.forEach((s,i)=>txt(x+w/2,y+h/2+4+(i-(linhas.length-1)/2)*14,s,{'font-family':'Oswald,Arial Narrow,sans-serif','font-size':fs||12.5,'font-weight':800,fill:C('--ink')})); };
+    const esW=92, esX=xA+wA-esW-2, esY=CUR1A+14, esH=WALL-esY-8;
+    sala(esX,esY,esW,esH,['ESCRITÓRIO']); sala(esX-82,esY,76,esH,['RECEPÇÃO']); sala(xA+3,esY,92,esH,['ÁREA DE','DESCANSO']);
+    sala(xA+3,EXT0-6,xTunA-xA-10,TUN1-10-(EXT0-6),['MARKETING'],15);
+    tunel(xB,wB);
+    const bdX=xB+wB-W_M+3, bdW=W_M-6, gdx=el('g',{});
+    el('rect',{x:bdX,y:EXT0,width:bdW,height:EXT1-EXT0,fill:C('--ext-soft'),stroke:C('--ext'),'stroke-width':1.2,'stroke-dasharray':'3 2'},gdx);
+    for(let yy=EXT0+12;yy<EXT1;yy+=14) el('line',{x1:bdX+5,y1:yy,x2:bdX+bdW-5,y2:yy,stroke:C('--ext'),'stroke-width':.8,opacity:.5},gdx);
+    const dcx=bdX+bdW/2, dcy=(EXT0+EXT1)/2;
+    gdx.appendChild(txt(dcx,dcy,'DRIVE-IN M',{'font-size':10.5,fill:C('--ext'),'font-weight':700,transform:`rotate(-90 ${dcx} ${dcy})`}));
+    hover(gdx,`<b>Drive-in M · extensão</b><br>${DRIVE_EXT.drives} drives × ${DRIVE_EXT.alt} de altura × ${DRIVE_EXT.prof} de profundidade<br>${fmt(DRIVE_EXT.cap)} vagas operantes`);
+    lado(ladoA,xA,extA,colA,'A',{L:'I',R:'P'});
+    lado(ladoB,xB,extB,colB,'B',{L:'P',R:'I'});
+    // E-COM
+    const ePad=30, eGap=(W_ECOM-2*ePad-6*2*RK)/5, eY0=EXT0, eY1=330, rx=[];
+    for(let i=0;i<6;i++){
+      const x=xE+ePad+i*(2*RK+eGap); rx.push(x); const g=el('g',{});
+      g.appendChild(rack(x,eY0,eY1,true,'P')); g.appendChild(rack(x+RK,eY0,eY1,true,'I'));
+      g.appendChild(txt(x+RK,eY1+24,'L'+(i+1),{'font-size':9.5,fill:C('--ext'),'font-weight':600}));
+      const o=ecom[i]; g.appendChild(txt(x+RK,eY1+36,String(o.cap-o.inop),{'font-size':9,fill:o.inop?C('--col'):C('--ink-soft'),'font-weight':600}));
+      hover(g,`<b>E-COM · linha ${i+1} · nova</b><br>234 par + 234 ímpar = 468 brutas${o.inop?'<br>coluna: −12 · 456 operantes':'<br>468 operantes'}`);
+    }
+    coluna(rx[0]+RK,eY0-20); coluna(rx[4]+RK,eY0-20);
+    const opX=rx[0]-6, opW=rx[4]+2*RK+6-opX;
+    sala(opX,372,opW,140,['OP. E-COMMERCE'],18);
+    const zt=(x,w,a,b,cor)=>{txt(x+w/2,CUR1A+40,a,{'font-family':'Oswald,Arial Narrow,sans-serif','font-size':17,'font-weight':800,fill:cor||C('--ink'),'letter-spacing':'.05em'});txt(x+w/2,CUR1A+56,b,{'font-size':10,fill:C('--ink-mute')});};
+    zt(xA,wA,'LADO A · EXPEDIÇÃO',`${fmt(W.oc)} ocupadas de ${fmt(W.op)} · ${fp(pct(W.oc,W.op))}`);
+    zt(xE,W_ECOM,'E-COM',`6 linhas novas · ${fmt(EC.op)} operantes`,C('--ext'));
+    const xM=xB+wB-W_M, frX=xB+3, frY=CUR1B+40, frW=xM-frX-10, frH=WALL-frY-8;
+    el('rect',{x:frX,y:frY,width:frW,height:frH,fill:'none',stroke:C('--ink-mute'),'stroke-width':1.2,rx:3});
+    txt(frX+frW/2,frY+frH/2-2,'LADO B · ALMOXARIFADO',{'font-family':'Oswald,Arial Narrow,sans-serif','font-size':17,'font-weight':800,fill:C('--ink'),'letter-spacing':'.05em'});
+    txt(frX+frW/2,frY+frH/2+14,`${fmt(+inB.value||0)} ocupadas de ${fmt(MB.op)} · ${fp(txB)} (informado)`,{'font-size':10,fill:C('--ink-mute')});
+    [['MÁQUINAS',CUR1B,CUR1B+36,false],['SALA ADM',CUR1B+36,CUR1B+78,true],['QUALIDADE 1',CUR1B+78,CUR1B+112,true],['QUALIDADE 2',CUR1B+112,CUR1B+146,true],['LIMPEZA',CUR1B+146,WALL,true]].forEach(([nm,y0,y1,s])=>{
+      el('rect',{x:xM+3,y:y0+2,width:W_M-6,height:y1-y0-4,fill:s?C('--zone'):'none',stroke:C('--ink-mute'),'stroke-width':s?1.2:0,rx:2});
+      txt(xM+W_M/2,(y0+y1)/2+3.5,nm,{'font-size':9,'font-weight':600,fill:C('--ink')});
+    });
+    txt(xTunA+wTunA/2,EXT0-14,'EXTENSÃO A · ruas O–Y',{'font-size':10,fill:C('--ext'),'font-weight':600,'letter-spacing':'.06em'});
+    txt(xB+wB/2,EXT0-14,'EXTENSÃO B · ruas J–A + Drive-in M',{'font-size':10,fill:C('--ext'),'font-weight':600,'letter-spacing':'.06em'});
+    function docas(x,w,de,ate){
+      const n=de-ate+1, step=w/n;
+      for(let i=0;i<n;i++){ const cx=x+step*i+step/2; el('rect',{x:cx-step*.36,y:WALL-3,width:step*.72,height:7,fill:C('--surface'),stroke:C('--ink-soft')}); txt(cx,WALL+20,String(de-i),{'font-size':step<26?8:9}); }
+      txt(x+w/2,WALL+40,`DOCAS ${ate}–${de}`,{'font-size':10.5,'font-weight':600,fill:C('--ink'),'letter-spacing':'.08em'});
+    }
+    docas(xA,wA,88,79); docas(xE,W_ECOM,78,66); docas(xB,xM-xB-6,65,53);
+    txt(totalW/2,totalH-8,'FRENTE · PÁTIO DE DOCAS',{fill:C('--ink-mute'),'font-size':10.5,'letter-spacing':'.12em'});
+  }
+
+  // ---------- visão geral ----------
+  const inB = $('oc-B'); inB.value = D.ocup_b;
+  const bar = (v,c) => `<div class="bar ${c||''}"><i style="width:${Math.min(100,v||0)}%"></i></div>`;
+  const card = (lb,v,s,c,b) => `<div class="kp ${c||''}"><div class="lb">${lb}</div><div class="v num">${v}</div><div class="s">${s}</div>${b||''}</div>`;
+  function geral(){
+    const oB = Math.max(0,+inB.value||0);
+    const hojeOp = W.op+MB.op, occ = W.oc+oB, extOp = hojeOp+EA.op+EB.op+EC.op;
+    $('kpis').innerHTML =
+      card('Posições operantes hoje', fmt(hojeOp), `A ${fmt(W.op)} (WMS) · B ${fmt(MB.op)} (mapa)`)+
+      card('Posições ocupadas', fmt(occ), `A ${fmt(W.oc)} · B ${fmt(oB)}`)+
+      card('Ocupação hoje', fp(pct(occ,hojeOp)), `${fmt(hojeOp-occ)} posições livres`, 'hl', bar(pct(occ,hojeOp)))+
+      card('Com extensão + E-COM', fmt(extOp), `+${fmt(extOp-hojeOp)} operantes`)+
+      card('Ocupação com extensão', fp(pct(occ,extOp)), `${fmt(occ)} de ${fmt(extOp)}`, '', bar(pct(occ,extOp),'ext'))+
+      card('Paletes fora de posição', fmt(foraTot), Object.entries(D.fora).map(([k,v])=>`${v} ${k.toLowerCase()}`).join(' · '));
+    const linha = (nm,o,h,e) => `<div class="orow"><div class="nm">${nm}</div>
+      <div class="cell"><div class="t"><span>${fmt(o)} / ${fmt(h)}</span><b>${fp(pct(o,h))}</b></div>${bar(pct(o,h))}</div>
+      <div class="cell e"><div class="t"><span>${fmt(o)} / ${fmt(e)}</span><b>${fp(pct(o,e))}</b></div>${bar(pct(o,e),'ext')}</div></div>`;
+    $('occ-rows').innerHTML = `<div class="orow hd"><span></span><span>Hoje</span><span>Com extensão</span></div>`+
+      linha('Lado A<small>WMS '+D.data_base+'</small>', W.oc, W.op, W.op+EA.op)+
+      linha('Lado B<small>ocupação informada</small>', oB, MB.op, MB.op+EB.op)+
+      linha('Galpão<small>com extensões + E-COM</small>', occ, hojeOp, extOp);
+    $('kpis-ext').innerHTML =
+      card('Hoje (A + B)', fmt(hojeOp), 'operantes')+
+      card('Extensão Lado A', '+'+fmt(EA.op), `${fmt(EA.cap)} brutas`)+
+      card('Extensão Lado B', '+'+fmt(EB.op), `inclui drive-in M novo (${fmt(DRIVE_EXT.cap)})`)+
+      card('E-COM novo', '+'+fmt(EC.op), `6 linhas · ${fmt(EC.cap)} brutas`)+
+      card('Galpão com o projeto', fmt(extOp), `+${fmt(extOp-hojeOp)} sobre hoje`, 'hl');
+  }
+  inB.addEventListener('input',()=>{ geral(); desenhaMapa(); });
+
+  // ---------- ruas ----------
+  const ordFis = ['R','Q','P','O','N','M','L','K','J','I','H','G','F','E','D','C','B','A','Z'];
+  function barras(o){
+    const rs = ordFis.filter(k=>wms[k]).map(k=>Object.assign({k},wms[k]));
+    if(o==='tax') rs.sort((a,b)=>b.tx-a.tx);
+    $('bars').innerHTML = rs.map(r=>`<div class="row"><span class="k">${r.k}</span>
+      <div class="track"><div class="fill ${cls(r.tx)==='ok'?'':cls(r.tx)}" style="width:${r.tx.toFixed(1)}%"></div><div class="lim" style="left:90%"></div></div>
+      <span class="val">${fp(r.tx)} <small>${fmt(r.oc)}/${fmt(r.op)}</small></span></div>`).join('');
+    document.querySelectorAll('[data-ord]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ord===o));
+  }
+  document.querySelectorAll('[data-ord]').forEach(b=>b.addEventListener('click',()=>barras(b.dataset.ord)));
+  const acima = Object.entries(wms).filter(([k,v])=>v.tx>=90).sort((a,b)=>b[1].tx-a[1].tx);
+  $('hint-ruas').textContent = `${acima.length} ruas a partir de 90%: ${acima.map(([k,v])=>k+' '+fp(v.tx)).join(', ')}`;
+  const ordTab = ['Y','Z','A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R'];
+  const linhasRua = ordTab.map(k=>{
+    const m=mapaA[k], w=wms[k], mo=m[0]-m[1], d=w?w.op-mo:-mo;
+    return {k, mb:m[0], mi:m[1], mo, wc:w?w.cap:null, wi:w?w.ino:null, wo:w?w.op:null, d, oc:w?w.oc:null, liv:w?w.liv:null, tx:w?w.tx:null};
+  });
+  const f0 = v => v==null ? '—' : fmt(v);
+  $('tbl-ruas').innerHTML = `<thead><tr class="grp"><th></th><th class="sep" colspan="3">Mapa</th><th class="sep" colspan="3">Cadastro WMS</th><th class="sep">Δ</th><th class="sep" colspan="3">Ocupação WMS</th></tr>
+    <tr><th>Rua</th><th class="sep">Brutas</th><th>Inop.</th><th>Operantes</th><th class="sep">Posições</th><th>Inop.</th><th>Operantes</th><th class="sep">op.</th><th class="sep">Ocupadas</th><th>Livres</th><th>Taxa</th></tr></thead><tbody>`+
+    linhasRua.map(r=>`<tr><td class="rua">${r.k==='R'?'Drive-in R':r.k}</td><td class="sep">${fmt(r.mb)}</td><td class="dim">${fmt(r.mi)}</td><td>${fmt(r.mo)}</td>
+      <td class="sep">${f0(r.wc)}</td><td class="dim">${f0(r.wi)}</td><td>${f0(r.wo)}</td><td class="sep ${r.d<0?'d-neg':r.d>0?'d-pos':'dim'}">${r.d?(r.d>0?'+':'−')+fmt(Math.abs(r.d)):'0'}</td>
+      <td class="sep">${f0(r.oc)}</td><td>${f0(r.liv)}</td><td>${r.tx==null?'<span class="pill w">fora do cadastro</span>':`<span class="pill ${cls(r.tx)}">${fp(r.tx)}</span>`}</td></tr>`).join('')+
+    `<tr class="total"><td class="rua">Total</td><td class="sep">${fmt(MA.cap)}</td><td>${fmt(MA.ino)}</td><td>${fmt(MA.op)}</td><td class="sep">${fmt(W.cap)}</td><td>${fmt(W.ino)}</td><td>${fmt(W.op)}</td>
+      <td class="sep d-neg">−${fmt(MA.op-W.op)}</td><td class="sep">${fmt(W.oc)}</td><td>${fmt(W.op-W.oc)}</td><td>${fp(pct(W.oc,W.op))}</td></tr></tbody>`;
+  const ordB = ['J','I','H','G','F','E','D','C','B','A','M'];
+  $('tbl-B0').innerHTML = `<thead><tr><th>Rua</th><th>Brutas</th><th>Inop.</th><th>Operantes</th></tr></thead><tbody>`+
+    ordB.map(k=>`<tr><td class="rua">${k==='M'?'Drive-in M':k}</td><td>${fmt(curB[k][0])}</td><td class="dim">${fmt(curB[k][1])}</td><td>${fmt(curB[k][0]-curB[k][1])}</td></tr>`).join('')+
+    `<tr class="total"><td class="rua">Total</td><td>${fmt(MB.cap)}</td><td>${fmt(MB.ino)}</td><td>${fmt(MB.op)}</td></tr></tbody>`;
+
+  // ---------- extensão ----------
+  const head = n => `<thead><tr class="grp"><th></th><th class="sep" colspan="3">Hoje</th><th class="sep ext" colspan="4">Extensão</th><th class="sep" colspan="2">Total</th></tr>
+    <tr><th>${n}</th><th class="sep">Brutas</th><th>Inop.</th><th>Operantes</th><th class="sep">Lados</th><th>Brutas</th><th>Inop.</th><th>Operantes</th><th class="sep">Brutas</th><th>Operantes</th></tr></thead>`;
+  function tabExt(ordem,hoje,ext,nomeFn){
+    const T={hc:0,hi:0,ho:0,el:0,ec:0,ei:0,eo:0};
+    const rows = ordem.map(k=>{
+      const h=hoje(k), e=ext[k]; const hc=h?h[0]:0, hi=h?h[1]:0, ho=hc-hi, el_=e?e.lados:0, ec=e?e.cap:0, ei=e?e.inop:0, eo=ec-ei;
+      T.hc+=hc;T.hi+=hi;T.ho+=ho;T.el+=el_;T.ec+=ec;T.ei+=ei;T.eo+=eo;
+      return `<tr><td class="rua">${nomeFn(k)}</td><td class="sep">${hc?fmt(hc):'—'}</td><td class="dim">${hi?fmt(hi):'—'}</td><td>${ho?fmt(ho):'—'}</td>
+        <td class="sep ext">${el_||'—'}</td><td class="ext">${ec?fmt(ec):'—'}</td><td class="ext">${ei?'−'+ei:'—'}</td><td class="ext">${eo?fmt(eo):'—'}</td>
+        <td class="sep">${fmt(hc+ec)}</td><td>${fmt(ho+eo)}</td></tr>`;
+    }).join('');
+    return rows+`<tr class="total"><td class="rua">Total</td><td class="sep">${fmt(T.hc)}</td><td>${fmt(T.hi)}</td><td>${fmt(T.ho)}</td><td class="sep ext">${T.el}</td><td class="ext">${fmt(T.ec)}</td><td class="ext">−${fmt(T.ei)}</td><td class="ext">${fmt(T.eo)}</td><td class="sep">${fmt(T.hc+T.ec)}</td><td>${fmt(T.ho+T.eo)}</td></tr>`;
+  }
+  $('tbl-A').innerHTML = head('Rua')+'<tbody>'+tabExt(ordTab,k=>wms[k]?[wms[k].cap,wms[k].ino]:null,extA,k=>k==='R'?'Drive-in R':k==='Y'?'Y (fora do WMS)':k)+'</tbody>';
+  $('tbl-B').innerHTML = head('Rua')+'<tbody>'+tabExt(ordB,k=>curB[k],extB,k=>k==='M'?'Drive-in M':k)+'</tbody>';
+  $('tbl-E').innerHTML = `<thead><tr><th>Linha</th><th class="sep">Face par</th><th>Face ímpar</th><th class="sep">Brutas</th><th>Inop.</th><th>Operantes</th></tr></thead><tbody>`+
+    ecom.map(o=>`<tr><td class="rua">L${o.i}</td><td class="sep">234</td><td>234</td><td class="sep">${fmt(o.cap)}</td><td class="dim">${o.inop?'−'+o.inop:'—'}</td><td>${fmt(o.cap-o.inop)}</td></tr>`).join('')+
+    `<tr class="total"><td class="rua">Total</td><td class="sep">${fmt(6*234)}</td><td>${fmt(6*234)}</td><td class="sep">${fmt(EC.cap)}</td><td>−${EC.ino}</td><td>${fmt(EC.op)}</td></tr></tbody>`;
+
+  // ---------- divergências ----------
+  const dR = (mapaA.R[0]-mapaA.R[1]) - wms.R.op, yOp = mapaA.Y[0]-mapaA.Y[1];
+  const al = [];
+  const difA = D.ocup_a_mapa - W.oc;
+  if (difA) al.push(['c',`Ocupação do Lado A no mapa era ${fmt(D.ocup_a_mapa)}, o WMS dá ${fmt(W.oc)}`,
+    `Diferença de ${fmt(difA)}${difA===foraTot?`, igual aos ${fmt(foraTot)} paletes fora de posição (provável soma de paletes, não de posições; inferido)`:''}. Este painel usa ${fmt(W.oc)}.`]);
+  if (dR) al.push(['w',`Drive-in R: mapa ${fmt(mapaA.R[0])} posições, cadastro WMS ${fmt(wms.R.cap)}`, `${fmt(Math.abs(dR))} posições operantes a menos no WMS. Confirmar qual está certo.`]);
+  al.push(['w',`Rua Y existe no mapa (${fmt(yOp)} operantes) mas não no cadastro WMS`, `${fmt(D.fora['Rua Y']||0)} paletes alocados na Y ficam fora da capacidade e da ocupação. Com R e Y, o Lado A do mapa tem ${fmt(MA.op)} operantes contra ${fmt(W.op)} no WMS.`]);
+  al.push(['w',`Lado B sem base de ocupação nos arquivos`, `${fmt(D.ocup_b)} ocupadas é valor informado e ${fmt(MB.op)} operantes vem só do mapa; não foi possível conferir.`]);
+  ['Q','P'].forEach(k=>{ if(wms[k].tx>95) al.push(['c',`Rua ${k} com ${fp(wms[k].tx)}`, `${fmt(wms[k].oc)} de ${fmt(wms[k].op)} posições; ${fmt(wms[k].liv)} livres.`]); });
+  if (D.em_inop.length) al.push(['w',`${D.em_inop.length} paletes em posição inoperante`, D.em_inop.join(', ')]);
+  if (D.duplicados.length) al.push(['w',`${D.duplicados.length} endereços com 2 paletes`, D.duplicados.join(', ')]);
+  if ((D.fora['Chão']||0)) al.push(['i',`${D.fora['Chão']} paletes no chão`, 'Endereços CHAO, fora de qualquer posição.']);
+  al.push(['i', D.seriais_repetidos.length ? `${D.seriais_repetidos.length} seriais repetidos entre bases` : 'Nenhum serial repetido entre as bases GLP, ARM40 e bloqueados',
+    D.flag_bate ? `Coluna "Ocupado" da aba Capacidade bate com o recálculo (${fmt(D.flag_planilha)}).` : `Coluna "Ocupado" da aba Capacidade (${fmt(D.flag_planilha)}) não bate com o recálculo (${fmt(W.oc)}).`]);
+  $('ndiv').textContent = al.filter(a=>a[0]!=='i').length;
+  $('alerts').innerHTML = al.map(([c,t,m])=>`<li class="al"><span class="chip ${c}">${c==='c'?'Crítico':c==='w'?'Atenção':'Info'}</span><span><b>${t}</b><span class="m">${m}</span></span></li>`).join('');
+  const P = D.paletes, dupN = D.duplicados.length;
+  $('bridge').innerHTML = [
+    ['', 'Paletes nas bases', `GLP ${fmt(P['base glp'])} · ARM40 ${fmt(P['base arm40'])} · bloqueados ${fmt(P['base bloqueados'])}`, fmt(palTot)],
+    ['minus','Endereço fora do cadastro', Object.entries(D.fora).map(([k,v])=>`${v} ${k.toLowerCase()}`).join(', '), '−'+fmt(foraTot)],
+    ['minus','Em posição inoperante','picking nível 01 e túnel','−'+fmt(D.em_inop.length)],
+    ['minus','Dividindo endereço com outro palete', D.duplicados.join(', '), '−'+fmt(dupN)],
+    ['tot','Posições ocupadas no Lado A','', fmt(W.oc)]
+  ].map(([c,t,s,n])=>`<div class="br ${c}"><span>${t}${s?`<small>${s}</small>`:''}</span><span class="n">${n}</span></div>`).join('');
+
+  // ---------- exportação ----------
+  $('csv').addEventListener('click',()=>{
+    const h = ['lado','rua','mapa_brutas','mapa_inop','mapa_operantes','wms_posicoes','wms_inop','wms_operantes','delta_operantes','ocupadas','livres','taxa_pct','ext_brutas','ext_operantes'];
+    const L = linhasRua.map(r=>['A',r.k,r.mb,r.mi,r.mo,r.wc??'',r.wi??'',r.wo??'',r.d,r.oc??'',r.liv??'',r.tx==null?'':r.tx.toFixed(1).replace('.',','),extA[r.k]?extA[r.k].cap:0,extA[r.k]?extA[r.k].cap-extA[r.k].inop:0]);
+    ordB.forEach(k=>L.push(['B',k,curB[k][0],curB[k][1],curB[k][0]-curB[k][1],'','','','','','','',extB[k]?extB[k].cap:0,extB[k]?extB[k].cap-extB[k].inop:0]));
+    const csv = '﻿'+[h,...L].map(r=>r.join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download = 'mapa_ocupacao_glp.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // ---------- início ----------
+  geral(); barras('fis');
+  let t='clean', aba='geral';
+  try{ t = localStorage.getItem('glp-mapa-tema')||'clean'; aba = localStorage.getItem('glp-mapa-aba')||'geral'; }catch(e){}
+  setTheme(t==='future'?'future':'clean');
+  abrir(['geral','ruas','ext','div'].includes(aba)?aba:'geral');
+})();
+</script>
+</body>
+</html>
