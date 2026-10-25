@@ -49,10 +49,10 @@ Fechamento fixo: **uma pergunta específica** ("Você mede acurácia na contagem
 | Qua 28/10 | B | Da planta em Excel ao recebimento interativo (2) | Vídeo 30 s antes/depois |
 | Qui 29/10 | C | 3 validações no Excel que barram o erro (3) | Carrossel tutorial |
 | Ter 03/11 | A+E | Carreta como barra: volume e aproveitamento numa imagem (10) | Imagem Interestelar + vídeo 30 s |
-| Qua 04/11 | D | De operação para dados: o que a planilha me ensinou (6) | Texto + 1 foto |
+| Qua 04/11 | D | "A Gartner pôs IA agêntica no topo de 2026. Eu já trabalho com um time de agentes." | Só texto + pergunta |
 | Qui 05/11 | B+enquete | O mesmo dado em 3 roupas: Clean, Future, Órbita (5) | Carrossel 3 telas + pergunta |
 
-Seg e sex ficam sem post: são dias só de convites e comentários. Post diferenciado (pilar E): 28/10 (esboço → interativo) na semana 1 e 03/11 (carreta como barra) na semana 2. Na semana 3, entra a ideia 4 no formato "palete como barra".
+Seg e sex ficam sem post: são dias só de convites e comentários. Post diferenciado (pilar E): 28/10 (esboço → interativo) na semana 1 e 03/11 (carreta como barra) na semana 2. Na semana 3, começa a série "Os 5 indicadores do WERC" com capacidade média x pico no formato "palete como barra" (ideia 4).
 
 ## 6. Metas (até 06/11)
 | Indicador | Hoje | Meta |
