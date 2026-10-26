@@ -36,6 +36,9 @@ Status "agendável" significa que o repositório traz o .bat de agendamento. Nã
 | **Publish** (`src/publish.py`) | Ingestão → tratamento → KPIs → análises → injeta JSON no dashboard → testes | data/*.xlsx → output/dashboard_data.json, cube_data.json, dashboard HTML | `python3 src/publish.py` (manual) | Pronto; o dashboard web do Controle_Geral substitui este dashboard |
 | **Export Power BI** (`src/export_powerbi.py`) | Exporta as tabelas tratadas em CSV, uma por área | data/*.xlsx → CSVs para Power BI | `python3 src/export_powerbi.py` (manual) | Pronto |
 
+## Carretas abaixo de N paletes (26/10)
+robos/carretas_paletes/carretas_abaixo_paletes.py: lê a aba ENVIO da TRANSF. EG-GLP e conta viagens (data + placa + lacre) com menos de N paletes (--limite 20). Excel com resumo por mês, lista e base.
+
 ## Controle_Geral
 Não tem robô: é o app web (TypeScript/Express/MySQL) que recebe as planilhas enviadas pelo Baratheon. É escopo da thread 05.
 
