@@ -154,26 +154,26 @@ var M=ids.map(function(a,i){var m=new THREE.InstancedMesh(G,mats[i],Math.max(a.l
 function put(s,vis){tp.set(s.x,s.y,s.z);if(vis)ts.set(SZ[0],SZ[1],SZ[2]);else ts.set(0,0,0);tm.compose(tp,tq,ts);M[s.m].setMatrixAt(s.i,tm)}
 var lvl=0,mode='st',sel=-1;
 
-// etiquetas: linha 1 = rua+vaga (A46), linha 2 = nível (N4, ou N1-A no drive-in); aparecem ao chegar perto
+// etiquetas: linha 1 = posição de baixa do palete (A76; vazia sem palete), linha 2 = endereço da posição (D1804); aparecem ao chegar perto
 var GL='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-',BL=GL.length;
 var atl=document.createElement('canvas');atl.width=512;atl.height=320;(function(){var g=atl.getContext('2d');g.fillStyle='#fff';g.font='700 44px Consolas,"DejaVu Sans Mono",monospace';g.textAlign='center';g.textBaseline='middle';
   for(var i=0;i<BL;i++)g.fillText(GL[i],(i%8)*64+32,Math.floor(i/8)*64+35)})();
 var atlT=new THREE.CanvasTexture(atl);atlT.anisotropy=4;
 function enc(t,n){var a=[];for(var i=0;i<n;i++){var k=GL.indexOf(t[i]);a.push(k<0?BL:k)}return a}
-var EW=.86,EH=.5,eG=new THREE.PlaneBufferGeometry(EW,EH),g1=[],g2=[];
+var EW=.86,EH=.5,eG=new THREE.PlaneBufferGeometry(EW,EH),g1=[],g2=[],g3=[],g4=[];
 var eM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,uniforms:{map:{value:atlT}},
-  vertexShader:'attribute vec4 g1;attribute vec4 g2;varying vec2 vU;varying vec4 vA;varying vec4 vB;varying float vD;void main(){vU=uv;vA=g1;vB=g2;vec4 mv=modelViewMatrix*instanceMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}',
-  fragmentShader:'uniform sampler2D map;varying vec2 vU;varying vec4 vA;varying vec4 vB;varying float vD;'+
+  vertexShader:'attribute vec4 g1;attribute vec4 g2;attribute vec4 g3;attribute vec4 g4;varying vec2 vU;varying vec4 vA;varying vec4 vB;varying vec4 vC;varying vec4 vE;varying float vD;void main(){vU=uv;vA=g1;vB=g2;vC=g3;vE=g4;vec4 mv=modelViewMatrix*instanceMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform sampler2D map;varying vec2 vU;varying vec4 vA;varying vec4 vB;varying vec4 vC;varying vec4 vE;varying float vD;'+
   'float p4(vec4 v,float i){return i<.5?v.x:i<1.5?v.y:i<2.5?v.z:v.w;}'+
   'float gl(float k,vec2 c){if(k>36.5||c.x<0.||c.x>1.||c.y<0.||c.y>1.)return 0.;float row=floor((k+.5)/8.),col=floor(k+.5)-row*8.;return texture2D(map,vec2((col+c.x)/8.,1.-(row+1.-c.y)/5.)).a;}'+
-  'float line(vec4 g,float n,vec2 u,float x0,float x1,float y0,float y1){if(u.y<y0||u.y>y1||u.x<x0||u.x>x1)return 0.;float f=(u.x-x0)/(x1-x0)*n;float i=floor(f);return gl(p4(g,i),vec2(fract(f),(u.y-y0)/(y1-y0)));}'+
+  'float line(vec4 g,vec4 h,float n,float cw,vec2 u,float y0,float y1){float w=n*cw,x0=.5-w*.5;if(n<.5||u.y<y0||u.y>y1||u.x<x0||u.x>x0+w)return 0.;float f=(u.x-x0)/cw;float i=floor(f);return gl(i<3.5?p4(g,i):p4(h,i-4.),vec2(fract(f),(u.y-y0)/(y1-y0)));}'+
   'void main(){float fade=1.-smoothstep(34.,70.,vD);if(fade<.01)discard;vec2 d=abs(vU-.5)*vec2('+EW+','+EH+');vec2 q=max(d-vec2('+(EW/2-.05)+','+(EH/2-.05)+'),0.);float r=length(q);if(r>.05)discard;'+
   'float edge=smoothstep(.035,.05,r)+step(.5*'+EW+'-.012,d.x)+step(.5*'+EH+'-.012,d.y);'+
-  'float t=max(line(vA,3.,vU,.06,.94,.36,.97),line(vB,4.,vU,.22,.78,.04,.36));'+
-  'vec3 c=mix(vec3(.03,.05,.09),vec3(1.),t);c=mix(c,vec3(1.,.69,.4),clamp(edge,0.,1.)*(1.-t));gl_FragColor=vec4(c,.9*fade);}'});
+  'float t1=line(vA,vB,vE.w,vE.w<3.5?.27:.17,vU,.38,.96),t2=line(vC,vE,vE.z,.105,vU,.05,.34);float t=max(t1,t2);'+
+  'vec3 c=mix(vec3(.03,.05,.09),t1>t2?vec3(1.,.82,.6):vec3(.62,.86,1.),t);c=mix(c,vec3(1.,.69,.4),clamp(edge,0.,1.)*(1.-t));gl_FragColor=vec4(c,.9*fade);}'});
 var EN=S.length*2,eMesh=new THREE.InstancedMesh(eG,eM,EN),eQ=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI);
-S.forEach(function(s){var v=s.c.slice(1,3),dp=s.c.length>5?'-'+s.c[5]:'';var a=enc(s.c[0]+v,4),b=enc('N'+(s.l+1)+dp,4);for(var k=0;k<2;k++){g1.push.apply(g1,a);g2.push.apply(g2,b)}});
-eG.setAttribute('g1',new THREE.InstancedBufferAttribute(new Float32Array(g1),4));eG.setAttribute('g2',new THREE.InstancedBufferAttribute(new Float32Array(g2),4));
+S.forEach(function(s){var t=(s.p>=0&&s.b?s.b:'').slice(0,8),u=s.c.slice(0,6),a=enc(t,8),b=enc(u,8);b[6]=u.length;b[7]=t.length;for(var k=0;k<2;k++){g1.push.apply(g1,a.slice(0,4));g2.push.apply(g2,a.slice(4));g3.push.apply(g3,b.slice(0,4));g4.push.apply(g4,b.slice(4))}});
+eG.setAttribute('g1',new THREE.InstancedBufferAttribute(new Float32Array(g1),4));eG.setAttribute('g2',new THREE.InstancedBufferAttribute(new Float32Array(g2),4));eG.setAttribute('g3',new THREE.InstancedBufferAttribute(new Float32Array(g3),4));eG.setAttribute('g4',new THREE.InstancedBufferAttribute(new Float32Array(g4),4));
 eMesh.frustumCulled=false;eMesh.renderOrder=3;scene.add(eMesh);
 var eS=new THREE.Vector3(1,1,1),eP=new THREE.Vector3();
 function etiq(){S.forEach(function(s,n){var on=sel<0||s.r===sel;var y=s.y-SZ[1]*.12;
