@@ -59,14 +59,6 @@ button[aria-pressed="true"]{background:rgba(255,176,102,.16);border-color:var(--
   <button data-m="st" aria-pressed="true">Ocupação</button>
   <button data-m="prod" aria-pressed="false">Produtos</button>
   <span class="sep"></span>
-  <button data-lv="0" aria-pressed="true">Todos</button>
-  <button data-lv="1" aria-pressed="false">N1</button>
-  <button data-lv="2" aria-pressed="false">N2</button>
-  <button data-lv="3" aria-pressed="false">N3</button>
-  <button data-lv="4" aria-pressed="false">N4</button>
-  <button data-lv="5" aria-pressed="false">N5</button>
-  <button data-lv="6" aria-pressed="false">N6</button>
-  <span class="sep"></span>
   <button data-v="iso">Geral</button>
   <button data-v="top">Planta</button>
   <span class="sep cx hid"></span><button id="pv" class="cx hid">◀</button><button id="nx" class="cx hid">▶</button><button id="ex" class="cx hid">Sair do corredor</button>
@@ -161,10 +153,36 @@ var mats=[new THREE.MeshStandardMaterial({roughness:.85}),
 var M=ids.map(function(a,i){var m=new THREE.InstancedMesh(G,mats[i],Math.max(a.length,1));scene.add(m);return m});
 function put(s,vis){tp.set(s.x,s.y,s.z);if(vis)ts.set(SZ[0],SZ[1],SZ[2]);else ts.set(0,0,0);tm.compose(tp,tq,ts);M[s.m].setMatrixAt(s.i,tm)}
 var lvl=0,mode='st',sel=-1;
+
+// etiquetas: linha 1 = rua+vaga (A46), linha 2 = nível (N4, ou N1-A no drive-in); aparecem ao chegar perto
+var GL='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-',BL=GL.length;
+var atl=document.createElement('canvas');atl.width=512;atl.height=320;(function(){var g=atl.getContext('2d');g.fillStyle='#fff';g.font='700 44px Consolas,"DejaVu Sans Mono",monospace';g.textAlign='center';g.textBaseline='middle';
+  for(var i=0;i<BL;i++)g.fillText(GL[i],(i%8)*64+32,Math.floor(i/8)*64+35)})();
+var atlT=new THREE.CanvasTexture(atl);atlT.anisotropy=4;
+function enc(t,n){var a=[];for(var i=0;i<n;i++){var k=GL.indexOf(t[i]);a.push(k<0?BL:k)}return a}
+var EW=.86,EH=.5,eG=new THREE.PlaneBufferGeometry(EW,EH),g1=[],g2=[];
+var eM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,uniforms:{map:{value:atlT}},
+  vertexShader:'attribute vec4 g1;attribute vec4 g2;varying vec2 vU;varying vec4 vA;varying vec4 vB;varying float vD;void main(){vU=uv;vA=g1;vB=g2;vec4 mv=modelViewMatrix*instanceMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform sampler2D map;varying vec2 vU;varying vec4 vA;varying vec4 vB;varying float vD;'+
+  'float p4(vec4 v,float i){return i<.5?v.x:i<1.5?v.y:i<2.5?v.z:v.w;}'+
+  'float gl(float k,vec2 c){if(k>36.5||c.x<0.||c.x>1.||c.y<0.||c.y>1.)return 0.;float row=floor((k+.5)/8.),col=floor(k+.5)-row*8.;return texture2D(map,vec2((col+c.x)/8.,1.-(row+1.-c.y)/5.)).a;}'+
+  'float line(vec4 g,float n,vec2 u,float x0,float x1,float y0,float y1){if(u.y<y0||u.y>y1||u.x<x0||u.x>x1)return 0.;float f=(u.x-x0)/(x1-x0)*n;float i=floor(f);return gl(p4(g,i),vec2(fract(f),(u.y-y0)/(y1-y0)));}'+
+  'void main(){float fade=1.-smoothstep(34.,70.,vD);if(fade<.01)discard;vec2 d=abs(vU-.5)*vec2('+EW+','+EH+');vec2 q=max(d-vec2('+(EW/2-.05)+','+(EH/2-.05)+'),0.);float r=length(q);if(r>.05)discard;'+
+  'float edge=smoothstep(.035,.05,r)+step(.5*'+EW+'-.012,d.x)+step(.5*'+EH+'-.012,d.y);'+
+  'float t=max(line(vA,3.,vU,.06,.94,.36,.97),line(vB,4.,vU,.22,.78,.04,.36));'+
+  'vec3 c=mix(vec3(.03,.05,.09),vec3(1.),t);c=mix(c,vec3(1.,.69,.4),clamp(edge,0.,1.)*(1.-t));gl_FragColor=vec4(c,.9*fade);}'});
+var EN=S.length*2,eMesh=new THREE.InstancedMesh(eG,eM,EN),eQ=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI);
+S.forEach(function(s){var v=s.c.slice(1,3),dp=s.c.length>5?'-'+s.c[5]:'';var a=enc(s.c[0]+v,4),b=enc('N'+(s.l+1)+dp,4);for(var k=0;k<2;k++){g1.push.apply(g1,a);g2.push.apply(g2,b)}});
+eG.setAttribute('g1',new THREE.InstancedBufferAttribute(new Float32Array(g1),4));eG.setAttribute('g2',new THREE.InstancedBufferAttribute(new Float32Array(g2),4));
+eMesh.frustumCulled=false;eMesh.renderOrder=3;scene.add(eMesh);
+var eS=new THREE.Vector3(1,1,1),eP=new THREE.Vector3();
+function etiq(){S.forEach(function(s,n){var on=sel<0||s.r===sel;var y=s.y-SZ[1]*.12;
+  eP.set(s.x,y,s.z+SZ[2]/2+.012);eS.setScalar(on?1:0);tm.compose(eP,tq,eS);eMesh.setMatrixAt(n*2,tm);
+  eP.set(s.x,y,s.z-SZ[2]/2-.012);tm.compose(eP,eQ,eS);eMesh.setMatrixAt(n*2+1,tm)});eMesh.instanceMatrix.needsUpdate=true}
 var uO=mU.instanceMatrix.array.slice(),bO=mB.instanceMatrix.array.slice();
 function sv(m,O,a,b,on){var A=m.instanceMatrix.array;for(var i=a;i<b;i++){for(var k=0;k<16;k++)A[i*16+k]=O[i*16+k];if(!on){A[i*16]=0;A[i*16+5]=0;A[i*16+10]=0}}m.instanceMatrix.needsUpdate=true}
 function structVis(){rows.forEach(function(r){var on=sel<0||r.i===sel;sv(mU,uO,r.u0,r.u0+(r.n+1)*2,on);sv(mB,bO,r.b0,r.b0+(r.l-1)*2,on)})}
-function applyLevel(){S.forEach(function(s){put(s,(sel<0||s.r===sel)&&(!lvl||s.l+1===lvl))});M.forEach(function(m){m.instanceMatrix.needsUpdate=true});structVis();labs.forEach(function(l){l.visible=sel<0||l.userData.r===sel})}
+function applyLevel(){etiq();S.forEach(function(s){put(s,(sel<0||s.r===sel)&&(!lvl||s.l+1===lvl))});M.forEach(function(m){m.instanceMatrix.needsUpdate=true});structVis();labs.forEach(function(l){l.visible=sel<0||l.userData.r===sel})}
 function colorOf(s){
   if(s.st==='L')return 0x3fe0a0;
   if(s.st==='P')return 0xffb547;
@@ -256,7 +274,6 @@ renderer.domElement.addEventListener('click',function(e){if(pd&&Math.hypot(e.cli
 
 function pressed(q,el){document.querySelectorAll(q).forEach(function(b){b.setAttribute('aria-pressed',b===el)})}
 document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mode=b.dataset.m;pressed('[data-m]',b);recolor();legend();cinfo()}});
-document.querySelectorAll('[data-lv]').forEach(function(b){b.onclick=function(){lvl=+b.dataset.lv;pressed('[data-lv]',b);applyLevel()}});
 document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){if(sel>=0)exit(b.dataset.v);else go(b.dataset.v)}});
 $('tp').onclick=function(){var h=$('panel').classList.toggle('hide');this.setAttribute('aria-pressed',!h)};
 if(innerWidth<=760){$('panel').classList.add('hide');$('tp').setAttribute('aria-pressed','false')}
