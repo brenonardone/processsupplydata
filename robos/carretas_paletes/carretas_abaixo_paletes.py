@@ -14,10 +14,13 @@ Uso:
     python carretas_abaixo_paletes.py --entrada "TRANSF. EG-GLP 2026.xlsx" [--limite 20]
         [--origem BRG|TERCEIRO] [--inicio 2026-07-01] [--fim 2026-10-31] [--saida pasta]
 
-Saída: carretas_abaixo_<limite>_<AAAAMMDD_HHMM>.xlsx (Resumo, Abaixo, Base; aba oculta Inconsistencias).
+Robô de 1 clique: rodar_carretas.bat (pede a planilha ou recebe ela arrastada em cima do .bat).
+
+Saída (padrão Documentos/Relatorios/Carretas): carretas_abaixo_<limite>_<AAAAMMDD_HHMM>.xlsx (Resumo, Abaixo, Base; aba oculta Inconsistencias).
 A planilha de entrada é aberta só para leitura.
 """
 import argparse
+import os
 import re
 from datetime import datetime
 from pathlib import Path
@@ -213,7 +216,8 @@ def main():
     ap.add_argument("--origem", help="filtra ORIGEM (ex.: BRG ou TERCEIRO); padrão: todas")
     ap.add_argument("--inicio", help="data inicial AAAA-MM-DD")
     ap.add_argument("--fim", help="data final AAAA-MM-DD")
-    ap.add_argument("--saida", default="saida/carretas_paletes", help="pasta do Excel de saída")
+    ap.add_argument("--saida", default=str(Path.home() / "Documents" / "Relatorios" / "Carretas"), help="pasta do Excel de saída")
+    ap.add_argument("--abrir", action="store_true", help="abre o Excel no fim (Windows)")
     a = ap.parse_args()
 
     bruto = ler(a.entrada)
@@ -249,6 +253,8 @@ def main():
         print("\nInconsistências:")
         print(incons.to_string(index=False))
     print(f"\nArquivo: {arq}")
+    if a.abrir and hasattr(os, "startfile"):
+        os.startfile(arq)
 
 
 if __name__ == "__main__":
