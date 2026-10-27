@@ -22,7 +22,7 @@ h2{font-size:11px;margin:14px 0 6px;font-weight:600;letter-spacing:.18em;text-tr
 .lg span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sw{width:12px;height:12px;border-radius:2px;flex:none}
 .lg em{margin-left:auto;font-style:normal;opacity:.8}
-.cr{display:grid;grid-template-columns:20px 1fr 40px;gap:6px;align-items:center;padding:1px 4px;border-radius:4px;cursor:pointer;font-size:16px}
+.cr{display:grid;grid-template-columns:28px 1fr 40px;gap:6px;align-items:center;padding:1px 4px;border-radius:4px;cursor:pointer;font-size:16px}
 .cr:hover{background:var(--line)}.cr.on{outline:1px solid var(--acc)}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));box-shadow:0 0 8px var(--acc)}
 .cr u{text-decoration:none;text-align:right;font:12px var(--mono)}
@@ -348,7 +348,7 @@ if(!REC)(function loop(){requestAnimationFrame(loop);
 // ---- modo vídeo (?rec): roteiro de 30 s determinístico, __seek(t) desenha o quadro do segundo t
 var E=function(x){x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2},V=THREE.Vector3;
 var byL={};rows.forEach(function(r){byL[r.c]=r.i});
-var RUAS=['D','H','Z'].map(function(c){return byL[c]}),T0=9.5,TD=3.2,TS=T0+3*TD,TB=23.6,TX=27.6,DR=byL.B;
+var RUAS=['XD','XH','XZ'].map(function(c){return byL[c]}),T0=9.5,TD=3.2,TS=T0+3*TD,TB=23.6,TX=27.6,DR=byL.XB;
 function occ(i){var r=rows[i];return r.occ/(r.cap-r.inop)}
 function orb(a,r,h){return new V(Math.sin(a)*r,h,Math.cos(a)*r)}
 function lerpP(a,b,k){return [a[0].clone().lerp(b[0],k),a[1].clone().lerp(b[1],k)]}
@@ -356,7 +356,7 @@ function rua(k,p){var r=rows[RUAS[k]],e=E(p),x=ox+2+(r.len-4)*e,h=r.l*LH,zc=r.z0
 var O0=new V(),ISO=[orb(.6,151,88),O0],TOPE=[new V(Math.sin(.3)*.6,175,Math.cos(.3)*.6),O0];
 var SB=[new V(-62,118,92),new V(0,0,4)],SB2=[new V(-52,104,84),new V(0,0,4)];
 // detalhe: palete da rua B, vaga 30, nível 3 (frente do corredor, como no botão "entrar")
-var DS=S[byC[['B3003','B3103','B2903','B3203','B2803','B3303','B3002','B3004'].filter(function(c){var x=S[byC[c]];return x.st==='O'&&x.p>=0&&x.b})[0]]],dr=rows[DR],DF=[new V(DS.x-3,DS.y+2.2,dr.z0+dr.dep+16),new V(DS.x+1,DS.y,dr.z0+dr.dep/2)],DF2=[new V(DS.x-1.5,DS.y+1.6,dr.z0+dr.dep+12.5),new V(DS.x+1,DS.y,dr.z0+dr.dep/2)];
+var DS=S[byC[['XB3003','XB3103','XB2903','XB3203','XB2803','XB3303','XB3002','XB3004'].filter(function(c){var x=S[byC[c]];return x.st==='O'&&x.p>=0&&x.b})[0]]],dr=rows[DR],DF=[new V(DS.x-3,DS.y+2.2,dr.z0+dr.dep+16),new V(DS.x+1,DS.y,dr.z0+dr.dep/2)],DF2=[new V(DS.x-1.5,DS.y+1.6,dr.z0+dr.dep+12.5),new V(DS.x+1,DS.y,dr.z0+dr.dep/2)];
 function pose(t){
   if(t<5){var k=E(t/5);return [orb(.2+.4*k,205-54*k,112-24*k),O0]}
   if(t<T0){var a=.3*E((t-6.5)/3),top=[new V(Math.sin(a)*.6,175,Math.cos(a)*.6),O0];return lerpP(ISO,top,E((t-5)/1.6))}

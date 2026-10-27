@@ -32,6 +32,7 @@ def runs(total, alvo):
 
 rows = []
 for c, (n, l, d, taxa, pk) in RUAS.items():
+    c = 'X' + c                                                    # nomes fictícios das ruas: XA, XB, XC...
     tot = n * l * d
     s = []
     for v in range(n):
@@ -42,7 +43,7 @@ for c, (n, l, d, taxa, pk) in RUAS.items():
     lv_ = runs(len(oper), round(len(oper) * (1 - taxa)))
     for i, f in zip(oper, lv_):
         if f: s[i] = 'L'
-    if c == 'O':                                                   # uma rua com paletes bloqueados
+    if c == 'XO':                                                   # uma rua com paletes bloqueados
         for i in random.sample([i for i, x in enumerate(s) if x == 'O'], 40): s[i] = 'K'
     p, q, b, cur, left = [], [], [], 0, 0
     for i, x in enumerate(s):
