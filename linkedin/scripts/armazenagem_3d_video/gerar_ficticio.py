@@ -53,7 +53,9 @@ for c, (n, l, d, taxa, pk) in RUAS.items():
             p.append(cur); q.append(random.choice([48, 60, 72, 96, 120, 144, 180, 240])); b.append(f'{c}{random.randint(1, 60):02d}')
         else:
             p.append(-1); q.append(0); b.append('')
-    rows.append(dict(c=c, n=n, l=l, d=d, s=''.join(s), p=p, q=q, b=b))
+    np_ = [f'{random.randint(100000, 999999)}' if x >= 0 else '' for x in p]          # nº do palete fictício
+    lt = [f'L{random.randint(1, 12):02d}{random.choice("ABCDEFGH")}{random.randint(10, 99)}' if x >= 0 else '' for x in p]
+    rows.append(dict(c=c, n=n, l=l, d=d, s=''.join(s), p=p, q=q, b=b, np=np_, lt=lt))
 
 D = dict(fonte='Dados fictícios · demonstração', data='', prods=prods, rows=rows)
 json.dump(D, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))

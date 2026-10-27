@@ -49,12 +49,6 @@ button:hover{border-color:var(--acc)}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button[aria-pressed="true"]{background:rgba(255,176,102,.16);border-color:var(--acc);color:var(--acc)}
 .sep{width:1px;background:var(--line)}
-#st{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:290px;display:none}
-#st>span{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
-#st .k b{font-size:26px}#st .k b.ac{color:var(--acc);text-shadow:0 0 14px rgba(255,176,102,.5)}
-#lv{display:flex;align-items:flex-end;gap:3px;height:64px;margin-top:10px}#lv div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-#lv i{display:block;width:100%;background:linear-gradient(0deg,rgba(34,197,94,.25),#22c55e);box-shadow:0 0 8px rgba(34,197,94,.6);border-radius:2px 2px 0 0}#lv u{text-decoration:none;font:10px var(--mono);opacity:.7;margin-top:2px}
-#fic{left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));font:600 12px var(--mono);letter-spacing:.2em;color:var(--acc2);padding:6px 10px}
 #tip{position:fixed;pointer-events:none;display:none;max-width:250px;font-size:16px;line-height:1.25;z-index:5;padding:8px 10px}
 .hid{display:none}
 @media (max-width:760px){#bus{left:10px;right:10px;width:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px))}#hz{min-width:0;padding:6px 10px}#hz b{font-size:26px}#panel{width:min(272px,calc(100% - 20px));max-height:42%}#bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}#bar button{white-space:nowrap;padding:5px 9px}}
@@ -72,8 +66,6 @@ button[aria-pressed="true"]{background:rgba(255,176,102,.16);border-color:var(--
 <div id="hz" class="box" title="Anel de ocupação: o arco aceso no piso é a taxa de ocupação"><span>Horizonte de ocupação</span><b id="hzv">0%</b><em id="hzl">Galpão · Lado A</em></div>
 <div id="cap" class="box"><span>Tour com drone</span><b id="capr"></b><em id="capt"></em><i id="capb"></i></div>
 <div id="bus" class="box"><span>Buscar produto ou picking</span><div class="in"><input id="bq" placeholder="Código, nome ou A76" autocomplete="off" spellcheck="false"><button id="bx" title="Limpar">✕</button></div><div id="bres"></div><div id="blst"></div></div>
-<div id="st" class="box"><span>Estatísticas do galpão</span><div class="k" id="stk"></div><h2>Posições livres por rua</h2><div id="lv"></div></div>
-<div id="fic" class="box">DADOS FICTÍCIOS</div>
 <div id="tip" class="box"></div>
 <div id="bar" class="box">
   <button id="tp" aria-pressed="true">Painel</button>
@@ -349,7 +341,6 @@ var GOCC=(cnt.O+cnt.K)/(S.length-cnt.P-cnt.T-cnt.I);$('fonte').textContent=(D.fo
 kpis();legend();corridors();applyLevel();theme();ringTo(GOCC,'Galpão · Lado A');
 cam.position.fromArray(views.iso[0]);controls.target.fromArray(views.iso[1]);
 var REC=/[?&]rec/.test(location.search);
-if(REC){var st_=document.createElement('style');st_.textContent='#tip{display:none!important}';document.head.appendChild(st_)}
 if(!REC)(function loop(){requestAnimationFrame(loop);
   if(tour)tourTick();else if(goal&&goal.t>0){cam.position.lerp(goal.p,.08);controls.target.lerp(goal.l,.08);goal.t--}
   if(Math.abs(rt-rc)>.0004){rc+=(rt-rc)*.06;ringGeo(rc);$('hzv').textContent=(rc*100).toFixed(1).replace('.',',')+'%'}
@@ -357,50 +348,54 @@ if(!REC)(function loop(){requestAnimationFrame(loop);
 // ---- modo vídeo (?rec): roteiro de 30 s determinístico, __seek(t) desenha o quadro do segundo t
 var E=function(x){x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2},V=THREE.Vector3;
 var byL={};rows.forEach(function(r){byL[r.c]=r.i});
-var RUAS=['D','H','Z'].map(function(c){return byL[c]}),T0=9.5,TD=3.5,TS=20,TF=25;
+var RUAS=['D','H','Z'].map(function(c){return byL[c]}),T0=9.5,TD=3.2,TS=T0+3*TD,TB=23.6,TX=27.6,DR=byL.B;
 function occ(i){var r=rows[i];return r.occ/(r.cap-r.inop)}
 function orb(a,r,h){return new V(Math.sin(a)*r,h,Math.cos(a)*r)}
 function lerpP(a,b,k){return [a[0].clone().lerp(b[0],k),a[1].clone().lerp(b[1],k)]}
 function rua(k,p){var r=rows[RUAS[k]],e=E(p),x=ox+2+(r.len-4)*e,h=r.l*LH,zc=r.z0+r.dep;return [new V(x-7,h+4,zc+15),new V(x+5,h*.4,r.z0+r.dep/2)]}
-var O0=new V(),TOP=[new V(0,175,.1),O0],ISO=[orb(.6,151,88),O0];
+var O0=new V(),ISO=[orb(.6,151,88),O0],TOPE=[new V(Math.sin(.3)*.6,175,Math.cos(.3)*.6),O0];
 var SB=[new V(-62,118,92),new V(0,0,4)],SB2=[new V(-52,104,84),new V(0,0,4)];
+// detalhe: palete da rua B, vaga 30, nível 3 (frente do corredor, como no botão "entrar")
+var DS=S[byC[['B3003','B3103','B2903','B3203','B2803','B3303','B3002','B3004'].filter(function(c){var x=S[byC[c]];return x.st==='O'&&x.p>=0&&x.b})[0]]],dr=rows[DR],DF=[new V(DS.x-3,DS.y+2.2,dr.z0+dr.dep+16),new V(DS.x+1,DS.y,dr.z0+dr.dep/2)],DF2=[new V(DS.x-1.5,DS.y+1.6,dr.z0+dr.dep+12.5),new V(DS.x+1,DS.y,dr.z0+dr.dep/2)];
 function pose(t){
   if(t<5){var k=E(t/5);return [orb(.2+.4*k,205-54*k,112-24*k),O0]}
   if(t<T0){var a=.3*E((t-6.5)/3),top=[new V(Math.sin(a)*.6,175,Math.cos(a)*.6),O0];return lerpP(ISO,top,E((t-5)/1.6))}
-  if(t<TS){var q=t-T0,k=Math.min(2,Math.floor(q/TD)),p=(q-k*TD)/TD,P=rua(k,p),pr=k?rua(k-1,1):[new V(Math.sin(.3)*.6,175,Math.cos(.3)*.6),O0],b=k?.6:1.1;return lerpP(pr,P,E(q-k*TD<b?(q-k*TD)/b:1))}
-  var end=rua(2,1);
-  if(t<TF){var s=lerpP(SB,SB2,(t-TS)/(TF-TS));return lerpP(end,s,E((t-TS)/1.3))}
-  var k=E((t-TF)/5),fin=[orb(.75+.3*k,165+30*k,96+14*k),O0];return lerpP(lerpP(SB,SB2,1),fin,E((t-TF)/1.4))}
-var ringSeg=[[0,0,GOCC,3.5]];RUAS.forEach(function(i,k){ringSeg.push([T0+k*TD,null,occ(i),.8])});ringSeg.push([TS,null,GOCC,.8]);
+  if(t<TS){var q=t-T0,k=Math.min(2,Math.floor(q/TD)),p=(q-k*TD)/TD,P=rua(k,p),pr=k?rua(k-1,1):TOPE,b=k?.6:1.1;return lerpP(pr,P,E(q-k*TD<b?(q-k*TD)/b:1))}
+  if(t<TB){var s=lerpP(SB,SB2,(t-TS)/(TB-TS));return lerpP(rua(2,1),s,E((t-TS)/1.3))}
+  if(t<TX){var d=lerpP(DF,DF2,E((t-TB-1)/2.6));return lerpP(SB2,d,E((t-TB)/1.2))}
+  var k=E((t-TX)/2.4),fin=[orb(.75+.25*k,150+40*k,90+18*k),O0];return lerpP(DF2,fin,E((t-TX)/1.3))}
+var ringSeg=[[0,0,GOCC,3.5]];RUAS.forEach(function(i,k){ringSeg.push([T0+k*TD,null,occ(i),.8])});ringSeg.push([TS,null,GOCC,.8],[TB,null,occ(DR),.8],[TX,null,GOCC,.8]);
 (function(){var v=0;ringSeg.forEach(function(g){if(g[1]===null)g[1]=v;v=g[2]})})();
 function ringAt(t){var g=ringSeg[0];ringSeg.forEach(function(x){if(t>=x[0])g=x});return g[1]+(g[2]-g[1])*E((t-g[0])/g[3])}
 // produto da busca: o que tem perto de 120 posições (feixes bem visíveis)
 var QP=Object.keys(pc).sort(function(a,b){return Math.abs(pc[a]-120)-Math.abs(pc[b]-120)})[0],QS=D.prods[QP][0];
-function btn(sel,txt){document.querySelectorAll('#bar button').forEach(function(b){var on=sel.indexOf(b.id||b.dataset.v||b.dataset.m)>=0;b.setAttribute('aria-pressed',on)});if(txt)$('tour').textContent=txt}
-var cur={sel:-1,mode:'st',q:'',st:0};
-function stats(k){var oper=S.length-cnt.P-cnt.T-cnt.I,occ_=cnt.O+cnt.K,ch=rows.filter(function(r){return r.occ/(r.cap-r.inop)>=.95}).length;
-  var a=[[(GOCC*100*k).toFixed(1).replace('.',',')+'%','Ocupação',1],[fmt(Math.round(cnt.L*k)),'Livres'],[fmt(Math.round(occ_*k)),'Ocupadas'],[Math.round(ch*k)+' de '+rows.length,'Ruas ≥ 95%']];
-  $('stk').innerHTML=a.map(function(x){return '<div><b'+(x[2]?' class="ac"':'')+'>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
-  var lv=rows.map(function(r){return r.cap-r.inop-r.occ}),mx=Math.max.apply(null,lv);
-  $('lv').innerHTML=rows.map(function(r,i){return '<div><i style="height:'+(lv[i]/mx*48*E(k*1.2-i*.01)).toFixed(1)+'px"></i><u>'+r.c+'</u></div>'}).join('')}
+function btn(on,txt){document.querySelectorAll('#bar button').forEach(function(b){b.setAttribute('aria-pressed',on.indexOf(b.id||b.dataset.v||b.dataset.m)>=0)});$('tour').textContent=txt||'▶ Tour com drone'}
+// cursor do mouse (demonstração ao vivo)
+var cur_=document.createElement('div');cur_.innerHTML='<svg width="22" height="30" viewBox="0 0 22 30"><path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 17 L20 17 Z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>';
+cur_.style.cssText='position:fixed;z-index:9;pointer-events:none;display:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))';document.body.appendChild(cur_);
+var cur={sel:-1,mode:'st',q:''};
 window.__seek=function(t){
-  var want=t>=T0&&t<TS?RUAS[Math.min(2,Math.floor((t-T0)/TD))]:-1;
-  if(want!==cur.sel){if(want<0){sel=-1;mark();applyLevel();recolor();cinfo();vagas();ringTo(GOCC,'Galpão · Lado A')}else enter(want);cur.sel=want}
+  var want=t>=T0&&t<TS?RUAS[Math.min(2,Math.floor((t-T0)/TD))]:t>=TB&&t<TX?DR:-1;
+  if(want!==cur.sel){if(want<0){sel=-1;mark();applyLevel();recolor();cinfo();vagas();hl2.visible=false;ringTo(GOCC,'Galpão · Lado A')}else enter(want);cur.sel=want}
   var m=t>=7&&t<T0?'prod':'st';if(m!==cur.mode){mode=m;recolor();legend();cinfo();cur.mode=m}
-  var q=t>=20.8&&t<TF?QS.slice(0,Math.max(0,Math.min(QS.length,Math.floor((t-20.8)/.2)+1))):'';
+  var q=t>=20.2&&t<TB?QS.slice(0,Math.max(0,Math.min(QS.length,Math.floor((t-20.2)/.2)+1))):'';
   if(q!==cur.q){$('bq').value=q;if(q.length===QS.length||!q)busca();cur.q=q}
-  if(t<5)btn(['iso','st'],'▶ Tour com drone');else if(t<T0)btn(['top',m],'▶ Tour com drone');else if(t<TS)btn(['tour','st'],'■ Parar tour');else btn(['st',t>=TF?'iso':''],'▶ Tour com drone');
-  $('tp').setAttribute('aria-pressed','true');
-  if(want>=0){var k=Math.min(2,Math.floor((t-T0)/TD)),p=(t-T0-k*TD)/TD,r=rows[want];$('cap').style.display='block';
+  if(t<5)btn(['iso','st','tp']);else if(t<T0)btn(['top',m,'tp']);else if(t<TS)btn(['tour','st','tp'],'■ Parar tour');else btn(['st','tp',t>=TX?'iso':'']);
+  if(t>=T0&&t<TS){var k=Math.min(2,Math.floor((t-T0)/TD)),p=(t-T0-k*TD)/TD,r=rows[want];$('cap').style.display='block';
     var f=0,o=0,c={};S.forEach(function(s){if(s.r!==want)return;if(s.st==='L')f++;else if(s.st==='O'||s.st==='K'){o++;if(s.p>=0)c[s.p]=(c[s.p]||0)+1}});
     var tp_=Object.keys(c).sort(function(a,b){return c[b]-c[a]})[0];
     $('capr').textContent='RUA '+r.c+'  ·  '+(TO.indexOf(want)+1)+'/'+TO.length;$('capt').textContent=fmt(o)+' ocupadas · '+fmt(f)+' livres'+(tp_!=null?' · mais posições: '+D.prods[tp_][1]:'');
     $('capb').style.transform='scaleX('+Math.min(1,p).toFixed(3)+')'}else $('cap').style.display='none';
-  var sk=t>=TF?Math.min(1,(t-TF)/1.5):0;$('st').style.display=t>=TF?'block':'none';$('bus').style.display=t>=TF?'none':'block';
-  if(t>=TF){$('st').style.opacity=E((t-TF)/.5);if(Math.abs(sk-cur.st)>.001||sk===1&&cur.st!==1){stats(sk);cur.st=sk}}
-  $('panel').scrollTop=t>=TF?E((t-TF-.5)/2)*($('panel').scrollHeight-$('panel').clientHeight):0;
   rc=ringAt(t);ringGeo(rc);$('hzv').textContent=(rc*100).toFixed(1).replace('.',',')+'%';
-  var P=pose(t);cam.position.copy(P[0]);controls.target.copy(P[1]);cam.lookAt(P[1]);renderer.render(scene,cam);return true};
+  var P=pose(t);cam.position.copy(P[0]);controls.target.copy(P[1]);cam.lookAt(P[1]);cam.updateMatrixWorld();
+  // cursor: digita na busca e depois aponta o palete (tooltip + contorno, igual ao mouse real)
+  var W=innerWidth,H=innerHeight,bq=$('bq').getBoundingClientRect(),cx=null,cy=null;
+  if(t>=19.4&&t<TB){var k2=E((t-19.4)/.8);cx=W*.6+(bq.left+30-W*.6)*k2;cy=H*.55+(bq.top+bq.height/2-H*.55)*k2}
+  if(t>=TB+1.3&&t<TX){var v=new V(DS.x,DS.y,DS.z+SZ[2]/2).project(cam),px=(v.x+1)/2*W,py=(1-v.y)/2*H,k3=E((t-TB-1.3)/.9);cx=W*.62+(px-W*.62)*k3;cy=H*.7+(py-H*.7)*k3;
+    if(k3>=1)pick({clientX:px,clientY:py});else{tip.style.display='none';hl.visible=false;hl2.visible=false}}
+  else{tip.style.display='none';hl.visible=false;if(t<TB||t>=TX)hl2.visible=false}
+  if(cx!==null){cur_.style.display='block';cur_.style.left=cx+'px';cur_.style.top=cy+'px'}else cur_.style.display='none';
+  renderer.render(scene,cam);return true};
 })();
 </script>
 </body>
