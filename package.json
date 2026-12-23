@@ -1,0 +1,21 @@
+{
+  "name": "controle-geral-glp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "conferir": "esbuild testes/conferir.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/conferir.mjs --log-level=warning && node node_modules/.cache/conferir.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}
