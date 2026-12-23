@@ -697,12 +697,7 @@
 
 <div class="tooltip" id="tooltip"></div>
 
-<script>
-/* Dados prontos, calculados pelo app que abriu esta página (src/main.ts). */
-(function(){ var p = null; try { p = window.parent !== window && window.parent.__PAINEL__; } catch (e) {}
-  if (!p) { location.replace('../index.html'); return; }
-  window.__EXPORT__ = true; window.__EXPORT_DATA__ = p.dados; if (p.abas) window.__EXPORT_TABS__ = p.abas; })();
-</script>
+<script src="ponte.js"></script>
 <script>
 /* Tema visual (Clean/Future/Orbital) -- mesma chave de localStorage do
    dashboard Controle Geral. O seletor de tema mora só na topbar do app
@@ -2042,7 +2037,7 @@ aplicarAbasExport();
 }
 
 /* No HTML exportado, só as abas escolhidas na Administração
-   (window.__EXPORT_TABS__, injetado por server/export/exportHtml.ts --
+   (window.__EXPORT_TABS__, injetado por src/exportar/paginas.ts --
    que lê os botões data-tab acima pra montar as opções): as outras somem
    da barra e a primeira escolhida abre ativa. Ao vivo, nada muda. */
 function aplicarAbasExport(){
@@ -2071,7 +2066,7 @@ async function bootstrap(){
         fetch('/api/dashboard/ritmo-bundle', {credentials:'include'}),
         fetch('/api/dashboard/cube', {credentials:'include'}),
       ]);
-      if (ritmoRes.status === 401 || cubeRes.status === 401) { window.location.href = '/login'; return; }
+      if (ritmoRes.status === 401 || cubeRes.status === 401) { window.location.href = '../index.html'; return; }
       if (!ritmoRes.ok || !cubeRes.ok) throw new Error('Falha ao carregar dados do Ritmo Operacional.');
       bundle = await ritmoRes.json();
       cube = await cubeRes.json();

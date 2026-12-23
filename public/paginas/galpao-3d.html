@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galpão 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* Simulação 3D da Planta do Galpão */
+:root{
+  --bg:#F5F2F0; --surface:#FFFFFF; --ink:#221A16; --ink-soft:#6B5F58; --ink-mute:#A3978F;
+  --line:#E0DCD9; --line-strong:#C9C1BC;
+  --red:#E60000; --red-hi:#FF2D1F; --bordo:#7A1414; --bordo-deep:#4F0C0C;
+  --rack:#7A1414; --rack-soft:#F3E6E4; --ext:#E60000; --ext-soft:#FDE8E6; --col:#B7791F;
+  --floor:#FBF9F8; --zone:#EFEAE7;
+  --grad-card:linear-gradient(135deg,#FF2D1F 0%,#E60000 35%,#A80D0D 70%,#7A1414 100%);
+  --grad-bar:linear-gradient(90deg,#FF2D1F,#E60000,#7A1414);
+  --shadow:0 1px 2px rgba(34,26,22,.05),0 8px 24px -12px rgba(34,26,22,.18);
+  --display:"Oswald","Arial Narrow",sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--body)}
+#cena{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#cena.drag{cursor:grabbing}
+.hud{position:fixed;pointer-events:none;z-index:2}
+.hud *{pointer-events:auto}
+.topo{top:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;pointer-events:none}
+.titulo{max-width:560px;pointer-events:none}
+.eyebrow{font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(24px,4vw,38px);margin:4px 0 0;line-height:1.05}
+.leg{font-family:var(--body);font-size:14px;color:var(--ink-soft);margin:6px 0 0;min-height:2.6em;line-height:1.35;transition:opacity .35s}
+.leg b{color:var(--ink)}
+.kpis{display:flex;flex-direction:column;gap:8px;width:230px}
+.kp{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
+.kp .lb{font-family:var(--mono);font-weight:700;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.kp .v{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.05;font-variant-numeric:tabular-nums}
+.kp .s{font-size:11.5px;color:var(--ink-soft)}
+.kp.final{background:var(--grad-card);border-color:transparent}
+.kp.final .lb,.kp.final .v,.kp.final .s{color:#fff}
+.kp.sim .v{color:var(--red)}
+.bar{height:6px;border-radius:3px;background:var(--zone);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--grad-bar);border-radius:3px}
+.base{left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 10px;box-shadow:var(--shadow)}
+.btn{font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--red)}
+.btn[aria-pressed="true"]{background:var(--bordo);border-color:var(--bordo);color:#fff}
+.btn.ic{width:34px;padding:7px 0;text-align:center}
+.fases{display:flex;gap:4px;flex-wrap:wrap}
+.fase{font-family:var(--mono);font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:none;border:none;border-bottom:3px solid transparent;color:var(--ink-mute);padding:6px 8px;cursor:pointer}
+.fase.on{color:var(--ink);border-bottom-color:var(--red)}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--red)}
+.tempo{font-family:var(--mono);font-weight:700;font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums;width:44px;text-align:right}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--ink-soft);pointer-events:none}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.dica{font-family:var(--mono);font-size:10.5px;color:var(--ink-mute)}
+#tip{position:fixed;z-index:5;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;line-height:1.45;padding:8px 10px;border-radius:8px;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s;white-space:nowrap}
+#tip.on{opacity:1}
+#erro{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:15px;color:var(--ink-soft)}
+.kp.ent .campos{display:flex;gap:8px;margin-top:4px}
+.kp.ent label{display:flex;flex-direction:column;gap:3px;font-family:var(--mono);font-weight:700;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.kp.ent input{font-family:var(--body);font-weight:700;font-size:15px;width:92px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.kp.ent input:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+@media (max-width:760px){
+  .topo{flex-direction:column}
+  .kpis{flex-direction:row;width:100%;overflow-x:auto}
+  .kp{min-width:150px}
+  .kp .v{font-size:20px}
+  .legenda,.dica{display:none}
+}
+#erro.on{display:flex;background:var(--bg);z-index:9}
+</style>
+</head>
+<body>
+<canvas id="cena" aria-label="Simulação 3D do galpão"></canvas>
+<div id="erro">Este navegador não conseguiu abrir o 3D (WebGL desligado). Abra no Chrome ou Edge atualizados.</div>
+
+<div class="hud topo">
+  <div class="titulo">
+    <div class="eyebrow">simulação 3D</div>
+    <h1>Galpão 3D</h1>
+    <p class="leg" id="leg"></p>
+  </div>
+  <div class="kpis">
+    <div class="kp"><div class="lb">Posições operantes</div><div class="v" id="k-pos">0</div><div class="s" id="k-pos-s">montando</div></div>
+    <div class="kp"><div class="lb">Paletes alocados</div><div class="v" id="k-occ">0</div><div class="s" id="k-occ-s"></div></div>
+    <div class="kp ent"><div class="lb">Ocupadas hoje</div>
+      <div class="campos"><label for="oc">Paletes <input id="oc" type="number" min="0" inputmode="numeric"></label></div>
+      <div class="s">edite: os paletes e a ocupação refazem na hora</div></div>
+    <div class="kp sim"><div class="lb">Ocupação</div><div class="v" id="k-pct">—</div><div class="s" id="k-pct-s">sobre as posições montadas</div><div class="bar"><i id="k-bar"></i></div></div>
+    <div class="kp final" id="k-fim" style="display:none"><div class="lb">Galpão com o projeto</div><div class="v" id="k-fim-v"></div><div class="s" id="k-fim-s"></div></div>
+  </div>
+</div>
+
+<div class="hud base">
+  <div class="legenda">
+    <span><i class="sw" style="background:var(--rack)"></i>porta-palete atual</span>
+    <span><i class="sw" style="background:var(--ext-soft);border:1.5px dashed var(--ext)"></i>corredor novo (projeto)</span>
+    <span><i class="sw" style="background:#C9A27A"></i>palete alocado</span>
+    <span><i class="sw" style="background:var(--zone);border:1px solid var(--line-strong)"></i>recebimento e expedição</span>
+  </div>
+  <div class="ctrl">
+    <button class="btn ic" id="b-play" title="Pausar / continuar" aria-label="Pausar ou continuar">❚❚</button>
+    <button class="btn ic" id="b-replay" title="Recomeçar" aria-label="Recomeçar">↺</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Linha do tempo">
+    <span class="tempo" id="tempo">0,0s</span>
+    <nav class="fases" id="fases"></nav>
+    <button class="btn" id="b-livre" aria-pressed="false" title="Arraste para girar, botão direito ou Shift para mover, roda para zoom">Modo livre</button>
+    <button class="btn" id="b-occ" aria-pressed="true">Paletes</button>
+    <span class="dica">arraste para girar · roda para zoom · passe o mouse nas ruas</span>
+  </div>
+</div>
+<div id="tip"></div>
+
+<script src="ponte.js"></script>
+<script src="three-r128.js"></script>
+<script>
+/* Simulação 3D: os corredores vêm da planilha de Capacidade; os novos, do
+   projeto digitado na Planta do Galpão. A posição das docas é ilustrativa. */
+function abrir(corredores, projeto){
+'use strict';
+const fmt = n => Math.round(n).toLocaleString('pt-BR');
+const fp = v => v==null ? '—' : v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+
+// ================= DADOS =================
+const HOJE = corredores.reduce((s,c)=>s+c.total-c.inoperantes,0), OCUPADAS = corredores.reduce((s,c)=>s+c.ocupadas,0);
+const EXT = projeto.n*projeto.cap, TOTAL = HOJE+EXT, TEM_EXT = EXT>0;
+let OCC = OCUPADAS;   // editável no quadro "Ocupadas hoje"
+
+// ================= GEOMETRIA (vista de cima) =================
+const RK=8, AI=20, W_RUA=RK+AI+RK, TOP=40, CUR0=70, COMP=330, WALL=600, X0=24;
+const ruas = corredores.map(c=>({nome:c.corredor, total:c.total, c})).concat(Array.from({length:TEM_EXT?projeto.n:0},(_,i)=>({nome:'+'+(i+1), total:projeto.cap, novo:true})));
+const maior = Math.max(...ruas.map(r=>r.total));
+const totalW = Math.max(420, ruas.length*W_RUA+2*(X0+8)), xIni = (totalW-ruas.length*W_RUA)/2, K = Math.max(1, totalW/1400);
+
+// ================= CENA =================
+const canvas = document.getElementById('cena');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true}); }
+catch(e){ document.getElementById('erro').classList.add('on'); return; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.5));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const cs = getComputedStyle(document.documentElement);
+const C = n => cs.getPropertyValue(n).trim();
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(C('--bg'));
+scene.fog = new THREE.Fog(C('--bg'), 2600*K, 5200*K);
+const camera = new THREE.PerspectiveCamera(38, 1, 2, 9000*K);
+const CX = totalW/2, CZ = (TOP+WALL)/2;
+const W = (px,h,pz) => new THREE.Vector3(px-CX, h, pz-CZ);   // planta → mundo
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd9cfc8, .74));
+const sol = new THREE.DirectionalLight(0xffffff, .42);
+sol.position.set(-500, 1100, 700); sol.castShadow = true;
+sol.shadow.mapSize.set(2048,2048);
+Object.assign(sol.shadow.camera, {left:-totalW*.62,right:totalW*.62,top:600,bottom:-600,near:100,far:3200});
+sol.shadow.bias = -0.0006;
+scene.add(sol);
+
+const H = 44;          // altura do porta-palete (5 níveis, representativo)
+const NIV = 5, PASSO = H/NIV;
+const mats = {
+  rack: new THREE.MeshLambertMaterial({color:C('--rack')}),
+  viga: new THREE.MeshLambertMaterial({color:C('--red')}),
+  ext:  new THREE.MeshLambertMaterial({color:C('--ext'), transparent:true, opacity:.45, depthWrite:false}),
+  palete: new THREE.MeshLambertMaterial({color:0xffffff}),
+  zona: new THREE.MeshLambertMaterial({color:C('--zone')}),
+  piso: new THREE.MeshLambertMaterial({color:C('--floor')}),
+  patio: new THREE.MeshLambertMaterial({color:'#E8E2DE'}),
+  parede: new THREE.MeshLambertMaterial({color:'#D9D2CD', transparent:true, opacity:.38, depthWrite:false}),
+  porta: new THREE.MeshLambertMaterial({color:'#4A4A4A'}),
+};
+const geoBox = new THREE.BoxGeometry(1,1,1);
+
+// ---------- animação: lotes instanciados (crescer / cair) ----------
+const lotes = [], objs = [];
+const easeOut = p => 1-Math.pow(1-p,3);
+const easeIO = p => p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
+const clamp01 = v => v<0?0:v>1?1:v;
+function novoLote(mat, cast){ const L={mat, cast, itens:[], fase:null}; lotes.push(L); return L; }
+// item: caixa com base em y0, centro em planta (px,pz), dimensões (w,h,d)
+function caixa(L, px, y0, pz, w, h, d, t0, dur, modo, cor){ L.itens.push({x:px-CX, y0, z:pz-CZ, w, h, d, t0, dur, modo:modo||'cresce', cor}); }
+function montaLote(L){
+  const m = new THREE.InstancedMesh(geoBox, L.mat, Math.max(1, L.itens.length));
+  m.count = L.itens.length;
+  m.castShadow = !!L.cast; m.receiveShadow = true; m.frustumCulled = false;
+  if (L.itens.some(i=>i.cor)) L.itens.forEach((it,i)=>m.setColorAt(i, it.cor||new THREE.Color(0xffffff)));
+  L.mesh = m; scene.add(m);
+}
+function fecharLotes(){ lotes.forEach(montaLote); }
+function atualizaLotes(t){
+  lotes.forEach(L=>{
+    if (!L.mesh.visible) return;
+    const a = L.mesh.instanceMatrix.array;
+    L.itens.forEach((it,i)=>{
+      const p = clamp01((t-it.t0)/it.dur), o=i*16;
+      let sy, y, s=1;
+      if (it.modo==='cai'){ const e=easeOut(p); s = p>0?1:0; sy=it.h*s; y = it.y0+it.h/2+(1-e)*70; }
+      else { const e=easeOut(p); s = p>0?1:0; sy=Math.max(it.h*e,.001)*s; y = it.y0+sy/2; }
+      a[o]=it.w*s; a[o+5]=sy; a[o+10]=it.d*s; a[o+12]=it.x; a[o+13]=y; a[o+14]=it.z; a[o+15]=1;
+      a[o+1]=a[o+2]=a[o+3]=a[o+4]=a[o+6]=a[o+7]=a[o+8]=a[o+9]=a[o+11]=0;
+    });
+    L.mesh.instanceMatrix.needsUpdate = true;
+  });
+  objs.forEach(o=>{
+    const p = easeOut(clamp01((t-o.t0)/o.dur));
+    o.obj.visible = p>0;
+    if (o.modo==='cresce') o.obj.scale.y = Math.max(p,.001);
+    else if (o.mat) o.mat.opacity = o.op*p;
+  });
+}
+function anima(obj, t0, dur, modo, op){
+  const o = {obj, t0, dur, modo}; if (modo==='surge'){ o.mat = obj.material; o.op = op!=null?op:obj.material.opacity; obj.material.transparent = true; }
+  objs.push(o); scene.add(obj); return obj;
+}
+
+// ---------- texto no piso ----------
+const texCache = [];
+function texto(str, px, pz, alt, cor, o){
+  o = o||{};
+  const fam = o.fam || '700 64px Oswald, "Arial Narrow", sans-serif';
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  g.font = fam; const w = Math.ceil(g.measureText(str).width)+16;
+  c.width = w; c.height = 88; g.font = fam; g.fillStyle = cor; g.textBaseline='middle'; g.textAlign='center';
+  if (o.esp) g.letterSpacing = o.esp;
+  const pinta = () => { g.clearRect(0,0,c.width,c.height); g.font = fam; g.fillStyle = cor; g.textBaseline='middle'; g.textAlign='center'; if (o.esp) g.letterSpacing = o.esp; g.fillText(str, w/2, 46); };
+  pinta();
+  const tex = new THREE.CanvasTexture(c); tex.pinta = pinta; tex.anisotropy = 4; texCache.push(tex);
+  const mat = new THREE.MeshBasicMaterial({map:tex, transparent:true, depthWrite:false});
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(alt*w/88, alt), mat);
+  m.rotation.x = -Math.PI/2; if (o.rot) m.rotation.z = o.rot;
+  m.position.copy(W(px, o.y!=null?o.y:.3, pz)); m.renderOrder = 2;
+  return m;
+}
+const MONO = '700 60px "JetBrains Mono", Consolas, monospace';
+
+// ================= FASES DO ROTEIRO (segundos) =================
+const F = {
+  planta:{t0:0, t1:1.6, nome:'Planta'},
+  hoje:{t0:1.4, t1:6.0, nome:'Hoje'},
+  occ:{t0:5.8, t1:10.0, nome:'Ocupação'},
+  ext:{t0:10.4, t1:14.6, nome:'Extensão'},
+  fim:{t0:TEM_EXT?14.8:10.4, t1:TEM_EXT?20:15, nome:'Tudo'},
+};
+const FIM = F.fim.t1, SPAN = ruas.length*W_RUA;
+const atraso = (px, f, span) => f.t0 + (px-xIni)/SPAN*span;
+
+// ---------- piso, paredes, docas ----------
+{
+  const patio = new THREE.Mesh(new THREE.PlaneGeometry(totalW+1600*K, 2200*K), mats.patio);
+  patio.rotation.x = -Math.PI/2; patio.position.set(0,-.6,100); patio.receiveShadow = true; scene.add(patio);
+  const pw = totalW-2*X0, pd = WALL-(TOP-12), HP = 64, ESP = 2.5;
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), mats.piso);
+  piso.rotation.x = -Math.PI/2; piso.position.copy(W(X0+pw/2, 0, TOP-12+pd/2)); piso.receiveShadow = true; scene.add(piso);
+  const parede = (px,pz,w,d) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w,HP,d).translate(0,HP/2,0), mats.parede); m.position.copy(W(px,0,pz)); m.renderOrder=3; anima(m, 0, 1.4, 'cresce'); };
+  parede(X0+pw/2, TOP-12, pw, ESP); parede(X0, TOP-12+pd/2, ESP, pd); parede(totalW-X0, TOP-12+pd/2, ESP, pd);
+  const az = CUR0+COMP+22, ah = WALL-az-16;
+  const area = new THREE.Mesh(new THREE.PlaneGeometry(pw-24, ah), mats.zona.clone()); area.rotation.x = -Math.PI/2; area.position.copy(W(totalW/2,.15,az+ah/2)); area.receiveShadow = true;
+  anima(area, .5, 1, 'surge', 1);
+  anima(texto('RECEBIMENTO · EXPEDIÇÃO', totalW/2, az+ah/2, 13, C('--ink-soft')), .8, 1, 'surge', 1);
+  const nd = Math.floor(pw/40);
+  for (let i=0;i<nd;i++){ const m = new THREE.Mesh(new THREE.BoxGeometry(24,30,3).translate(0,15,0), mats.porta); m.position.copy(W(X0+(i+.5)*pw/nd,0,WALL)); anima(m, .4+i/nd*.8, .8, 'cresce'); }
+}
+// ---------- porta-paletes ----------
+const L_up = novoLote(mats.rack, true), L_vg = novoLote(mats.viga, true);
+const L_upE = novoLote(mats.ext, false);
+const L_pal = novoLote(mats.palete, true);
+const cores = ['#C9A27A','#B58B60','#D9C3A5','#E9E1D6','#C9A27A','#A97E54'].map(c=>new THREE.Color(c));
+let seed = 7; const rnd = () => (seed = (seed*16807)%2147483647)/2147483647;
+const picks = [];
+const pool = {};   // vagas desenhadas de cada corredor, para receber paletes
+// face de porta-palete: estante de largura RK entre z0 e z1
+function face(x, z0, z1, novo, t0, dono){
+  const len = z1-z0, n = Math.max(1, Math.round(len/9)), st = len/n;
+  const Lu = novo ? L_upE : L_up, Lv = novo ? L_upE : L_vg;
+  for(let i=0;i<=n;i++){ const z = z0+i*st; [x+.5, x+RK-.5].forEach(xx=>caixa(Lu, xx, 0, z, .9, H, .9, t0, .9)); }
+  for(let l=1;l<=NIV;l++){ const y = l*PASSO-.8; [x+.5, x+RK-.5].forEach(xx=>caixa(Lv, xx, y, (z0+z1)/2, .7, .8, len, t0+.15, .9)); }
+  if (novo){
+    const g = new THREE.BoxGeometry(RK, H, len).translate(0,H/2,0);
+    const vol = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color:C('--ext'), transparent:true, opacity:.07, depthWrite:false}));
+    vol.position.copy(W(x+RK/2,0,(z0+z1)/2)); anima(vol, t0, .9, 'cresce');
+    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineDashedMaterial({color:C('--ext'), dashSize:3, gapSize:2}));
+    ed.computeLineDistances(); ed.position.copy(vol.position); anima(ed, t0, .9, 'cresce');
+  } else {
+    for(let i=0;i<n;i++) for(let l=0;l<NIV;l++) (pool[dono] = pool[dono] || []).push({x:x+RK/2, y:l*PASSO+.3, z:z0+(i+.5)*st, w:RK-1.4, h:PASSO-2.4, d:st-1.6});
+  }
+}function pick(x, w, z0, z1, html, novo){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, H+4, z1-z0), new THREE.MeshBasicMaterial());
+  m.visible = false; m.position.copy(W(x+w/2, (H+4)/2, (z0+z1)/2)); m.userData.tip = html; m.userData.novo = novo; scene.add(m); picks.push(m);
+}
+ruas.forEach((r,i)=>{
+  const x = xIni+i*W_RUA, z1 = CUR0+COMP*Math.max(.3, r.total/maior), t0 = r.novo ? atraso(x, F.ext, 3) : atraso(x, F.hoje, 3.2), op = r.novo ? r.total : r.c.total-r.c.inoperantes;
+  face(x, CUR0, z1, !!r.novo, t0, i); face(x+RK+AI, CUR0, z1, !!r.novo, t0, i);
+  anima(texto(r.nome, x+RK+AI/2, z1+10, 14, C(r.novo?'--ext':'--ink')), t0+.5, .8, 'surge', 1);
+  pick(x, W_RUA, CUR0, z1, r.novo ? `<b>Corredor novo (projeto)</b><br>${fmt(op)} posições operantes`
+    : `<b>Corredor ${r.nome}</b><br>${fmt(r.c.total)} posições · ${fmt(r.c.inoperantes)} inop. · ${fmt(op)} operantes<br>${fmt(r.c.ocupadas)} ocupadas (${fp(op?r.c.ocupadas/op*100:0)})`, r.novo);
+});
+// ---------- paletes: cada corredor com a sua ocupação ----------
+let seedPal = null;
+function gerarPaletes(){
+  if (seedPal === null) seedPal = seed; seed = seedPal;   // mesma sequência a cada refeita: o desenho não "pula"
+  L_pal.itens.length = 0;
+  ruas.forEach((r,i)=>{
+    if (r.novo) return;
+    const op = r.c.total-r.c.inoperantes, fr = Math.min(1, OCUPADAS ? (op?r.c.ocupadas/op:0)*OCC/OCUPADAS : OCC/HOJE);
+    (pool[i]||[]).forEach(v=>{
+      if (rnd() >= fr) return;
+      caixa(L_pal, v.x, v.y, v.z, v.w, v.h, v.d, atraso(v.x, F.occ, 2.6)+rnd()*.7+v.y/H*.25, .7, 'cai', cores[(rnd()*cores.length)|0]);
+    });
+  });
+}
+gerarPaletes();
+fecharLotes();
+// refaz só a camada de paletes (mantém visível/oculta como estava)
+function refazPaletes(){
+  const vis = L_pal.mesh.visible;
+  scene.remove(L_pal.mesh); L_pal.mesh.dispose();
+  gerarPaletes(); montaLote(L_pal); L_pal.mesh.visible = vis;
+}
+
+// ================= CÂMERA: roteiro + modo livre =================
+const Q = Math.max(.55, totalW/1400);
+const KF = [ // t, câmera (planta x, altura, planta z), alvo
+  [0,         [CX, 1500*Q, 400+1250*Q],          [CX, 0, 320]],
+  [3,         [CX, 760*Q, 400+850*Q],            [CX, 0, 330]],
+  [6.5,       [totalW*.1, 330*Q, 400+560*Q],     [totalW*.3, 8, 300]],
+  [9.8,       [totalW*.95, 360*Q, 400+580*Q],    [totalW*.7, 8, 300]],
+  [FIM*.82,   [CX-totalW*.5, 640*Q, 400+800*Q],  [CX, 0, 300]],
+  [FIM,       [CX+totalW*.28, 900*Q, 400+900*Q], [CX, 0, 330]],
+];
+const curvaP = new THREE.CatmullRomCurve3(KF.map(k=>W(...k[1])), false, 'centripetal');
+const curvaT = new THREE.CatmullRomCurve3(KF.map(k=>W(...k[2])), false, 'centripetal');
+function camRoteiro(t){
+  t = Math.min(Math.max(t,0),FIM);
+  let i = 0; while(i<KF.length-2 && t>KF[i+1][0]) i++;
+  const u = clamp01((t-KF[i][0])/(KF[i+1][0]-KF[i][0]));
+  const s = (i + (i===0 ? easeIO(u)*.999+.0005 : u)) / (KF.length-1);
+  camera.position.copy(curvaP.getPoint(Math.min(s,1)));
+  alvo.copy(curvaT.getPoint(Math.min(s,1)));
+  camera.lookAt(alvo);
+}
+const alvo = new THREE.Vector3();
+const orb = {r:1500, th:0, ph:1, alvo:new THREE.Vector3(), d:{r:1500,th:0,ph:1,alvo:new THREE.Vector3()}};
+function syncOrb(){
+  const v = camera.position.clone().sub(alvo);
+  orb.r = orb.d.r = v.length(); orb.th = orb.d.th = Math.atan2(v.x, v.z); orb.ph = orb.d.ph = Math.acos(clamp01(v.y/orb.r));
+  orb.alvo.copy(alvo); orb.d.alvo.copy(alvo);
+}
+function camLivre(){
+  const k = .18;
+  orb.r += (orb.d.r-orb.r)*k; orb.th += (orb.d.th-orb.th)*k; orb.ph += (orb.d.ph-orb.ph)*k; orb.alvo.lerp(orb.d.alvo, k);
+  camera.position.set(orb.alvo.x + orb.r*Math.sin(orb.ph)*Math.sin(orb.th), orb.alvo.y + orb.r*Math.cos(orb.ph), orb.alvo.z + orb.r*Math.sin(orb.ph)*Math.cos(orb.th));
+  camera.lookAt(orb.alvo);
+}
+
+// ================= HUD =================
+const $ = id => document.getElementById(id);
+const LEG = [
+  ['planta', () => `Planta do galpão com <b>${corredores.length} corredores</b>.`],
+  ['hoje', () => `<b>Hoje.</b> ${fmt(HOJE)} posições operantes.`],
+  ['occ', () => `<b>Ocupação.</b> ${fmt(OCC)} paletes alocados (${fp(OCC/HOJE*100)}).`],
+  ...(TEM_EXT ? [['ext', () => `<b>Extensão.</b> ${projeto.n} corredor${projeto.n>1?'es novos':' novo'}: <b>+${fmt(EXT)}</b> operantes.`]] : []),
+  ['fim', () => TEM_EXT ? `<b>Galpão com o projeto:</b> ${fmt(TOTAL)} operantes.` : 'Galpão completo. Para simular uma ampliação, informe os corredores novos na planta.'],
+];
+const chips = LEG.slice(1).map(([k])=>{
+  const b = document.createElement('button'); b.className='fase'; b.textContent=F[k].nome; b.dataset.k=k;
+  b.addEventListener('click',()=>{ ir(k==='fim'?FIM:F[k].t0+.01); tocando = k!=='fim'; botoes(); });
+  $('fases').appendChild(b); return b;
+});
+let legAtual = '';
+const prog = (t, f) => easeIO(clamp01((t-f.t0)/(f.t1-f.t0)));
+function hud(t){
+  const pH = prog(t,F.hoje), pO = prog(t,F.occ), pE = TEM_EXT ? prog(t,F.ext) : 0, pos = HOJE*pH+EXT*pE, occ = OCC*pO, pct = pos>0&&occ>0 ? occ/pos*100 : null, fimOn = TEM_EXT && t>=F.fim.t0;
+  $('k-pos').textContent = fmt(pos); $('k-pos-s').textContent = pE>0 ? `hoje ${fmt(HOJE)} · +${fmt(EXT*pE)} extensão` : pH>=1 ? `${corredores.length} corredores` : 'montando';
+  $('k-occ').textContent = fmt(occ); $('k-occ-s').textContent = OCC===OCUPADAS ? 'conforme a Capacidade' : `na planilha: ${fmt(OCUPADAS)}`;
+  $('k-pct').textContent = fp(pct); $('k-bar').style.width = Math.min(100,pct||0)+'%';
+  $('k-pct-s').textContent = pE>0 ? `hoje ${fp(OCC/HOJE*100)} → com projeto ${fp(OCC/TOTAL*100)}` : 'sobre as posições montadas';
+  $('k-fim').style.display = fimOn ? '' : 'none';
+  if (fimOn){ $('k-fim-v').textContent = fmt(TOTAL); $('k-fim-s').textContent = `+${fmt(EXT)} operantes sobre hoje`; }
+  let k = 'planta'; LEG.forEach(([f])=>{ if (t >= F[f].t0) k = f; });
+  if (k !== legAtual){ legAtual = k; $('leg').innerHTML = LEG.find(l=>l[0]===k)[1](); chips.forEach(c=>c.classList.toggle('on', c.dataset.k===k)); }
+  $('tempo').textContent = t.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'s';
+  $('scrub').value = Math.round(t/FIM*1000);
+}
+
+// ================= LOOP =================
+let t = 0, tocando = true, livre = false, ultimo = performance.now(), sujo = true;
+const reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ir(nt){ t = Math.max(0, Math.min(FIM, nt)); sujo = true; }
+function botoes(){ $('b-play').textContent = tocando ? '❚❚' : '▶'; $('b-livre').setAttribute('aria-pressed', livre); }
+function setLivre(v){ if (v && !livre) syncOrb(); livre = v; botoes(); }
+$('b-play').onclick = () => { if (!tocando && t>=FIM) ir(0); tocando = !tocando; botoes(); };
+$('b-replay').onclick = () => { ir(0); tocando = true; setLivre(false); };
+$('b-livre').onclick = () => { setLivre(!livre); if (livre && t<FIM){ /* mantém montagem rodando */ } };
+const inO = $('oc'); inO.value = OCC;
+let tRefaz = 0;
+inO.addEventListener('input', () => {
+  OCC = Math.max(0, Math.round(+inO.value||0)); legAtual = ''; sujo = true; tUltLote = -1;
+  clearTimeout(tRefaz); tRefaz = setTimeout(()=>{ refazPaletes(); sujo = true; tUltLote = -1; }, 120);
+});
+$('b-occ').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed')!=='true'; e.currentTarget.setAttribute('aria-pressed', on); L_pal.mesh.visible = on; sujo = true; };
+$('scrub').oninput = e => { ir(e.target.value/1000*FIM); tocando = false; botoes(); };
+
+function redimensiona(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w/h;
+  camera.fov = w/h < 1 ? 58 : 38; camera.updateProjectionMatrix(); sujo = true;
+}
+addEventListener('resize', redimensiona); redimensiona();
+
+let tUltLote = -1;
+function quadro(){
+  const agora = performance.now(), dt = Math.min(.1, (agora-ultimo)/1000); ultimo = agora;
+  if (tocando){ t += dt; if (t >= FIM){ t = FIM; tocando = false; if (!livre) setLivre(true); botoes(); } sujo = true; }
+  if (sujo || t !== tUltLote){ if (t !== tUltLote || sujo){ atualizaLotes(t); hud(t); tUltLote = t; } }
+  if (livre) camLivre(); else camRoteiro(t);
+  renderer.render(scene, camera);
+  sujo = false;
+}
+function loop(){ quadro(); requestAnimationFrame(loop); }
+
+// ---------- interação (girar, mover, zoom, toque) ----------
+const ptrs = new Map(); let modoPan = false, pinch0 = 0;
+canvas.addEventListener('contextmenu', e=>e.preventDefault());
+canvas.addEventListener('pointerdown', e=>{
+  canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (!livre) setLivre(true);
+  modoPan = e.button===2 || e.shiftKey || ptrs.size===2; canvas.classList.add('drag'); dica(null);
+  if (ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch0 = Math.hypot(a.x-b.x,a.y-b.y); }
+});
+canvas.addEventListener('pointermove', e=>{
+  const p = ptrs.get(e.pointerId);
+  if (!p){ dica(e); return; }
+  const dx = e.clientX-p.x, dy = e.clientY-p.y; p.x = e.clientX; p.y = e.clientY;
+  if (ptrs.size===2){
+    const [a,b]=[...ptrs.values()], d = Math.hypot(a.x-b.x,a.y-b.y);
+    if (pinch0) orb.d.r = Math.min(3200*K, Math.max(120, orb.d.r*pinch0/d)); pinch0 = d;
+  }
+  if (modoPan){
+    const s = orb.d.r*.0012, th = orb.d.th;
+    orb.d.alvo.x += (-Math.cos(th)*dx - Math.sin(th)*dy*1.4)*s*(ptrs.size===2?.5:1);
+    orb.d.alvo.z += ( Math.sin(th)*dx - Math.cos(th)*dy*1.4)*s*(ptrs.size===2?.5:1);
+  } else {
+    orb.d.th -= dx*.006; orb.d.ph = Math.min(1.48, Math.max(.12, orb.d.ph - dy*.005));
+  }
+});
+const solta = e => { ptrs.delete(e.pointerId); if (!ptrs.size){ canvas.classList.remove('drag'); modoPan=false; } pinch0=0; };
+canvas.addEventListener('pointerup', solta); canvas.addEventListener('pointercancel', solta);
+canvas.addEventListener('wheel', e=>{ e.preventDefault(); if (!livre) setLivre(true); orb.d.r = Math.min(3200*K, Math.max(120, orb.d.r*Math.exp(e.deltaY*.0011))); }, {passive:false});
+// dica ao passar o mouse
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), tip = $('tip');
+let tDica = 0;
+function dica(e){
+  if (!e){ tip.classList.remove('on'); return; }
+  const agora = performance.now(); if (agora-tDica < 40) return; tDica = agora;
+  ndc.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(picks, false).find(h=>{
+    // só mostra o que já foi montado
+    return t >= (h.object.userData.novo ? F.ext.t0 : F.hoje.t0);
+  });
+  if (hit){ tip.innerHTML = hit.object.userData.tip; tip.style.left = e.clientX+'px'; tip.style.top = (e.clientY-8)+'px'; tip.classList.add('on'); }
+  else tip.classList.remove('on');
+}
+canvas.addEventListener('pointerleave', ()=>dica(null));
+
+// início: espera as fontes para os textos do piso saírem com Oswald (cai para a fonte do sistema se estiver offline)
+const inicia = () => { texCache.forEach(tx=>{ tx.pinta(); tx.needsUpdate = true; }); if (reduz){ t = FIM; tocando = false; setLivre(true); } camRoteiro(t); botoes(); loop(); };
+let ok = false; const go = () => { if (!ok){ ok = true; inicia(); } };
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go); setTimeout(go, 1500);
+
+}
+
+// ================= INÍCIO =================
+(window.__CORREDORES__ ? Promise.resolve({corredores: window.__CORREDORES__}) : fetch('/api/dashboard/mapa-armazenagem/corredores').then(r => r.json().then(j => { if (!r.ok) throw new Error(j.error); return j; }))).then(j => {
+  const lista = j.corredores.filter(c => c.total - c.inoperantes > 0);
+  if (!lista.length) throw new Error('Envie a planilha de Capacidade (layout) para montar o galpão.');
+  let p = {}; try { p = JSON.parse(localStorage.getItem('cg-projeto')) || {}; } catch (e) { /* sem armazenamento */ }
+  abrir(lista, {n: Math.min(40, Math.max(0, p.n | 0)), cap: Math.max(0, p.cap | 0)});
+}).catch(e => { const x = document.getElementById('erro'); x.textContent = e.message; x.classList.add('on'); });
+</script>
+</body>
+</html>
