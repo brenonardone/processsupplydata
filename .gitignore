@@ -1,43 +1,14 @@
-# Dados reais e planilhas: nunca sobem
+node_modules/
+dist/
+.env
+
+# Planilhas e cópias de dados nunca sobem
 *.xlsx
 *.xlsm
 *.xlsb
 *.xls
 *.csv
 *.json
-dados/
-entrada/
-saida/
-relatorios/
-logs/
-# LinkedIn: material privado e mídia pesada
-_privado/
-posts/
-*.mp4
-*.mov
-*.webm
-*.gif
-*.png
-*.jpg
-*.jpeg
-*.ttf
-*.otf
-*.woff
-*.woff2
-# Python
-__pycache__/
-*.pyc
-.venv/
-# App Controle Geral GLP (Node/TypeScript)
-.env
-node_modules/
-dist/
-dist-server/
-dist-export/
-dist-demo/
-demo-saida/
 !/package.json
 !/package-lock.json
 !/tsconfig.json
-!/tsconfig.server.json
-!src/dados/

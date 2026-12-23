@@ -65,7 +65,7 @@ const ehAbaDeEstoque = (cab: string[]) => {
   return n.some((c) => /^(quantidade|qtd|qtde)$/.test(c)) && n.some((c) => /^(codigo|cod|descricao)$|^endereco/.test(c));
 };
 
-/** Valor com cara de código de produto: MK1537, MR5534, IM002, HP01, 6099587. */
+/** Valor com cara de código de produto: AB1234, AB001, 1234567. */
 const PARECE_CODIGO = /^[a-z]{0,4}\d{2,}[a-z0-9-]*$/i;
 const ehConhecida = (k: string) => CANONICAS.some(([re]) => re.test(normCab(k))) || /^n.{0,2}\s*(do )?(palete|caixa)/i.test(normCab(k));
 

@@ -9,7 +9,7 @@ const COLUMNS = "(zona, data, horario, temperatura, umidade, rua, local)";
  * CD -- nomes e faixa de docas vêm do próprio título de cada aba, mas como
  * só existem esses dois pontos e o nome da aba já é estável, fixamos o
  * mapeamento aqui em vez de tentar extrair a faixa de docas do texto (isso
- * evitaria um parse frágil de "GLP - DOCAS 79 Á 88" pra um dado que não
+ * evitaria um parse frágil do título pra um dado que não
  * muda). Se um dia existir um terceiro ponto de medição, um `throw` claro
  * aqui é melhor do que silenciosamente ignorar a aba nova. */
 const ZONA_POR_ABA: Record<string, string> = {

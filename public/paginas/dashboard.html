@@ -1,6 +1,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Controle Geral GLP</title>
+<title>Controle Geral</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Orbitron:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
   .masthead { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:2px; position: relative; }
   .masthead .tag { font-family:'Oswald',sans-serif; font-weight:700; font-size:28px; color: var(--ink); }
   .masthead h1 { font-family:'Oswald',sans-serif; font-weight:700; font-size:28px; color: var(--red); text-transform:uppercase; letter-spacing:0.01em; margin:0; }
-  /* Logo IntegralMedica (PNG com fundo transparente, embutido em data URI
+  /* Logo (PNG com fundo transparente, embutido em data URI
      pra valer também no HTML exportado) */
   .masthead .brand-logo { height: 64px; width: auto; align-self: center; margin: -14px 0 -12px; }
   .subtitle { font-size:12.5px; color: var(--ink-soft); margin: 2px 0 18px; font-weight:500; }
@@ -224,7 +224,7 @@
   .km-inp input { width: 70px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--panel); color: var(--ink); }
   .km-inp button { padding: 4px 11px; border: 0; border-radius: 6px; background: var(--maroon); color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
   .km-msg { font-size: 12px; color: var(--critical); }
-  /* Cena EG -> GLP: céu, colinas em paralaxe, 2 faixas, carretas com rastro de velocidade,
+  /* Cena fábrica -> CD: céu, colinas em paralaxe, 2 faixas, carretas com rastro de velocidade,
      rodas girando, faróis e pulso na chegada. Tudo em CSS (desliga com o botão Animações). */
   .km-scene { position: relative; height: 218px; margin-top: 12px; border-radius: 14px; overflow: hidden; isolation: isolate;
     background: linear-gradient(180deg, color-mix(in oklab, var(--red) 9%, var(--panel-bg)) 0%, var(--panel-bg) 62%, var(--panel-bg) 100%); border: 1px solid var(--line); }
@@ -495,7 +495,7 @@
   [data-theme="orbital"] .filterbar button:hover { filter: brightness(1.1); }
 
   /* ============================================================
-     TEMA IM -- cores oficiais da marca IntegralMedica (vermelho
+     TEMA IM -- paleta clara (vermelho
      rgb(230,0,0), preto #221a16, branco #f7f7f7). Tema claro, mesma
      estrutura do Clean (padrão), só troca a paleta.
      ============================================================ */
@@ -690,8 +690,8 @@
   .planta .status[hidden] { display: none; }
   /* Taxa de ocupação por corredor (aba Armazenagem): cores por origem
      validadas por tema (claro / escuro) + visual do gráfico */
-  :root { --oc-glp: #1b8a5a; --oc-arm40: #e0a800; --oc-bloq: #c0392b; }
-  [data-theme="future"], [data-theme="orbital"], [data-theme="falcon"] { --oc-glp: #1b8a5a; --oc-arm40: #b88a00; --oc-bloq: #d0452f; }
+  :root { --oc-principal: #1b8a5a; --oc-arm40: #e0a800; --oc-bloq: #c0392b; }
+  [data-theme="future"], [data-theme="orbital"], [data-theme="falcon"] { --oc-principal: #1b8a5a; --oc-arm40: #b88a00; --oc-bloq: #d0452f; }
   .oc-legenda { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 12px; }
   .oc-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 12px; color: var(--ink-soft);
     background: color-mix(in srgb, var(--ink) 5%, var(--panel)); }
@@ -949,9 +949,8 @@
 <div class="wrap">
 
   <div class="masthead">
-    <span class="tag">GLP |</span>
+    
     <h1>Controle Geral</h1>
-    <img class="brand-logo" src="data:image/png;base64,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" alt="IntegralMedica" width="175" height="89">
     <button type="button" class="motion-toggle" id="motion-toggle" title="Liga/desliga as animações"></button>
   </div>
 
@@ -997,13 +996,13 @@ function setupTheme(){
   // No HTML exportado (window.__EXPORT__) não existe a topbar do app (é só
   // este arquivo sozinho), então não há seletor de tema nem localStorage
   // compartilhado pra ler -- sempre abre no tema IM (cores oficiais da
-  // IntegralMedica), fixo, sem depender de nada externo.
+  // tema claro), fixo, sem depender de nada externo.
   if (window.__EXPORT__) { apply('im'); return; }
   let saved = 'im';
-  try { saved = localStorage.getItem('glp-theme') || 'im'; } catch (e) {}
+  try { saved = localStorage.getItem('cg-theme') || 'im'; } catch (e) {}
   apply(saved);
   window.addEventListener('storage', (e) => {
-    if (e.key === 'glp-theme') apply(e.newValue);
+    if (e.key === 'cg-theme') apply(e.newValue);
   });
 }
 setupTheme();
@@ -1451,7 +1450,7 @@ function evolucaoDiariaChart(container, points, opts={}){
 
 /** Taxa de ocupação por corredor (ocupadas ÷ capacidade operacional, igual
  * ao gráfico da planilha de armazenagem), com cada coluna dividida pela
- * origem do palete na posição: GLP (verde), ARM40 (amarelo) e Bloqueados
+ * origem do palete na posição: PRINCIPAL (verde), ARM40 (amarelo) e Bloqueados
  * (vermelho). Visual: trilho claro = 100% da capacidade operacional (o que
  * sobra é livre), colunas finas com topo arredondado, 2px de respiro entre
  * as faixas, linha da média do galpão, % no topo, legenda em chips com os
@@ -1461,7 +1460,7 @@ function evolucaoDiariaChart(container, points, opts={}){
  * Dados: DATA.armazenagem.ocupacao_por_corredor (por_origem vem de
  * server/kpis/armazenagem.ts). */
 const OCUP_ORIGENS = [
-  {key:'glp',        label:'GLP',        cor:'var(--oc-glp)'},
+  {key:'principal',        label:'Principal',        cor:'var(--oc-principal)'},
   {key:'arm40',      label:'ARM40',      cor:'var(--oc-arm40)'},
   {key:'bloqueados', label:'Bloqueados', cor:'var(--oc-bloq)'},
 ];
@@ -1470,7 +1469,7 @@ function ocupacaoOrigemChart(container, corredores){
   const lista = (corredores || []).filter(c => c.operacional > 0)
     .sort((a, b) => String(a.corredor).localeCompare(String(b.corredor), 'pt-BR', {numeric: true}));
   if (!lista.length){ container.innerHTML = '<div class="note">Sem dados de capacidade.</div>'; return; }
-  const po = c => c.por_origem || {glp: c.ocupadas, arm40: 0, bloqueados: 0};
+  const po = c => c.por_origem || {principal: c.ocupadas, arm40: 0, bloqueados: 0};
   const totais = Object.fromEntries(OCUP_ORIGENS.map(o => [o.key, lista.reduce((s, c) => s + (po(c)[o.key] || 0), 0)]));
   const totOcup = lista.reduce((s, c) => s + c.ocupadas, 0), totOper = lista.reduce((s, c) => s + c.operacional, 0);
   const media = totOper ? totOcup / totOper : 0;
@@ -1749,10 +1748,10 @@ function fmtDiaBR(iso){
   const [, mm, dd] = iso.split('-');
   return `${dd}/${mm}`;
 }
-/* Operadores e conferentes: SEMPRE pelo primeiro nome ("Wesley", "Rafael",
-   "Sergio"...). O servidor manda o mapa nome cru -> rótulo em DATA.nomes
+/* Operadores e conferentes: SEMPRE pelo primeiro nome ("Ana", "Bruno",
+   "Carla"...). O servidor manda o mapa nome cru -> rótulo em DATA.nomes
    (server/nomes.ts: tira login/e-mail, separa o nome das iniciais do login
-   "integral.gabrielrs", desempata "Rafael L." / "Rafael S."); nome fora do
+   "empresa.anars", desempata "Ana L." / "Ana S."); nome fora do
    mapa (ex.: digitado na ficha de inventário) usa o primeiro nome simples.
    Agrupamentos continuam pelo nome cru -- isto é só o que aparece. */
 function nomeOp(raw){
@@ -1760,11 +1759,11 @@ function nomeOp(raw){
   const k = String(raw), m = (typeof DATA !== 'undefined' && DATA && DATA.nomes) || {};
   if (m[k]) return m[k];
   if (/^sem /i.test(k.trim())) return k.trim().charAt(0).toUpperCase() + k.trim().slice(1).toLowerCase();
-  const t = k.trim().replace(/^integral\./i, '').replace(/@.*$/, '').split(/[\s._-]+/).filter(Boolean)[0] || k.trim();
+  const t = k.trim().replace(DATA.config && DATA.config.prefixo_login ? DATA.config.prefixo_login : '', '').replace(/@.*$/, '').split(/[\s._-]+/).filter(Boolean)[0] || k.trim();
   return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
 }
 const fmtConferente = nomeOp;
-/* Mesma pessoa escrita com outra caixa ("johnata" / "JOHNATA" / "Johnata")
+/* Mesma pessoa escrita com outra caixa ("joao" / "JOAO" / "Joao")
    = um nome só, pra AGRUPAR -- espelho de padronizarNome() em
    server/nomes.ts (o servidor já manda padronizado; isto garante o mesmo
    resultado com dado antigo). Variação só de acento cai na 1ª forma vista. */
@@ -1842,10 +1841,6 @@ const TODAS_ABAS = [
   {id:'estoque_marketing', label:'Estoque Marketing', curto:'Estoque Mkt', grupo:'Armazenagem', render: renderEstoqueMarketing},
   {id:'arm40_unidades', label:'Arm40 unidades', curto:'Arm40 un.', grupo:'Armazenagem', render: renderArm40Unidades},
   {id:'movimentacao', label:'Movimentação', curto:'Movimentação', grupo:'Armazenagem', render: renderMovimentacao},
-  {id:'digital_twin', label:'ARM3D', curto:'ARM3D', grupo:'Armazenagem', render: renderDigitalTwin},
-  {id:'planta_galpao', label:'Planta do Galpão', curto:'Planta do Galpão', grupo:'Armazenagem', render: renderPlantaGalpao},
-  {id:'tesseract_3d', label:'Tesseract 3D', curto:'Tesseract 3D', grupo:'Armazenagem', render: renderTesseract3D},
-  {id:'estoque_mkt_app', label:'Marketing App', curto:'Marketing App', grupo:'Armazenagem', render: renderEstoqueMktApp},
   {id:'devolucao', label:'Devolução', curto:'Devolução', grupo:'Devolução', render: renderDevolucao},
   {id:'dev_cruzamento', label:'Devolução — Cruzamento com pedidos', curto:'Cruzamento', grupo:'Devolução', render: renderDevCruzamento},
   {id:'avarias', label:'Avarias', curto:'Avarias', grupo:'Devolução', render: renderAvarias},
@@ -1853,7 +1848,7 @@ const TODAS_ABAS = [
   {id:'pedido_busca', label:'Buscar Pedido', curto:'Buscar pedido', grupo:'Expedição', render: renderBuscaPedido},
   {id:'transp_b2b', label:'Transportadoras — B2B', curto:'B2B', grupo:'Transportadoras', render: renderTranspB2B},
   {id:'transp_destinos', label:'Transportadoras — Destinos', curto:'Destinos', grupo:'Transportadoras', render: renderTranspDestinos},
-  {id:'transp_km', label:'Transportadoras — Kms EG X GLP', curto:'Kms EG X GLP', grupo:'Transportadoras', render: renderTranspKm},
+  {id:'transp_km', label:'Transportadoras — Kms fábrica × CD', curto:'Kms fábrica × CD', grupo:'Transportadoras', render: renderTranspKm},
   {id:'cliente_busca', label:'Clientes — Ficha do cliente', curto:'Ficha do cliente', grupo:'Clientes', render: renderClienteBusca},
   {id:'clientes_servico', label:'Clientes — Serviço por cliente', curto:'Serviço', grupo:'Clientes', render: renderClientesServico},
   {id:'financeiro', label:'Financeiro', curto:'Financeiro', grupo:'Financeiro', render: renderFinanceiro},
@@ -1862,7 +1857,6 @@ const TODAS_ABAS = [
   {id:'inventario_ciclico', label:'Inventário Cíclico', curto:'Inventário', grupo:'Controles', render: renderInventarioCiclico},
   {id:'inventario_contagem', label:'Inventário — Contagem por posição de baixa', curto:'Contagem', grupo:'Controles', render: renderInventarioContagem},
   {id:'inventario_dashboard', label:'Inventário — Dashboard geral das contagens', curto:'Dashboard geral das contagens', grupo:'Controles', render: renderInventarioDashboard},
-  {id:'contagem_guiada', label:'Contagem guiada por rua', curto:'Contagem guiada', grupo:'Controles', render: renderContagemGuiada},
   {id:'condicoes_ambientais', label:'Condições Ambientais', curto:'Condições ambientais', grupo:'Controles', render: renderCondicoesAmbientais},
 ];
 // No HTML exportado, só as abas escolhidas na Administração
@@ -1941,14 +1935,14 @@ const MOTION = {
   on(){ return document.documentElement.dataset.motion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches; },
   init(){
     let pref = null;
-    try { pref = localStorage.getItem('glp-motion'); } catch(e){}
+    try { pref = localStorage.getItem('cg-motion'); } catch(e){}
     document.documentElement.dataset.motion = pref === 'off' ? 'off' : 'on';
     const btn = document.getElementById('motion-toggle');
     const paint = () => { btn.textContent = '✦ Animações: ' + (document.documentElement.dataset.motion === 'off' ? 'desligadas' : 'ligadas'); };
     btn.onclick = () => {
       const off = document.documentElement.dataset.motion !== 'off';
       document.documentElement.dataset.motion = off ? 'off' : 'on';
-      try { localStorage.setItem('glp-motion', off ? 'off' : 'on'); } catch(e){}
+      try { localStorage.setItem('cg-motion', off ? 'off' : 'on'); } catch(e){}
       paint();
       if (!off) MOTION.enter(document.getElementById('panel-' + activeTabId));
     };
@@ -2109,7 +2103,7 @@ function renderArmazenagem(root){
 
     <div class="filterbar">
       <div class="fld" style="flex:1; min-width:260px;">
-        <label for="be-q">Buscar produto em todo o estoque — GLP, ARM40, Bloqueados, ARM40 unidades e Marketing</label>
+        <label for="be-q">Buscar produto em todo o estoque — principal, ARM40, Bloqueados, ARM40 unidades e Marketing</label>
         <input type="text" id="be-q" placeholder="Ex.: 77018, CREATINA, A0102, E45 ou caixa 22" autocomplete="off">
       </div>
       <div class="status" id="be-status">Digite pelo menos 2 caracteres pra ver o total do produto e onde está cada parte.</div>
@@ -2972,7 +2966,7 @@ async function runBuscarMov(termo){
 /* ============================================================ */
 function renderRecebimento(root){
   root.innerHTML = `
-    <div class="section-bar">Recebimento (transferências EG × GLP) ${livePill()}</div>
+    <div class="section-bar">Recebimento (transferências fábrica × CD) ${livePill()}</div>
     <div class="kpi-strip cols-5" id="rec-tiles"></div>
     <div class="note" id="rec-caixas-nota" style="margin:-14px 0 22px;"></div>
 
@@ -3098,11 +3092,11 @@ const resumoDiaSel = {};
 
 const RESUMO_DIA_RECEBIMENTO = {
   key: 'rec', cube: 'recebimento_nf', tabId: 'recebimento',
-  horaKey: 'hora_saida', horaLabel: 'Hora saída (EG)',
+  horaKey: 'hora_saida', horaLabel: 'Hora saída (fábrica)',
   colsTexto: [{label:'Placa', get: r => r.placa}],
   paletes: true, carga: ['carreta','carretas'],
   vazio: 'Sem carretas carregadas — reenvie o Recebimento (itens por carreta).',
-  nota: 'Horário = HORA SAIDA da planilha (saída da EG) — o log não tem hora de chegada. Unidades = QTD. ENVIADA (mesma base do card "Qtd. total transferida"); caixas = mesma regra do card "Caixas (volumes)".',
+  nota: 'Horário = HORA SAIDA da planilha (saída da fábrica) — o log não tem hora de chegada. Unidades = QTD. ENVIADA (mesma base do card "Qtd. total transferida"); caixas = mesma regra do card "Caixas (volumes)".',
 };
 
 const RESUMO_DIA_TERCEIROS = {
@@ -3482,9 +3476,8 @@ function renderTranspB2B(root){
 }
 
 /* ------------------------------------------------------------ */
-/* KM RODADOS -- carretas da fábrica (Embu-Guaçu) -> CD GLP (Itapecerica da
-   Serra). Fonte: resumo por NF do recebimento ("CONTROLE DE TRANSF - ENVIO"),
-   origem BRG -> destino GLP; uma carreta = um lacre (cubo `carretas_fabrica`).
+/* KM RODADOS -- carretas da fábrica -> CD. Fonte: resumo por NF do recebimento ("CONTROLE DE TRANSF - ENVIO"),
+   origem fábrica -> destino CD; uma carreta = um lacre (cubo `carretas_fabrica`).
    Km do dia = carretas × distância de ida × (2 se ida e volta). A distância
    é configurável (tabela `configuracoes`, só admin altera) e nasce como
    ESTIMATIVA -- o selo some quando um admin salva o valor. */
@@ -3511,12 +3504,12 @@ function renderTranspKm(root){
   const cfg = (DATA.config || {km_fabrica_cd: 15, km_fabrica_cd_confirmado: false});
   const ida = cfg.km_fabrica_cd;
   root.innerHTML = `
-    <div class="section-bar">Transportadoras · Kms EG X GLP ${livePill()}</div>
+    <div class="section-bar">Transportadoras · Kms fábrica × CD ${livePill()}</div>
     <div class="chart-card km-route">
       <div class="km-head">
         <div>
-          <h4>Embu-Guaçu → Itapecerica da Serra</h4>
-          <div class="chart-meta">Carretas da fábrica (origem BRG) para o CD GLP · Rod. José Simões Louro Júnior, 40582 → Rod. Régis Bittencourt, km 296</div>
+          <h4>Fábrica → CD</h4>
+          <div class="chart-meta">Carretas da fábrica para o CD</div>
         </div>
         <div class="km-ctl" id="km-ctl"></div>
       </div>
@@ -3524,14 +3517,14 @@ function renderTranspKm(root){
         <div class="km-hills h1"></div><div class="km-hills h2"></div>
         <div class="km-site eg">
           <svg viewBox="0 0 74 56" width="74" height="56" aria-hidden="true"><rect x="2" y="26" width="46" height="28" rx="2" fill="color-mix(in oklab, var(--ink) 55%, var(--panel))"/><path d="M2 26l12-10v10l12-10v10l12-10v10h10v28H2z" fill="color-mix(in oklab, var(--ink) 55%, var(--panel))" opacity=".0"/><rect x="50" y="10" width="9" height="44" rx="1.5" fill="color-mix(in oklab, var(--ink) 70%, var(--panel))"/><rect x="50" y="10" width="9" height="4" fill="var(--red)"/><rect x="8" y="34" width="8" height="8" rx="1" fill="#ffe08a" opacity=".85"/><rect x="22" y="34" width="8" height="8" rx="1" fill="#ffe08a" opacity=".6"/><rect x="36" y="34" width="8" height="8" rx="1" fill="#ffe08a" opacity=".85"/><circle class="km-smoke" cx="54.5" cy="8" r="5" fill="var(--ink-soft)"/><circle class="km-smoke b" cx="54.5" cy="8" r="5" fill="var(--ink-soft)"/></svg>
-          <div class="lbl"><b>FÁBRICA</b><span>Embu-Guaçu</span></div>
+          <div class="lbl"><b>FÁBRICA</b></div>
         </div>
         <div class="km-site cd">
           <svg viewBox="0 0 74 56" width="74" height="56" aria-hidden="true"><path d="M2 54V22L37 6l35 16v32z" fill="color-mix(in oklab, var(--ink) 55%, var(--panel))"/><rect x="10" y="30" width="14" height="24" rx="1.5" fill="color-mix(in oklab, var(--ink) 80%, var(--panel))"/><rect x="30" y="30" width="14" height="24" rx="1.5" fill="color-mix(in oklab, var(--ink) 80%, var(--panel))"/><rect x="50" y="30" width="14" height="24" rx="1.5" fill="color-mix(in oklab, var(--ink) 80%, var(--panel))"/><rect x="2" y="22" width="70" height="4" fill="var(--red)"/></svg>
-          <div class="lbl"><b>CD GLP</b><span>Itapecerica da Serra</span></div>
+          <div class="lbl"><b>CD</b></div>
         </div>
         <div class="km-road" id="km-road">
-          <span class="km-tag t">EG → GLP</span><span class="km-tag b" id="km-tag-b">GLP → EG</span>
+          <span class="km-tag t">fábrica → CD</span><span class="km-tag b" id="km-tag-b">CD → fábrica</span>
           <div class="km-dist" id="km-dist"></div>
         </div>
       </div>
@@ -4768,7 +4761,7 @@ function ivcCorpo(){
     if (pk && mostra(pk)) html += `<tr><td class="ivc-tp">PICKING</td><td class="ivc-end">${esc(pk.endereco || '')}</td>${semLote}<td class="num ivc-x ivc-sis">X</td><td class="num">${inp(pk, 'contado')}</td><td></td><td>${inp(pk, 'obs')}</td></tr>`;
     if (gn && mostra(gn)) html += `<tr><td class="ivc-tp">GRANEL</td><td class="ivc-auto">picking B2C</td>${semLote}<td class="num ivc-x ivc-sis">X</td><td class="num">${inp(gn, 'contado')}</td><td></td><td>${inp(gn, 'obs')}</td></tr>`;
     gr.filter(mostra).forEach(i => {
-      html += `<tr><td></td><td class="ivc-end">${esc(i.endereco || '')}${i.origem && i.origem !== 'GLP' ? ` <span class="ivc-org">${esc(i.origem)}</span>` : ''}</td><td>${esc(i.lote || '')}</td><td>${i.validade ? esc(fmtDataBR(i.validade).slice(0, 6) + fmtDataBR(i.validade).slice(8)) : ''}</td><td class="num ivc-sis">${ivcNum(i.sistema)}</td><td class="num">${inp(i, 'contado')}</td>${difCel(i.contado === null ? null : i.contado - (i.sistema || 0))}<td>${inp(i, 'obs')}</td></tr>`;
+      html += `<tr><td></td><td class="ivc-end">${esc(i.endereco || '')}${i.origem && i.origem !== 'PRINCIPAL' ? ` <span class="ivc-org">${esc(i.origem)}</span>` : ''}</td><td>${esc(i.lote || '')}</td><td>${i.validade ? esc(fmtDataBR(i.validade).slice(0, 6) + fmtDataBR(i.validade).slice(8)) : ''}</td><td class="num ivc-sis">${ivcNum(i.sistema)}</td><td class="num">${inp(i, 'contado')}</td>${difCel(i.contado === null ? null : i.contado - (i.sistema || 0))}<td>${inp(i, 'obs')}</td></tr>`;
     });
   });
   corpo.innerHTML = html || '<tr><td colspan="8" class="note">Nada para mostrar neste filtro.</td></tr>';
@@ -5106,7 +5099,7 @@ function ivdFichaDesenhar(){
     if (pk) corpo += `<tr><td class="ivc-tp">PICKING</td><td class="ivc-end">${esc(pk.endereco || '')}</td>${semLote}<td class="num ivc-x">X</td><td class="num">${val(pk)}</td><td></td><td>${esc(pk.obs || '')}</td></tr>`;
     if (gn) corpo += `<tr><td class="ivc-tp">GRANEL</td><td class="ivc-auto">picking B2C</td>${semLote}<td class="num ivc-x">X</td><td class="num">${val(gn)}</td><td></td><td>${esc(gn.obs || '')}</td></tr>`;
     gr.forEach(i => {
-      corpo += `<tr><td></td><td class="ivc-end">${esc(i.endereco || '')}${i.origem && i.origem !== 'GLP' ? ` <span class="ivc-org">${esc(i.origem)}</span>` : ''}</td><td>${esc(i.lote || '')}</td>`
+      corpo += `<tr><td></td><td class="ivc-end">${esc(i.endereco || '')}${i.origem && i.origem !== 'PRINCIPAL' ? ` <span class="ivc-org">${esc(i.origem)}</span>` : ''}</td><td>${esc(i.lote || '')}</td>`
         + `<td>${ivdValidade(i.validade)}</td><td class="num">${ivcNum(i.sistema)}</td><td class="num">${val(i)}</td>${difCel(i.contado === null ? null : i.contado - (i.sistema || 0))}<td>${esc(i.obs || '')}</td></tr>`;
     });
   });
@@ -5142,7 +5135,7 @@ function ivdDivergencias(){
     + (!lista.length ? '<div class="note">Nenhum palete com divergência neste filtro.</div>' : `
     <div class="ivc-scroll"><table class="data ivd-tab"><thead><tr><th>Data</th><th>Ficha</th><th>Posição</th><th>Produto</th><th>Endereço</th><th>Lote</th><th>Validade</th><th class="num">BIHANDS</th><th class="num">Contado</th><th class="num">Dif.</th><th>Conferente</th></tr></thead><tbody>
     ${ver.map(x => `<tr><td>${ivdData(x.data)}</td><td>#${x.contagem_id}</td><td><b>${esc(x.posicao)}</b></td><td class="ivd-prod">${esc(x.codigo || '')} – ${esc(x.descricao || '')}</td>
-      <td class="ivc-end">${esc(x.endereco || '')}${x.origem && x.origem !== 'GLP' ? ` <span class="ivc-org">${esc(x.origem)}</span>` : ''}</td><td>${esc(x.lote || '')}</td><td>${ivdValidade(x.validade)}</td>
+      <td class="ivc-end">${esc(x.endereco || '')}${x.origem && x.origem !== 'PRINCIPAL' ? ` <span class="ivc-org">${esc(x.origem)}</span>` : ''}</td><td>${esc(x.lote || '')}</td><td>${ivdValidade(x.validade)}</td>
       <td class="num">${ivcNum(x.sistema)}</td><td class="num">${ivcNum(x.contado)}</td><td class="num">${ivdSinal(x.dif)}</td><td>${esc(x.conferente_nome || x.conferente)}</td></tr>`).join('')}
     </tbody></table></div>
     ${lista.length > IVD_LINHAS ? `<button type="button" class="ivd-mais" id="ivd-div-mais">${IVD.verDiv ? 'Mostrar menos' : `Mostrar todos (${fmtN(lista.length)})`}</button>` : ''}`);
@@ -5179,9 +5172,9 @@ function ivdProdutos(){
    - pedidos emitidos e carteira a faturar (ainda sem NF) pela emissão;
    - cargas expedidas = pedidos com romaneio, pelo dia do romaneio (valor
      das mercadorias transportadas);
-   - intercompany = pedidos para a própria BRG Suplementos (caixa de
+   - intercompany = pedidos para a própria empresa (caixa de
      seleção para incluir/excluir);
-   - transferências da fábrica = valor das NFs BRG -> GLP;
+   - transferências da fábrica = valor das NFs fábrica -> CD;
    - frete: nenhuma planilha traz o valor do frete -> "não calculável". */
 const FIN = {interno: true, verClientes: false};
 const finR = v => v === null || v === undefined || Number.isNaN(v) ? '—' : 'R$ ' + fmtN(v, 0);
@@ -5223,7 +5216,7 @@ function renderFinanceiro(root){
   root.innerHTML = `
     <div class="section-bar">Financeiro ${livePill()}</div>
     <div class="fin-opcoes">
-      <label><input type="checkbox" id="fin-interno" ${FIN.interno ? 'checked' : ''}> Incluir intercompany (pedidos para a própria BRG Suplementos)</label>
+      <label><input type="checkbox" id="fin-interno" ${FIN.interno ? 'checked' : ''}> Incluir intercompany (pedidos para a própria empresa)</label>
       <span>Valores em R$ dos pedidos (relatório de expedição) e das NFs de transferência da fábrica.</span>
     </div>
     <div class="kpi-strip" id="fin-kpis"></div>
@@ -5252,7 +5245,7 @@ function renderFinanceiro(root){
         <li><b>Faturamento</b>: pedidos com status FATURADO/FATURADO-PARCIAL, pela data da NF; valor = VALOR.PEDIDO do relatório de expedição.</li>
         <li><b>Carteira a faturar</b>: pedidos emitidos no período que ainda não estão faturados.</li>
         <li><b>Cargas expedidas</b>: pedidos com romaneio, pela data do romaneio — é o valor da mercadoria transportada.</li>
-        <li><b>Intercompany</b>: pedidos para a própria BRG Suplementos (transferência entre empresas do grupo); a caixa no topo inclui ou tira esses pedidos de tudo.</li>
+        <li><b>Intercompany</b>: pedidos para a própria empresa (transferência entre empresas do grupo); a caixa no topo inclui ou tira esses pedidos de tudo.</li>
         <li><b>Frete</b>: não calculável — nenhuma planilha enviada traz o valor do frete (CT-e/fatura da transportadora).</li>
         <li><b>Estoque e avarias em R$</b>: não calculáveis — os relatórios de estoque e de avarias não trazem preço.</li>
       </ul></div>
@@ -5265,8 +5258,8 @@ function renderFinanceiro(root){
     kpiCell('Carteira a faturar', finRc(finSoma(abe)), `${fmtN(finSoma(abe, 'pedidos'))} pedidos ainda sem NF · de ${finRc(finSoma(ped))} emitidos no período`),
     kpiCell('Cargas expedidas', finRc(finSoma(exp)), `${fmtN(finSoma(exp, 'pedidos'))} pedidos com romaneio (valor da mercadoria)`, 'green'),
     kpiCell('Clientes B2B faturados', fmtN(cli.length), cli.length ? `${fmtN(nA)} na curva A · top 10 = ${fmtPct(top10, 0)} do B2B` : 'nenhum no filtro'),
-    kpiCell('Intercompany (BRG)', finRc(internoV), totalComInterno ? `${fmtPct(internoV / totalComInterno, 0)} do faturado${FIN.interno ? ' (incluído)' : ' — fora desta visão'}` : '', 'maroon'),
-    kpiCell('Transferências da fábrica', transfComValor ? finRc(finSoma(transf)) : '—', transfComValor ? `${fmtN(finSoma(transf, 'nfs'))} NFs BRG → GLP` : 'sem valor de NF de transferência no período', 'green'),
+    kpiCell('Intercompany', finRc(internoV), totalComInterno ? `${fmtPct(internoV / totalComInterno, 0)} do faturado${FIN.interno ? ' (incluído)' : ' — fora desta visão'}` : '', 'maroon'),
+    kpiCell('Transferências da fábrica', transfComValor ? finRc(finSoma(transf)) : '—', transfComValor ? `${fmtN(finSoma(transf, 'nfs'))} NFs fábrica → CD` : 'sem valor de NF de transferência no período', 'green'),
     kpiCell('Frete', '—', 'não calculável: nenhuma planilha traz o valor do frete'),
   ].join('');
 
@@ -5383,1674 +5376,6 @@ function renderCondicoesAmbientais(root){
     ],
     caStatic.detalhe);
 }
-
-/* ============================================================ */
-/* Torre de Controle 3D -- Digital Twin do CD GLP. Motor 3D (canvas 2D
-   com projeção isométrica manual, sem lib gráfica) + docas/frota
-   simuladas a partir da proporção real de movimentação do dia (ver
-   server/kpis/digitalTwin.ts). DATA/CUBE são os mesmos já carregados
-   pelo bootstrap(); GRADES/MKT/MKTP/RUA vêm de uma rota própria (mais
-   pesados -- só buscados quando esta aba é aberta). Estilo isolado sob
-   #tw3d-root pra não vazar pras outras abas. */
-const TW3D_CSS = `
-  #tw3d-root{
-    --bg:#020409;
-    --bg2:#050b15;
-    --glass:rgba(12,26,48,.46);
-    --glass-strong:rgba(6,14,28,.82);
-    --line:rgba(60,170,255,.16);
-    --line-b:rgba(60,170,255,.5);
-    --blue:#1fb6ff;
-    --blue2:#2f6bff;
-    --green:#22f59a;
-    --yellow:#ffd23f;
-    --orange:#ff8a1f;
-    --red:#ff2e45;
-    --text:#e6f2ff;
-    --muted:#7d95b4;
-    --dim:#4a5f7c;
-    --mono:'SFMono-Regular',Consolas,'Liberation Mono','Courier New',monospace;
-    --sans:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
-  }
-  #tw3d-root *{box-sizing:border-box;}
-  #tw3d-root{margin:0;}
-  #tw3d-root{
-    background:
-      radial-gradient(ellipse 1100px 700px at 50% -8%, rgba(31,182,255,.13), transparent 60%),
-      radial-gradient(ellipse 900px 600px at 105% 100%, rgba(255,46,69,.07), transparent 60%),
-      radial-gradient(ellipse 800px 600px at -5% 90%, rgba(34,245,154,.05), transparent 60%),
-      var(--bg);
-    color:var(--text);font-family:var(--sans);font-size:13px;overflow-x:hidden;position:relative;border-radius:10px;
-  }
-  #tw3d-root::before{ /* grade de fundo + scanlines */
-    content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
-    background:
-      repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px),
-      linear-gradient(rgba(60,170,255,.035) 1px, transparent 1px) 0 0/48px 48px,
-      linear-gradient(90deg, rgba(60,170,255,.035) 1px, transparent 1px) 0 0/48px 48px;
-    mask-image:radial-gradient(ellipse at 50% 30%, #000 30%, transparent 85%);
-    -webkit-mask-image:radial-gradient(ellipse at 50% 30%, #000 30%, transparent 85%);
-  }
-  #tw3d-root .mono{font-family:var(--mono);}
-  #tw3d-root button{font-family:inherit;}
-
-  /* ---------- shell ---------- */
-  #tw3d-root .app{position:relative;z-index:1;display:grid;grid-template-columns:64px 1fr;min-height:100vh;}
-  #tw3d-root .rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;
-    background:rgba(4,10,20,.72);border-right:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:5;}
-  #tw3d-root .logo{width:36px;height:36px;border-radius:10px;margin-bottom:10px;position:relative;display:grid;place-items:center;
-    background:conic-gradient(from 200deg,var(--blue),var(--blue2),var(--red),var(--blue));}
-  #tw3d-root .logo::before{content:'';position:absolute;inset:2px;border-radius:8px;background:#050b15;}
-  #tw3d-root .logo b{position:relative;font:800 13px var(--mono);color:var(--blue);letter-spacing:-1px;}
-  #tw3d-root .rail button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(10,22,40,.6);color:var(--muted);
-    font-size:17px;cursor:pointer;position:relative;flex:none;transition:all .2s;}
-  #tw3d-root .rail button:hover{color:var(--text);border-color:var(--line-b);}
-  #tw3d-root .rail button.on{color:var(--blue);border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,182,255,.12),0 0 18px rgba(31,182,255,.35);}
-  #tw3d-root .rail button.on::after{content:'';position:absolute;left:-11px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--blue);box-shadow:0 0 10px var(--blue);}
-  #tw3d-root .rail .tip{position:absolute;left:54px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 10px var(--mono);letter-spacing:1.5px;text-transform:uppercase;
-    background:var(--glass-strong);border:1px solid var(--line-b);padding:5px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s;color:var(--text);}
-  #tw3d-root .rail button:hover .tip{opacity:1;}
-  #tw3d-root .rail .sp{flex:1;}
-
-  #tw3d-root .main{padding:12px 14px 10px;min-width:0;display:flex;flex-direction:column;gap:12px;}
-
-  /* ---------- header ---------- */
-  #tw3d-root .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
-  #tw3d-root .brand .co{font:600 10px var(--mono);letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
-  #tw3d-root .brand h1{margin:2px 0 0;font-size:20px;font-weight:300;letter-spacing:6px;text-transform:uppercase;}
-  #tw3d-root .brand h1 b{font-weight:800;color:var(--blue);text-shadow:0 0 18px rgba(31,182,255,.6);}
-  #tw3d-root .pills{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;align-items:center;}
-  #tw3d-root .pill{font:600 10px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid var(--line);
-    background:rgba(8,18,34,.6);color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap;}
-  #tw3d-root .pill b{color:var(--text);font-weight:700;}
-  #tw3d-root .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:tw3d-pulse 1.6s infinite;}
-  @keyframes tw3d-pulse{50%{opacity:.35;}}
-  #tw3d-root .clock{font:700 22px var(--mono);letter-spacing:2px;color:var(--text);text-shadow:0 0 14px rgba(31,182,255,.5);}
-  #tw3d-root .speed{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;}
-  #tw3d-root .speed button{background:transparent;border:0;color:var(--muted);font:700 10px var(--mono);padding:6px 9px;cursor:pointer;}
-  #tw3d-root .speed button.on{background:rgba(31,182,255,.18);color:var(--blue);}
-
-  /* ---------- glass panels ---------- */
-  #tw3d-root .panel{position:relative;border-radius:14px;border:1px solid var(--line);min-width:0;
-    background:linear-gradient(160deg, rgba(22,44,78,.42), rgba(5,11,22,.6));
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 50px -24px rgba(0,0,0,.9);padding:12px;transition:border-color .3s, box-shadow .3s;}
-  #tw3d-root .panel::before, #tw3d-root .panel::after{content:'';position:absolute;width:14px;height:14px;border:1.5px solid var(--blue);opacity:.7;pointer-events:none;}
-  #tw3d-root .panel::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:14px 0 0 0;}
-  #tw3d-root .panel::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-radius:0 0 14px 0;}
-  #tw3d-root .panel.focus{border-color:var(--blue);box-shadow:0 0 0 1px rgba(31,182,255,.35),0 0 40px rgba(31,182,255,.18),0 24px 50px -24px rgba(0,0,0,.9);}
-  #tw3d-root .ph{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
-  #tw3d-root .ph h2{margin:0;font:700 11px var(--mono);letter-spacing:2.5px;text-transform:uppercase;}
-  #tw3d-root .ph .tag{font:600 9px var(--mono);letter-spacing:1px;color:var(--muted);border:1px solid var(--line);padding:2px 6px;border-radius:4px;}
-  #tw3d-root .ph .r{margin-left:auto;display:flex;gap:6px;align-items:center;font:600 9px var(--mono);color:var(--muted);letter-spacing:1px;}
-  #tw3d-root .lbl{font:600 9px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);}
-  #tw3d-root .ok{color:var(--green);} #tw3d-root .warn{color:var(--yellow);} #tw3d-root .crit{color:var(--red);} #tw3d-root .alert{color:var(--orange);} #tw3d-root .info{color:var(--blue);}
-
-  /* ---------- tower strip ---------- */
-  #tw3d-root .tower{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
-  #tw3d-root .tile{display:flex;align-items:center;gap:12px;padding:10px 12px;}
-  #tw3d-root .tile .v{font:700 26px var(--mono);line-height:1;}
-  #tw3d-root .tile .s{font:600 10px var(--mono);color:var(--muted);margin-top:4px;}
-  #tw3d-root .tile .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none;
-    border:1px solid var(--line);background:rgba(31,182,255,.06);}
-  #tw3d-root .ring{flex:none;}
-  #tw3d-root .ring circle{fill:none;stroke-width:5;}
-  #tw3d-root .ring .bg{stroke:rgba(255,255,255,.07);}
-  #tw3d-root .ring .fg{stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dasharray .6s;}
-  #tw3d-root .segs{display:flex;gap:2px;margin-top:6px;}
-  #tw3d-root .segs i{flex:1;height:6px;border-radius:2px;background:rgba(255,255,255,.08);}
-
-  /* ---------- grids ---------- */
-  #tw3d-root .gtop{display:grid;grid-template-columns:320px minmax(0,1fr) 350px;gap:12px;height:640px;}
-  #tw3d-root .gtop > .panel{height:100%;display:flex;flex-direction:column;overflow:hidden;}
-  #tw3d-root .gbot{display:grid;grid-template-columns:1.15fr 1.15fr 1fr;gap:12px;}
-  #tw3d-root .scroll{overflow-y:auto;min-height:0;flex:1;padding-right:4px;margin-right:-4px;}
-  #tw3d-root .scroll::-webkit-scrollbar{width:4px;} #tw3d-root .scroll::-webkit-scrollbar-thumb{background:var(--line-b);border-radius:4px;}
-
-  /* ---------- docks ---------- */
-  #tw3d-root .dock{border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:9px;padding:7px 9px;margin-bottom:6px;cursor:pointer;
-    background:rgba(6,14,28,.5);transition:background .2s,border-color .2s;}
-  #tw3d-root .dock:hover, #tw3d-root .dock.sel{background:rgba(31,182,255,.08);border-color:var(--line-b);}
-  #tw3d-root .dock.st-ok{border-left-color:var(--green);} #tw3d-root .dock.st-warn{border-left-color:var(--yellow);} #tw3d-root .dock.st-crit{border-left-color:var(--red);box-shadow:inset 3px 0 12px -6px var(--red);}
-  #tw3d-root .dock .h{display:flex;align-items:center;gap:6px;}
-  #tw3d-root .dock .id{font:800 12px var(--mono);}
-  #tw3d-root .dock .ty{font:700 8px var(--mono);letter-spacing:1px;padding:2px 5px;border-radius:3px;background:rgba(31,182,255,.12);color:var(--blue);}
-  #tw3d-root .dock .ty.exp{background:rgba(255,138,31,.12);color:var(--orange);}
-  #tw3d-root .chip{margin-left:auto;font:700 8.5px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:999px;border:1px solid currentColor;}
-  #tw3d-root .dock .c{font-size:12px;margin:4px 0 3px;display:flex;justify-content:space-between;gap:6px;}
-  #tw3d-root .dock .c span:last-child{font:600 10px var(--mono);color:var(--muted);}
-  #tw3d-root .dock .m{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font:600 10px var(--mono);color:var(--muted);}
-  #tw3d-root .dock .m b{display:block;color:var(--text);font-size:11px;}
-  #tw3d-root .bar{height:4px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:5px;}
-  #tw3d-root .bar i{display:block;height:100%;border-radius:3px;transition:width .5s;}
-  #tw3d-root .dock.free{opacity:.55;}
-  #tw3d-root .yard{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px;}
-  #tw3d-root .yard span{font:700 9px var(--mono);padding:3px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);}
-  #tw3d-root .yard span.rec{color:var(--blue);border-color:rgba(31,182,255,.35);} #tw3d-root .yard span.exp{color:var(--orange);border-color:rgba(255,138,31,.35);}
-  #tw3d-root .yard span.late{color:var(--red);border-color:rgba(255,46,69,.5);}
-
-  /* ---------- twin ---------- */
-  #tw3d-root .twin{padding:0 !important;}
-  #tw3d-root .twin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;border-radius:14px;}
-  #tw3d-root .twin canvas:active{cursor:grabbing;}
-  #tw3d-root .ov{position:absolute;z-index:2;}
-  #tw3d-root .ov-tl{top:12px;left:14px;pointer-events:none;}
-  #tw3d-root .ov-tl h2{margin:0;font:700 12px var(--mono);letter-spacing:3px;}
-  #tw3d-root .ov-tl .s{font:600 9px var(--mono);letter-spacing:1.5px;color:var(--muted);margin-top:3px;}
-  #tw3d-root .ov-tr{top:10px;right:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
-  #tw3d-root .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--glass-strong);}
-  #tw3d-root .seg button{background:transparent;border:0;border-right:1px solid var(--line);color:var(--muted);font:700 9px var(--mono);letter-spacing:1px;padding:6px 8px;cursor:pointer;text-transform:uppercase;}
-  #tw3d-root .seg button:last-child{border-right:0;}
-  #tw3d-root .seg button.on{color:var(--blue);background:rgba(31,182,255,.14);text-shadow:0 0 8px rgba(31,182,255,.6);}
-  #tw3d-root .ov-br{bottom:10px;right:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
-  #tw3d-root .legend{display:flex;gap:10px;font:600 9px var(--mono);color:var(--muted);background:var(--glass-strong);border:1px solid var(--line);border-radius:8px;padding:6px 9px;}
-  #tw3d-root .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px;}
-  #tw3d-root .ov-bl{bottom:10px;left:10px;width:270px;max-width:calc(100% - 20px);}
-  #tw3d-root .detail{background:var(--glass-strong);border:1px solid var(--line-b);border-radius:10px;padding:10px 11px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    box-shadow:0 0 30px rgba(31,182,255,.12);display:none;}
-  #tw3d-root .detail.show{display:block;animation:tw3d-holo .35s ease-out;}
-  @keyframes tw3d-holo{from{opacity:0;transform:translateY(8px) scale(.98);filter:blur(3px);}}
-  #tw3d-root .detail h3{margin:0 0 6px;font:800 12px var(--mono);letter-spacing:1px;display:flex;align-items:center;gap:6px;}
-  #tw3d-root .detail h3 .x{margin-left:auto;cursor:pointer;color:var(--muted);font-size:14px;}
-  #tw3d-root .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font:600 10.5px var(--mono);}
-  #tw3d-root .kv span:nth-child(odd){color:var(--muted);}
-  #tw3d-root .kv span:nth-child(even){text-align:right;}
-  #tw3d-root .hint{font:600 9px var(--mono);color:var(--dim);letter-spacing:1px;}
-  #tw3d-root .tooltip{position:absolute;z-index:3;pointer-events:none;background:var(--glass-strong);border:1px solid var(--line-b);border-radius:6px;padding:4px 7px;
-    font:700 10px var(--mono);white-space:nowrap;display:none;transform:translate(12px,12px);}
-
-  /* ---------- IA ---------- */
-  #tw3d-root .core{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
-  #tw3d-root .orb{width:46px;height:46px;border-radius:50%;flex:none;position:relative;
-    background:radial-gradient(circle at 40% 35%, #bff0ff, var(--blue) 35%, var(--blue2) 65%, transparent 70%);
-    box-shadow:0 0 24px rgba(31,182,255,.7),0 0 60px rgba(47,107,255,.35);animation:tw3d-orb 3s ease-in-out infinite;}
-  #tw3d-root .orb::before, #tw3d-root .orb::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(31,182,255,.5);border-top-color:transparent;border-bottom-color:transparent;animation:tw3d-spin 4s linear infinite;}
-  #tw3d-root .orb::after{inset:-11px;border-color:rgba(255,46,69,.35);border-left-color:transparent;border-right-color:transparent;animation-duration:7s;animation-direction:reverse;}
-  @keyframes tw3d-spin{to{transform:rotate(360deg);}}
-  @keyframes tw3d-orb{50%{transform:scale(.93);box-shadow:0 0 14px rgba(31,182,255,.5),0 0 40px rgba(47,107,255,.25);}}
-  #tw3d-root .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px;}
-  #tw3d-root .cats div{border:1px solid var(--line);border-radius:7px;padding:5px 6px;font:600 8.5px var(--mono);color:var(--muted);letter-spacing:.5px;text-transform:uppercase;}
-  #tw3d-root .cats b{display:block;font-size:15px;color:var(--text);}
-  #tw3d-root .ins{border:1px solid var(--line);border-radius:10px;padding:8px 9px;margin-bottom:7px;background:rgba(6,14,28,.55);position:relative;overflow:hidden;}
-  #tw3d-root .ins.new{animation:tw3d-holo .4s ease-out;}
-  #tw3d-root .ins::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--blue));box-shadow:0 0 10px var(--c,var(--blue));}
-  #tw3d-root .ins .h{display:flex;gap:6px;align-items:center;font:700 8.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--c);}
-  #tw3d-root .ins .h .cf{margin-left:auto;color:var(--muted);}
-  #tw3d-root .ins .t{font-size:12px;font-weight:600;margin:4px 0 2px;}
-  #tw3d-root .ins .d{font-size:11px;color:var(--muted);line-height:1.35;}
-  #tw3d-root .ins .a{display:flex;align-items:center;gap:8px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:11px;}
-  #tw3d-root .ins .a span{flex:1;} #tw3d-root .ins .a span::before{content:'➜ ';color:var(--blue);}
-  #tw3d-root .ins button{background:rgba(31,182,255,.12);border:1px solid var(--line-b);color:var(--blue);font:700 9px var(--mono);letter-spacing:1px;padding:4px 8px;border-radius:6px;cursor:pointer;white-space:nowrap;}
-  #tw3d-root .ins button:hover{background:rgba(31,182,255,.25);}
-  #tw3d-root .ins button.done{color:var(--green);border-color:rgba(34,245,154,.5);background:rgba(34,245,154,.08);cursor:default;}
-
-  /* ---------- productivity ---------- */
-  #tw3d-root .kpis3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
-  #tw3d-root .kpis3 > div{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:rgba(6,14,28,.45);}
-  #tw3d-root .kpis3 .v{font:700 20px var(--mono);}
-  #tw3d-root .kpis3 .s{font:600 9.5px var(--mono);color:var(--muted);}
-  #tw3d-root .hours{display:flex;align-items:flex-end;gap:3px;height:74px;margin:6px 0 2px;position:relative;}
-  #tw3d-root .hours > div{flex:1;border-radius:3px 3px 0 0;position:relative;min-height:2px;transition:height .5s;}
-  #tw3d-root .hours .meta{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,210,63,.6);pointer-events:none;}
-  #tw3d-root .hlab{display:flex;gap:3px;font:600 8px var(--mono);color:var(--dim);}
-  #tw3d-root .hlab span{flex:1;text-align:center;}
-  #tw3d-root .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
-  #tw3d-root .rank{position:relative;}
-  #tw3d-root .rrow{position:absolute;left:0;right:0;height:24px;display:grid;grid-template-columns:16px 1fr auto;gap:6px;align-items:center;transition:transform .7s cubic-bezier(.2,.8,.2,1);font-size:11px;}
-  #tw3d-root .rrow .p{font:800 10px var(--mono);color:var(--muted);}
-  #tw3d-root .rrow .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  #tw3d-root .rrow .n small{color:var(--dim);font:600 9px var(--mono);margin-left:3px;}
-  #tw3d-root .rrow .v{font:700 10.5px var(--mono);}
-  #tw3d-root .rrow .b{grid-column:2 / 4;height:3px;border-radius:2px;background:rgba(255,255,255,.06);margin-top:-6px;overflow:hidden;}
-  #tw3d-root .rrow .b i{display:block;height:100%;transition:width .6s;}
-  #tw3d-root .rrow.first .p{color:var(--yellow);text-shadow:0 0 8px var(--yellow);}
-  #tw3d-root .shifts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;}
-  #tw3d-root .shifts > div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:600 9.5px var(--mono);color:var(--muted);}
-  #tw3d-root .shifts b{display:block;color:var(--text);font-size:13px;margin:2px 0;}
-  #tw3d-root .shifts .cur{border-color:var(--line-b);box-shadow:inset 0 0 18px rgba(31,182,255,.08);}
-  #tw3d-root .os{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;}
-  #tw3d-root .os > div{text-align:center;border:1px solid var(--line);border-radius:8px;padding:5px;font:600 8.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
-  #tw3d-root .os b{display:block;font-size:14px;color:var(--text);}
-
-  /* ---------- stock ---------- */
-  #tw3d-root .heat{display:grid;grid-template-columns:18px repeat(10,1fr);gap:2px;}
-  #tw3d-root .heat .rl{font:800 9px var(--mono);color:var(--muted);display:grid;place-items:center;}
-  #tw3d-root .heat .cl{font:600 8px var(--mono);color:var(--dim);text-align:center;}
-  #tw3d-root .cell{height:17px;border-radius:3px;cursor:pointer;position:relative;transition:background .5s,transform .15s;}
-  #tw3d-root .cell:hover{transform:scale(1.25);z-index:2;outline:1px solid #fff;}
-  #tw3d-root .cell.rup{outline:1.5px solid var(--red);animation:tw3d-blink 1s infinite;}
-  #tw3d-root .cell.exc{outline:1.5px solid var(--orange);}
-  #tw3d-root .cell.cri::after{content:'';position:absolute;right:2px;top:2px;width:4px;height:4px;border-radius:50%;background:var(--red);box-shadow:0 0 4px var(--red);}
-  #tw3d-root .cell.sel{outline:2px solid #fff;box-shadow:0 0 10px #fff;}
-  @keyframes tw3d-blink{50%{outline-color:transparent;}}
-  #tw3d-root .ruas{display:grid;gap:3px;}
-  #tw3d-root .rua{display:grid;grid-template-columns:44px 1fr 74px;gap:6px;align-items:center;font:600 10px var(--mono);}
-  #tw3d-root .rua .bar{margin:0;height:6px;}
-  #tw3d-root .rua span:last-child{text-align:right;color:var(--muted);}
-  #tw3d-root .alerts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;}
-  #tw3d-root .alerts > div{border:1px solid var(--line);border-radius:8px;padding:6px 7px;min-width:0;}
-  #tw3d-root .alerts .hd{display:flex;justify-content:space-between;align-items:baseline;font:700 9px var(--mono);letter-spacing:1px;text-transform:uppercase;}
-  #tw3d-root .alerts .hd b{font-size:16px;}
-  #tw3d-root .alerts ul{list-style:none;margin:4px 0 0;padding:0;font-size:10px;color:var(--muted);}
-  #tw3d-root .alerts li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 0;cursor:pointer;}
-  #tw3d-root .alerts li:hover{color:var(--text);}
-  #tw3d-root .alerts li b{font:700 9.5px var(--mono);color:var(--text);margin-right:4px;}
-  #tw3d-root .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;}
-  #tw3d-root .areas > div{border:1px solid var(--line);border-radius:8px;padding:5px 7px;font:600 8.5px var(--mono);color:var(--muted);text-transform:uppercase;}
-  #tw3d-root .areas b{display:block;font-size:13px;}
-  #tw3d-root .abc{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:4px;}
-
-  /* ---------- forecast ---------- */
-  #tw3d-root .fc{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  #tw3d-root .fc > div{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:rgba(6,14,28,.45);}
-  #tw3d-root .fc .v{font:700 19px var(--mono);}
-  #tw3d-root .fc .s{font:600 9.5px var(--mono);color:var(--muted);}
-  #tw3d-root #fchart{width:100%;height:150px;display:block;margin:8px 0 2px;}
-  #tw3d-root .fleg{display:flex;gap:12px;font:600 9px var(--mono);color:var(--muted);flex-wrap:wrap;}
-  #tw3d-root .fleg i{display:inline-block;width:14px;height:0;border-top:2px solid;margin-right:4px;vertical-align:2px;}
-  #tw3d-root .vol{display:flex;gap:6px;margin-top:8px;}
-  #tw3d-root .vol > div{flex:1;text-align:center;font:600 9px var(--mono);color:var(--muted);}
-  #tw3d-root .vol .vb{height:46px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:3px;}
-  #tw3d-root .vol .vb i{width:60%;border-radius:3px 3px 0 0;background:linear-gradient(to top, rgba(47,107,255,.25), rgba(31,182,255,.8));border:1px dashed rgba(31,182,255,.7);border-bottom:0;}
-  #tw3d-root .vol b{display:block;color:var(--text);font-size:11px;}
-
-  /* ---------- ticker ---------- */
-  #tw3d-root .ticker{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:rgba(4,10,20,.7);overflow:hidden;white-space:nowrap;}
-  #tw3d-root .ticker .lbl{flex:none;color:var(--blue);}
-  #tw3d-root .ticker .ev{font:600 10.5px var(--mono);color:var(--muted);display:flex;gap:22px;overflow:hidden;}
-  #tw3d-root .ticker .ev span{flex:none;}
-  #tw3d-root .ticker .ev span:first-child{color:var(--text);}
-  #tw3d-root .ticker .ev b{color:var(--blue);margin-right:5px;}
-
-  #tw3d-root .boot{position:absolute;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .6s, visibility .6s;}
-  #tw3d-root .boot.off{opacity:0;visibility:hidden;}
-  #tw3d-root .boot div{font:700 11px var(--mono);letter-spacing:5px;color:var(--blue);text-shadow:0 0 12px var(--blue);text-align:center;}
-  #tw3d-root .boot i{display:block;height:2px;width:220px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--blue),transparent);animation:tw3d-scan 1s linear infinite;}
-  @keyframes tw3d-scan{from{transform:scaleX(.1);}to{transform:scaleX(1);opacity:0;}}
-
-  /* ---------- responsive ---------- */
-  @media (max-width:1500px){
-    #tw3d-root .gtop{grid-template-columns:290px minmax(0,1fr) 320px;}
-    #tw3d-root .tower{grid-template-columns:repeat(3,1fr);}
-  }
-  @media (max-width:1180px){
-    #tw3d-root .gtop{grid-template-columns:1fr 1fr;height:auto;}
-    #tw3d-root .gtop > .twin{grid-column:1 / -1;order:-1;height:560px;}
-    #tw3d-root .gtop > .panel:not(.twin){height:520px;}
-    #tw3d-root .gbot{grid-template-columns:1fr 1fr;}
-    #tw3d-root .gbot > .panel:last-child{grid-column:1 / -1;}
-  }
-  @media (max-width:760px){
-    #tw3d-root .app{grid-template-columns:1fr;}
-    #tw3d-root .rail{position:sticky;height:auto;flex-direction:row;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);}
-    #tw3d-root .logo{margin:0 6px 0 0;}
-    #tw3d-root .rail .tip, #tw3d-root .rail .sp{display:none;}
-    #tw3d-root .rail button.on::after{left:10px;right:10px;top:auto;bottom:-9px;width:auto;height:3px;}
-    #tw3d-root .main{padding:10px 16px;}
-    #tw3d-root .tower{grid-template-columns:1fr 1fr;}
-    #tw3d-root .tile .v{font-size:21px;}
-    #tw3d-root .gtop, #tw3d-root .gbot{grid-template-columns:1fr;}
-    #tw3d-root .gtop > .twin{height:440px;}
-    #tw3d-root .gtop > .panel:not(.twin){height:460px;}
-    #tw3d-root .gbot > .panel:last-child{grid-column:auto;}
-    #tw3d-root .ov-tr{left:10px;align-items:stretch;}
-    #tw3d-root .ov-tl{display:none;}
-    #tw3d-root .seg{overflow-x:auto;}
-    #tw3d-root .ov-br .legend{display:none;}
-    #tw3d-root .alerts, #tw3d-root .areas{grid-template-columns:1fr 1fr;}
-    #tw3d-root .two{grid-template-columns:1fr;}
-    #tw3d-root .pills{margin-left:0;}
-  }
-
-  /* integral: células do heatmap com rótulo de corredor */
-  #tw3d-root .heat{grid-template-columns:30px repeat(10,1fr);}
-  #tw3d-root .cell-t{height:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 8.5px var(--mono);color:#e6f2ff;line-height:1.1;}
-  #tw3d-root .cell-t b{font-size:11px;}
-  #tw3d-root .ruas{gap:2px;}
-  #tw3d-root .rua{grid-template-columns:44px 1fr 118px;}
-  #tw3d-root #p-estoque .ph h2{white-space:nowrap;}
-  #tw3d-root .alerts li b{margin-right:5px;}
-  #tw3d-root .ph .tag{white-space:nowrap;}
-  #tw3d-root #p-ia .ph h2, #tw3d-root #p-docas .ph h2{white-space:nowrap;}
-  #tw3d-root .detail .kv span:nth-child(even){font-size:10px;}
-
-  /* ---------- navegação por partes (A · Controle Geral / B · Ritmo Operacional) ---------- */
-  #tw3d-root [hidden]{display:none !important;}
-  #tw3d-root .rail{overflow-y:auto;scrollbar-width:none;}
-  #tw3d-root .rail::-webkit-scrollbar{display:none;}
-  #tw3d-root #railNav{display:flex;flex-direction:column;align-items:center;gap:5px;}
-  /* barra lateral larga: código + nome da parte */
-  @media (min-width:761px){
-    #tw3d-root .app{grid-template-columns:204px 1fr;}
-    #tw3d-root .rail{align-items:stretch;padding:14px 10px;}
-    #tw3d-root .rail .logo{align-self:center;}
-  }
-  #tw3d-root #railNav{align-items:stretch;width:100%;}
-  #tw3d-root .rail .rg{font:800 8.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);padding:9px 2px 3px;margin-top:6px;white-space:nowrap;}
-  #tw3d-root .rail button.code{width:100%;height:auto;min-height:29px;border-radius:8px;display:flex;align-items:center;gap:8px;padding:5px 9px;text-align:left;font:600 11px var(--sans);color:var(--muted);}
-  #tw3d-root .rail button.code b{font:800 10px var(--mono);min-width:27px;color:var(--blue);letter-spacing:.5px;}
-  #tw3d-root .rail button.code span{line-height:1.2;overflow-wrap:anywhere;}
-  #tw3d-root .rail button.code.home b{font-size:14px;}
-  #tw3d-root .rail button.code.todo{opacity:.45;}
-  #tw3d-root .rail button.code.on{color:var(--text);}
-  #tw3d-root .rail button.code.on::after{left:-10px;top:6px;bottom:6px;}
-  @media (max-width:760px){
-    #tw3d-root .rail{min-width:0;max-width:100vw;overflow-x:auto;}
-    #tw3d-root #railNav{flex-direction:row;flex:none;width:auto;align-items:center;}
-    #tw3d-root .rail button.code{width:auto;white-space:nowrap;}
-    #tw3d-root .rail .rg{border-top:0;border-left:1px solid var(--line);margin:0 0 0 4px;padding:0 6px;}
-    #tw3d-root .ph{flex-wrap:wrap;}
-    #tw3d-root .ph .r{margin-left:0;}
-  }
-
-  /* ---------- visões das partes ---------- */
-  #tw3d-root #v-left, #tw3d-root #v-right{height:100%;display:flex;flex-direction:column;overflow:hidden;}
-  #tw3d-root .vbot{grid-template-columns:1.55fr 1fr 1.15fr;}
-  @media (max-width:1180px){#tw3d-root .vbot{grid-template-columns:1fr 1fr;} #tw3d-root .vbot > .panel:first-child{grid-column:1 / -1;}}
-  @media (max-width:760px){#tw3d-root .vbot{grid-template-columns:1fr;} #tw3d-root .vbot > .panel:first-child{grid-column:auto;}}
-  #tw3d-root .pcode{font:800 10px var(--mono);color:var(--bg);background:var(--blue);border-radius:4px;padding:2px 6px;letter-spacing:1px;box-shadow:0 0 10px rgba(31,182,255,.5);}
-  #tw3d-root .chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;align-items:center;}
-  #tw3d-root .chips .lbl{margin-right:2px;}
-  #tw3d-root .chips button{background:rgba(8,18,34,.6);border:1px solid var(--line);color:var(--muted);font:700 9px var(--mono);letter-spacing:.5px;padding:4px 8px;border-radius:999px;cursor:pointer;}
-  #tw3d-root .chips button.on{color:var(--blue);border-color:var(--blue);background:rgba(31,182,255,.14);}
-  #tw3d-root .kgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;}
-  #tw3d-root .kgrid > div{border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:rgba(6,14,28,.45);}
-  #tw3d-root .kgrid .v{font:700 17px var(--mono);}
-  #tw3d-root .kgrid .s{font:600 9px var(--mono);color:var(--muted);}
-  #tw3d-root .note{font:600 9.5px var(--mono);color:var(--muted);border-left:2px solid var(--yellow);padding:4px 7px;margin:6px 0;background:rgba(255,210,63,.05);border-radius:0 6px 6px 0;}
-  #tw3d-root .read{border:1px solid var(--line);border-left:3px solid var(--c,var(--blue));border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:11px;background:rgba(6,14,28,.5);}
-  #tw3d-root .read b{color:var(--c,var(--blue));}
-  #tw3d-root .hb{display:grid;grid-template-columns:92px 1fr 92px;gap:6px;align-items:center;font:600 10px var(--mono);margin-bottom:4px;}
-  #tw3d-root .hb span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  #tw3d-root .hb span:last-child{text-align:right;}
-  #tw3d-root .hb .bar{margin:0;height:7px;}
-  #tw3d-root .vt{width:100%;border-collapse:collapse;font-size:10.5px;}
-  #tw3d-root .vt th{font:700 8.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px;border-bottom:1px solid var(--line);}
-  #tw3d-root .vt td{padding:4px;border-bottom:1px solid rgba(60,170,255,.07);}
-  #tw3d-root .vt td.n, #tw3d-root .vt th.n{text-align:right;font-family:var(--mono);}
-  #tw3d-root .vt tr:hover td{background:rgba(31,182,255,.06);}
-  #tw3d-root .vt .pbar{display:block;height:3px;border-radius:2px;background:var(--blue);margin-top:3px;box-shadow:0 0 6px var(--blue);}
-  #tw3d-root .sbars{width:100%;height:auto;display:block;}
-  #tw3d-root .sbars rect.sb{cursor:pointer;transition:opacity .2s;}
-  #tw3d-root .sbars rect.sb:hover{opacity:.75;}
-  #tw3d-root .leg{display:flex;gap:12px;font:600 9px var(--mono);color:var(--muted);flex-wrap:wrap;margin-top:4px;}
-  #tw3d-root .leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px;}
-  #tw3d-root .todo-box{border:1px dashed var(--line-b);border-radius:10px;padding:12px;font-size:12px;color:var(--muted);line-height:1.5;}
-  #tw3d-root .todo-box b{color:var(--text);}
-  #tw3d-root .sel{background:rgba(8,18,34,.8);border:1px solid var(--line-b);color:var(--text);font:600 10px var(--mono);padding:4px 6px;border-radius:6px;max-width:100%;flex:1;min-width:0;}
-  #tw3d-root .hb.wide{grid-template-columns:170px 1fr 92px;}
-  /* B1: painel largo + mapa de ritmo conferente × dia */
-  #tw3d-root .vbot > .panel.span2{grid-column:span 2;}
-  @media (max-width:1180px){#tw3d-root .vbot > .panel.span2{grid-column:1 / -1;}}
-  @media (max-width:760px){#tw3d-root .vbot > .panel.span2{grid-column:auto;}}
-  #tw3d-root .hm{border-collapse:separate;border-spacing:2px;width:100%;}
-  #tw3d-root .hm th{font:600 8.5px var(--mono);color:var(--muted);text-align:left;white-space:nowrap;padding:0 6px 0 0;}
-  #tw3d-root .hm thead th{font-size:8px;color:#4a5f7c;padding:0;overflow:visible;max-width:10px;}
-  #tw3d-root .hm td{height:13px;min-width:9px;border-radius:2px;}
-  #tw3d-root .hm tbody tr{cursor:pointer;}
-  #tw3d-root .hm tbody tr:hover th, #tw3d-root .hm tbody tr.on th{color:var(--text);}
-  #tw3d-root .hm tbody tr.on td{outline:1px solid rgba(230,242,255,.35);}
-  #tw3d-root .chips input[type=date].sel{flex:1 1 110px;color-scheme:dark;}
-  /* B2: velocímetro */
-  #tw3d-root .gauge{text-align:center;margin:0 0 10px;}
-  #tw3d-root .gauge svg{width:100%;max-width:240px;height:auto;display:block;margin:0 auto;}
-  #tw3d-root .gauge .gv{font:700 22px var(--mono);line-height:1.1;}
-  #tw3d-root .gauge .gv small{font:600 10px var(--mono);color:var(--muted);}
-  #tw3d-root .gauge .s{font:600 10px var(--mono);color:var(--muted);margin-top:2px;}
-  #tw3d-root .dock .bar + .bar{margin-top:3px;}
-  /* B3: calendário de recebimento */
-  #tw3d-root .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:6px;}
-  #tw3d-root .cal b{font:700 8px var(--mono);color:var(--muted);text-align:center;text-transform:uppercase;}
-  #tw3d-root .cal span{font:600 9px var(--mono);text-align:center;padding:5px 0;border-radius:4px;border:1px solid var(--line);color:#e6f2ff;cursor:pointer;}
-  #tw3d-root .cal span.z{color:var(--dim);background:repeating-linear-gradient(45deg,transparent 0 3px,rgba(60,170,255,.05) 3px 6px);}
-  #tw3d-root .cal span.now{outline:1px dashed #e6f2ff;}
-  #tw3d-root .cal span:hover{border-color:var(--line-b);}
-  /* zoom do mapa 3D + mapa ampliado */
-  #tw3d-root .twin canvas{touch-action:none;}
-  #tw3d-root .ov-zoom{right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;}
-  #tw3d-root .ov-zoom button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line-b);background:rgba(8,18,34,.82);color:var(--text);font:700 16px var(--mono);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);box-shadow:0 0 10px rgba(31,182,255,.15);}
-  #tw3d-root .ov-zoom button:hover{background:rgba(31,182,255,.18);border-color:var(--blue);box-shadow:0 0 14px rgba(31,182,255,.45);}
-  #tw3d-root .ov-zoom button[data-z="max"]{margin-top:6px;font-size:14px;}
-  #tw3d-root .twin.twin-max{position:fixed !important;inset:10px;z-index:60;height:auto !important;width:auto !important;margin:0;box-shadow:0 0 0 100vmax rgba(3,8,16,.82),0 0 40px rgba(31,182,255,.25);}
-  #tw3d-root .twin.twin-max:fullscreen{inset:0;border-radius:0;box-shadow:none;background:var(--bg,#050b14);}
-  #tw3d-root.has-max{overflow:hidden;}
-  @media (max-width:760px){#tw3d-root .ov-zoom{top:auto;bottom:52px;transform:none;}#tw3d-root .ov-zoom button{width:36px;height:36px;}}
-
-`;
-const TW3D_MARKUP = `
-<div class="boot" id="boot"><div>SINCRONIZANDO DADOS AUDITADOS · CD GLP<i></i></div></div>
-<div class="main">
-  <header class="top">
-    <div class="brand">
-      <div class="co">IntegralMedica · CD GLP · <span id="hdrCap">—</span> posições</div>
-      <h1><b>Orbital</b> Twin</h1>
-    </div>
-    <div class="pills">
-      <span class="pill"><span class="dot"></span><b>Dados auditados</b> · gerado <b id="hdrGen">—</b></span>
-      <span class="pill">Expedição <b id="hdrExp">—</b> · Movimentação <b id="hdrMov">—</b></span>
-      <span class="pill"><b id="shiftLbl">—</b></span>
-      <span class="pill" style="gap:6px;">
-        <label style="color:var(--muted);font:600 9px var(--mono);letter-spacing:1px;">PERÍODO DO REPLAY</label>
-        <input type="date" id="tw-from" class="sel" style="width:118px;">
-        <span style="color:var(--muted);">–</span>
-        <input type="date" id="tw-to" class="sel" style="width:118px;">
-        <button id="tw-apply" title="Aplicar filtro" style="background:rgba(31,182,255,.18);border:1px solid var(--line-b);color:var(--blue);border-radius:6px;padding:3px 10px;font:700 9px var(--mono);letter-spacing:.5px;cursor:pointer;">APLICAR</button>
-        <button id="tw-clear" title="Limpar filtro (volta ao período completo)" style="background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:3px 7px;font:700 9px var(--mono);cursor:pointer;">×</button>
-      </span>
-      <span class="speed" id="speed" title="Replay dia a dia do período">
-        <button data-s="6">▶ 6s/dia</button><button data-s="3" class="on">3s/dia</button><button data-s="1">1s/dia</button><button data-s="0">Total</button>
-      </span>
-      <span class="clock" id="clock">--/--/----</span>
-    </div>
-  </header>
-
-  <section class="panel twin" id="p-twin" style="display:flex;flex-direction:column;overflow:hidden;height:calc(100vh - 220px); min-height:560px;">
-    <canvas id="cv" aria-label="Mapa 3D do CD GLP"></canvas>
-    <div class="ov ov-tl">
-      <h2>ARM3D · CD GLP</h2>
-      <div class="s" id="twinSub">—</div>
-      <div class="s" style="color:var(--dim)" id="twinNote">—</div>
-    </div>
-    <div class="ov ov-tr">
-      <div class="seg" id="modeSeg">
-        <button data-m="ocup" class="on">Ocupação</button><button data-m="giro">Giro</button><button data-m="inv">Inventário</button>
-      </div>
-      <div class="seg" id="layerSeg">
-        <button data-l="fluxo" class="on">Fluxos</button><button data-l="frota" class="on">Frota</button><button data-l="carretas" class="on">Carretas</button><button data-l="calor">Térmico</button><button data-l="rotulos" class="on">Rótulos</button>
-      </div>
-    </div>
-    <div class="ov ov-br">
-      <div class="legend" id="legend"></div>
-      <div class="seg" id="camSeg">
-        <button data-c="geral" class="on">Geral</button><button data-c="docas">Docas</button><button data-c="estoque">Estoque</button><button data-c="topo">Topo</button><button data-c="orbita">Órbita</button>
-      </div>
-    </div>
-    <div class="ov ov-zoom" id="zoomCtl" aria-label="Zoom do mapa">
-      <button data-z="in" title="Aproximar (+)">+</button>
-      <button data-z="out" title="Afastar (−)">−</button>
-      <button data-z="reset" title="Vista geral (0)">⟲</button>
-      <button data-z="max" id="zMax" title="Ampliar o mapa (F)">⛶</button>
-    </div>
-    <div class="ov ov-bl"><div class="detail" id="detail"></div></div>
-    <div class="tooltip" id="tip"></div>
-  </section>
-</div>
-
-`;
-/* ============================================================ */
-/* Planta do Galpão -- planta baixa vista de cima (fundo em cima, docas 88→53
-   embaixo): Lado A | E-COM | Lado B, com túnel, colunas e salas. Vermelho
-   tracejado = projeto de extensão (porta-paletes novos no fundo dos Lados A
-   e B e as 6 linhas novas do E-COM). Os números de hoje do Lado A (brutas,
-   inoperantes, ocupadas por corredor) vêm da capacidade atual -- mesma fonte
-   do Mapa do Galpão da aba Armazenagem; extensão, E-COM e Lado B são do
-   projeto. Cores derivadas do tema (classe .planta). */
-/* Tesseract 3D: visualização 3D da Filial GLP (arquivo único em /paginas/tesseract-3d), mostrada num iframe. */
-/* Marketing App: app do Estoque de Marketing (endereços, entradas, saídas, transferências, contagem, 3D).
-   O saldo vem do último upload "Estoque Marketing" -- subiu planilha nova, o app recarrega sozinho. */
-function renderEstoqueMktApp(root){
-  root.innerHTML = `
-    <div class="section-bar">Marketing App <span class="tag">estoque de marketing</span></div>
-    <iframe title="Marketing App" allow="fullscreen" src="/paginas/estoque-mkt-app"
-      style="display:block;width:100%;height:min(86vh,900px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#f7f7f7"></iframe>`;
-}
-
-/* Contagem guiada por rua: o conferente anda a rua um endereço por vez (ímpar e par) e confirma ou registra divergência.
-   O resultado fica no servidor, compartilhado entre conferentes. */
-function renderContagemGuiada(root){
-  root.innerHTML = `
-    <div class="section-bar">Contagem guiada <span class="tag">por rua</span></div>
-    <iframe title="Contagem guiada" allow="fullscreen" src="/paginas/contagem-guiada"
-      style="display:block;width:100%;height:min(86vh,900px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#f7f7f7"></iframe>`;
-}
-
-function renderTesseract3D(root){
-  root.innerHTML = `
-    <div class="section-bar">Tesseract 3D <span class="tag">Filial GLP</span></div>
-    <iframe title="Tesseract 3D" allow="fullscreen" src="/paginas/tesseract-3d"
-      style="display:block;width:100%;height:min(82vh,820px);min-height:520px;border:1px solid var(--line);border-radius:12px;background:#04060a"></iframe>`;
-}
-
-function renderPlantaGalpao(root){
-  root.innerHTML = `
-    <div class="section-bar">Planta do Galpão <span class="tag">hoje + projeto de extensão</span></div>
-    <div class="chart-card planta" id="pl-card">
-      <div class="pl-modo" role="tablist" aria-label="Tipo de vista">
-        <button type="button" class="on" data-modo="2d" role="tab" aria-selected="true">Planta 2D</button>
-        <button type="button" data-modo="3d" role="tab" aria-selected="false">Simulação 3D</button>
-      </div>
-      <div class="pl-3d" id="pl-3d"></div>
-      <div class="status" id="pl-status" hidden></div>
-      <div class="pl-svg"><svg role="img" aria-label="Planta do galpão com Lado A, E-COM e Lado B"></svg></div>
-      <div class="pl-legenda">
-        <span><i class="pl-sw" style="background:var(--pl-rack)"></i>porta-palete atual</span>
-        <span><i class="pl-sw" style="background:var(--pl-ext-soft);border:1.5px dashed var(--pl-ext)"></i>porta-palete novo (projeto)</span>
-        <span><i class="pl-sw" style="background:var(--pl-col)"></i>coluna</span>
-        <span><b>P</b> / <b>I</b> = lado par / ímpar</span>
-        <span><b>%</b> = ocupação do corredor hoje (mais escuro, mais cheio)</span>
-      </div>
-    </div>`;
-  const svg = root.querySelector('.pl-svg svg');
-  const status = root.querySelector('#pl-status');
-  // Planta 2D / Simulação 3D: o 3D só é criado quando alguém abre (WebGL pesa). Ao vivo é a página
-  // /paginas/galpao-3d; no HTML exportado, o mesmo arquivo vai embutido (srcdoc). Os campos
-  // "Ocupadas hoje" do 3D (Lado A e B) são editáveis e ficam guardados no navegador.
-  const card = root.querySelector('#pl-card'), host3d = root.querySelector('#pl-3d');
-  card.querySelectorAll('.pl-modo button').forEach(b => b.addEventListener('click', () => {
-    const m3 = b.dataset.modo === '3d';
-    card.classList.toggle('modo-3d', m3);
-    card.querySelectorAll('.pl-modo button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
-    if (m3 && !host3d.firstChild){
-      const f = document.createElement('iframe');
-      f.title = 'Simulação 3D do galpão'; f.setAttribute('allow', 'fullscreen');
-      if (window.__EXPORT__ && window.__EXPORT_DATA__ && window.__EXPORT_DATA__.GALPAO_3D) f.srcdoc = window.__EXPORT_DATA__.GALPAO_3D;
-      else f.src = '/paginas/galpao-3d';
-      host3d.appendChild(f);
-    }
-  }));
-  const carregar = window.__EXPORT__
-    ? Promise.resolve((window.__EXPORT_DATA__ && window.__EXPORT_DATA__.MAPA_CORREDORES) || [])
-    : fetch('/api/dashboard/mapa-armazenagem/corredores', {credentials:'include'})
-        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(j => j.corredores || []);
-  carregar
-    .then(corredores => desenharPlanta(svg, corredores))
-    .catch(e => {
-      status.textContent = 'Falha ao carregar a ocupação dos corredores (' + e.message + '): planta com os números do projeto.';
-      status.hidden = false;
-      desenharPlanta(svg, []);
-    });
-}
-
-function desenharPlanta(svg, corredores){
-  const NS = 'http://www.w3.org/2000/svg';
-  // cores do tema (ver .planta no CSS) -- em style, não atributo, pra trocar junto com o tema
-  const T = {rack:'var(--pl-rack)', rackSoft:'var(--pl-rack-soft)', ext:'var(--pl-ext)', extSoft:'var(--pl-ext-soft)', col:'var(--pl-col)',
-    floor:'var(--pl-floor)', zone:'var(--pl-zone)', line:'var(--pl-line)', ink:'var(--ink)', soft:'var(--ink-soft)', mute:'var(--pl-mute)',
-    surface:'var(--panel)', maroon:'var(--maroon)'};
-  const fmt = n => Number(n).toLocaleString('pt-BR');
-  const pct = (a,b) => b ? a/b*100 : null;
-  const fp = v => v==null ? '—' : v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-  function el(tag, a, parent){
-    const e = document.createElementNS(NS, tag);
-    for (const k in a){ const v = a[k]; if (typeof v === 'string' && v.startsWith('var(')) e.style.setProperty(k, v); else e.setAttribute(k, v); }
-    (parent || svg).appendChild(e); return e;
-  }
-  function txt(x,y,s,a){ const t = el('text', Object.assign({x, y, 'text-anchor':'middle', 'font-size':10, fill:T.soft}, a||{})); t.textContent = s; return t; }
-  function dica(node, html){
-    const mostra = ev => { tooltip.innerHTML = html; tooltip.style.opacity = 1; tooltip.style.left = (ev.pageX + 12) + 'px'; tooltip.style.top = (ev.pageY - 58) + 'px'; };
-    node.addEventListener('mousemove', mostra);
-    node.addEventListener('mouseleave', () => { tooltip.style.opacity = 0; });
-    node.addEventListener('click', ev => { mostra(ev); ev.stopPropagation(); }); // toque
-  }
-  if (!window.__plantaDicaFora){ window.__plantaDicaFora = true; document.addEventListener('click', () => { tooltip.style.opacity = 0; }); }
-
-  // ---- dados do projeto de extensão ----
-  // [brutas, inoperantes] de hoje por corredor do Lado A como estavam no
-  // projeto -- só valem para corredor que não vier da capacidade (ex. Y).
-  const CUR_A_PROJETO = {A:[528,96],B:[528,111],C:[528,96],D:[528,96],E:[528,96],F:[528,111],G:[528,96],H:[528,96],I:[528,12],J:[528,30],
-    K:[528,12],L:[528,12],M:[528,12],N:[528,30],O:[528,12],P:[528,30],Q:[264,6],R:[720,4],Z:[528,96],Y:[216,0]};
-  const colA = new Set(['N','K','G','C']), colB = new Set(['D','H']);
-  const VL = 162; // vagas por lado de rua na extensão
-  const extA = {}; 'ONMLKJIHGFEDCBAZY'.split('').forEach(l=>{ const lados=['O','Y'].includes(l)?1:2; const p=6+(colA.has(l)?6:0); extA[l]={lados,cap:lados*VL,inop:p}; });
-  const curB = {M:[640,0],A:[220,6],J:[220,6]}; 'BCDEFGHI'.split('').forEach(l=>curB[l]=[440,12+(colB.has(l)?10:0)]);
-  const extB = {}; [['B',1],['C',2],['D',2],['E',2],['F',2],['G',2],['H',2],['I',2],['J',1]].forEach(([l,lados])=>{ const p=6*lados+(colB.has(l)?10:0); extB[l]={lados,cap:lados*VL,inop:p}; });
-  const ecom = [1,2,3,4,5,6].map(i=>({i, cap:468, inop:(i===1||i===5)?12:0}));
-  const E = {cap:ecom.reduce((s,o)=>s+o.cap,0), inop:ecom.reduce((s,o)=>s+o.inop,0)}; E.op = E.cap-E.inop;
-
-  // Lado A de hoje: capacidade atual por corredor
-  const curA = Object.assign({}, CUR_A_PROJETO), ocA = {}, vivos = new Set();
-  (corredores || []).forEach(c => {
-    if (!(c.corredor in CUR_A_PROJETO)) return; // corredor fora da planta
-    curA[c.corredor] = [Number(c.total)||0, Number(c.inoperantes)||0];
-    ocA[c.corredor] = Number(c.ocupadas)||0;
-    vivos.add(c.corredor);
-  });
-  const ocupacao = k => vivos.has(k) ? pct(ocA[k], curA[k][0]-curA[k][1]) : null;
-  const tom = p => 0.05 + 0.4*Math.min(1, Math.max(0, (p||0)/100));
-  const tipCur = (nome,k,[cap,inop],lado) => {
-    let h = `<b>${nome} · hoje</b><br>${fmt(cap)} brutas · ${fmt(inop)} inop. · ${fmt(cap-inop)} operantes`;
-    if (lado==='A') h += vivos.has(k) ? `<br>${fmt(ocA[k])} ocupadas · ${fp(ocupacao(k))} de ocupação` : '<br>fora da planilha de capacidade (número do projeto)';
-    return h;
-  };
-  const tipExt = (nome,o) => `<b>${nome} · extensão</b><br>${o.lados} lado${o.lados>1?'s':''} · ${fmt(o.cap)} brutas · ${fmt(o.cap-o.inop)} operantes`;
-
-  // ---- geometria ----
-  svg.innerHTML = '';
-  const RK=8, AI=20;              // largura da estante e do corredor
-  const TOP=40, EXT0=64, EXT1=226, TUN0=226, TUN1=262, CUR0=262, CUR1A=520, CUR1B=420, WALL=600;
-  const CUR1 = CUR1A;
-  const X0=24;
-
-  // Lado A, da parede (esquerda) para o E-COM: R drive, Q, P … A, Z, Y (recebimento).
-  // L/R = tem estante à esquerda/direita do corredor. No Lado A o ímpar fica à esquerda e o par à direita.
-  const ladoA = [{k:'R',tipo:'drive'},{k:'Q',L:false,R:true,ext:null}];
-  'PONMLKJIHGFEDCBAZ'.split('').forEach(k=>ladoA.push({k,L:true,R:true,ext:(k in extA)?(k==='O'?{L:false,R:true}:{L:true,R:true}):null}));
-  ladoA.push({k:'Y',L:true,R:false,ext:{L:true,R:false}});
-  // Lado B, do E-COM para a parede: J, I … B, A, Drive M. Par à esquerda, ímpar à direita.
-  // A estante entre J e I tem J ímpar de um lado e I par do outro; A só tem a face da estante entre B e A.
-  const W_M = 84;
-  const ladoB = [{k:'J',L:false,R:true,ext:{L:false,R:true}}];
-  'IHGFEDCB'.split('').forEach(k=>ladoB.push({k,L:true,R:true,ext:k==='B'?{L:true,R:false}:{L:true,R:true}}));
-  ladoB.push({k:'A',L:true,R:false,ext:null,fL:'I'});
-  ladoB.push({k:'M',tipo:'drive',w:W_M});
-
-  const W_RUA = RK+AI+RK, W_BLOCO = 44;
-  const wOf = it => it.w || (it.tipo ? W_BLOCO : W_RUA);
-  const wA = ladoA.reduce((s,i)=>s+wOf(i),0), wB = ladoB.reduce((s,i)=>s+wOf(i),0);
-  const GAPZ = 18, W_ECOM = 330;
-  const xA = X0+8, xE = xA+wA+GAPZ, xB = xE+W_ECOM+GAPZ;
-  const totalW = xB+wB+8+X0, totalH = 690;
-  svg.setAttribute('viewBox', `0 0 ${totalW} ${totalH}`);
-
-  // piso, paredes e divisórias entre zonas
-  el('rect',{x:X0,y:TOP-12,width:totalW-2*X0,height:WALL-TOP+12,fill:T.floor,stroke:T.line,'stroke-width':2.5});
-  txt(totalW/2,TOP-18,'FUNDO DO GALPÃO',{fill:T.mute,'font-size':10.5,'letter-spacing':'.12em'});
-  [xE-GAPZ/2, xB-GAPZ/2].forEach(x=>el('line',{x1:x,y1:TOP-12,x2:x,y2:WALL,stroke:T.line,'stroke-dasharray':'5 4','stroke-width':1}));
-
-  function tunel(x,w){ el('rect',{x,y:TUN0,width:w,height:TUN1-TUN0,fill:T.zone}); txt(x+w/2,(TUN0+TUN1)/2+3.5,'TÚNEL',{fill:T.mute,'font-size':9.5,'letter-spacing':'.2em'}); }
-  function rack(x,y0,y1,novo,face){
-    const g = el('g',{});
-    el('rect',{x,y:y0,width:RK,height:y1-y0,fill:novo?T.extSoft:T.rack,stroke:novo?T.ext:'none','stroke-width':1.2,'stroke-dasharray':novo?'3 2':'none',rx:1},g);
-    g.appendChild(txt(x+RK/2, novo? y0-4 : y1+11, face, {'font-size':8,fill:novo?T.ext:T.mute,'font-weight':600}));
-    return g;
-  }
-  function coluna(x,y){ el('rect',{x:x-5,y:y-5,width:10,height:10,fill:T.col}); }
-  function sala(x,y,w,h,linhas,fs){
-    el('rect',{x,y,width:w,height:h,fill:T.zone,stroke:T.soft,'stroke-width':1.5,rx:3});
-    const y0 = y+h/2+4-(linhas.length-1)*7;
-    linhas.forEach((l,i)=>txt(x+w/2,y0+i*14,l,{'font-family':'Oswald','font-size':fs||12.5,'font-weight':700,fill:T.ink,'letter-spacing':'.04em'}));
-  }
-
-  function desenhaLado(lista, x0, cur, ext, cols, nome, faces){
-    const CUR1 = nome==='B' ? CUR1B : CUR1A;
-    let x = x0;
-    lista.forEach(it=>{
-      const w = wOf(it);
-      const p = nome==='A' ? ocupacao(it.k) : null;
-      if (it.tipo==='drive'){
-        const g = el('g',{});
-        el('rect',{x:x+3,y:CUR0,width:w-6,height:CUR1-CUR0,fill:T.rackSoft,stroke:T.rack,'stroke-width':1.2},g);
-        if (p!=null) el('rect',{x:x+3,y:CUR0,width:w-6,height:CUR1-CUR0,fill:T.maroon,'fill-opacity':tom(p)},g);
-        for(let yy=CUR0+12; yy<CUR1; yy+=14) el('line',{x1:x+8,y1:yy,x2:x+w-8,y2:yy,stroke:T.rack,'stroke-width':.8,opacity:.5},g);
-        const cy = CUR0+(CUR1-CUR0)/2;
-        g.appendChild(txt(x+w/2,cy,'DRIVE '+it.k,{'font-size':10.5,fill:T.ink,'font-weight':600,transform:`rotate(-90 ${x+w/2} ${cy})`}));
-        if (p!=null) g.appendChild(txt(x+w/2,CUR1-10,Math.round(p)+'%',{'font-size':9.5,fill:T.ink,'font-weight':700}));
-        dica(g, tipCur('Drive '+it.k, it.k, cur[it.k], nome));
-      } else {
-        const g = el('g',{});
-        el('rect',{x:x+RK,y:CUR0,width:AI,height:CUR1-CUR0,fill:p!=null?T.maroon:'transparent','fill-opacity':p!=null?tom(p):1},g);
-        if (it.L) g.appendChild(rack(x,CUR0,CUR1,false,it.fL||faces.L));
-        if (it.R) g.appendChild(rack(x+RK+AI,CUR0,CUR1,false,faces.R));
-        g.appendChild(txt(x+RK+AI/2,CUR0+18,it.k,{'font-family':'Oswald','font-size':14,'font-weight':700,fill:T.ink}));
-        if (p!=null){
-          const cy = (CUR0+30+CUR1)/2, cx = x+RK+AI/2+3.5;
-          g.appendChild(txt(cx,cy,Math.round(p)+'%',{'font-size':9.5,fill:T.ink,'font-weight':700,transform:`rotate(-90 ${cx} ${cy})`}));
-        }
-        dica(g, tipCur((nome==='B'?'Rua ':'Corredor ')+it.k, it.k, cur[it.k], nome));
-      }
-      // extensão
-      if (it.ext){
-        const g = el('g',{});
-        el('rect',{x:x+RK,y:EXT0,width:AI,height:EXT1-EXT0,fill:'transparent'},g);
-        if (it.ext.L) g.appendChild(rack(x,EXT0,EXT1,true,faces.L));
-        if (it.ext.R) g.appendChild(rack(x+RK+AI,EXT0,EXT1,true,faces.R));
-        g.appendChild(txt(x+RK+AI/2,EXT1-10,it.k,{'font-family':'Oswald','font-size':14,'font-weight':700,fill:T.ext}));
-        dica(g, tipExt('Rua '+it.k, ext[it.k]));
-      }
-      if (cols.has(it.k) && !it.tipo) coluna(x+RK+AI/2,(TUN0+TUN1)/2 - 12);
-      x += w;
-    });
-  }
-
-  // Lado A: túnel cobre as ruas com extensão (Y..O)
-  const idxO = ladoA.findIndex(i=>i.k==='O'), xTunA = xA + ladoA.slice(0,idxO).reduce((s,i)=>s+wOf(i),0);
-  const wTunA = xA+wA-xTunA;
-  tunel(xTunA, wTunA);
-  // Escritório e Recepção: canto da frente do Lado A, junto às docas 79–80 e ao E-COM
-  const esW = 92, esX = xA+wA-esW-2, esY = CUR1+14, esH = WALL-esY-8;
-  sala(esX,esY,esW,esH,['ESCRITÓRIO']);
-  sala(esX-76-6,esY,76,esH,['RECEPÇÃO']);
-  // Área de descanso: embaixo do Drive R, junto à doca 88
-  sala(xA+3,esY,92,esH,['ÁREA DE','DESCANSO']);
-  // Marketing: no fundo, atrás do Drive R, Q e P
-  const mkY = EXT0-6; sala(xA+3,mkY,xTunA-xA-10,TUN1-10-mkY,['MARKETING'],15);
-  const idxBA = ladoB.findIndex(i=>i.k==='A');
-  const xTunB = xB, wTunB = ladoB.slice(0,idxBA).reduce((s,i)=>s+wOf(i),0);
-  tunel(xTunB, wTunB);
-  desenhaLado(ladoA, xA, curA, extA, colA, 'A', {L:'I',R:'P'});
-  desenhaLado(ladoB, xB, curB, extB, colB, 'B', {L:'P',R:'I'});
-
-  // ---- E-COM: 6 linhas novas, 234 vagas por face, coluna em L1 e L5 ----
-  const ePad = 30, eGap = (W_ECOM - 2*ePad - 6*2*RK)/5;
-  const eY0 = EXT0, eY1 = 330;
-  const rx = [];
-  for (let i=0;i<6;i++){
-    const x = xE + ePad + i*(2*RK+eGap); rx.push(x);
-    const g = el('g',{});
-    g.appendChild(rack(x,eY0,eY1,true,'P'));
-    g.appendChild(rack(x+RK,eY0,eY1,true,'I'));
-    g.appendChild(txt(x+RK,eY1+24,'L'+(i+1),{'font-size':9.5,fill:T.ext,'font-weight':600}));
-    const temCol = ecom[i].inop>0, op = ecom[i].cap-ecom[i].inop;
-    g.appendChild(txt(x+RK,eY1+36,String(op),{'font-size':9,fill:temCol?T.col:T.soft,'font-weight':600}));
-    dica(g, `<b>E-COM · linha ${i+1}</b><br>porta-palete novo, face par e ímpar<br>234 par + 234 ímpar = 468 brutas${temCol?'<br>coluna: −12 · 456 operantes':'<br>468 operantes'}`);
-  }
-  coluna(rx[0]+RK, eY0-20); txt(rx[0]+RK+24, eY0-16, 'COLUNA', {'font-size':8.5,fill:T.col,'text-anchor':'start'});
-  coluna(rx[4]+RK, eY0-20); txt(rx[4]+RK+24, eY0-16, 'COLUNA', {'font-size':8.5,fill:T.col,'text-anchor':'start'});
-  const opX = rx[0]-6, opW = rx[4]+2*RK+6-opX;
-  el('rect',{x:opX,y:372,width:opW,height:140,fill:T.zone,stroke:T.soft,'stroke-width':1.5,rx:3});
-  txt(opX+opW/2,436,'OP. E-COMMERCE',{'font-family':'Oswald','font-size':18,'font-weight':700,fill:T.ink,'letter-spacing':'.04em'});
-  txt(opX+opW/2,454,'área de operação',{'font-size':10,fill:T.mute});
-
-  // ---- cabeçalhos de zona ----
-  const zt = (x,w,a,b,cor) => { txt(x+w/2,CUR1+40,a,{'font-family':'Oswald','font-size':17,'font-weight':700,fill:cor||T.ink,'letter-spacing':'.05em'}); txt(x+w/2,CUR1+56,b,{'font-size':10,fill:T.mute}); };
-  zt(xA,wA,'LADO A · EXPEDIÇÃO','ARM e expedição');
-  zt(xE,W_ECOM,'E-COM',`6 linhas novas · ${fmt(E.cap)} brutas · ${fmt(E.op)} operantes`, T.ext);
-  // Lado B: área da frente, máquinas e salas junto à parede
-  const xM = xB+wB-W_M;
-  const frX = xB+3, frY = CUR1B+40, frW = xM-frX-10, frH = WALL-frY-8;
-  el('rect',{x:frX,y:frY,width:frW,height:frH,fill:'none',stroke:T.soft,'stroke-width':1.5,rx:3});
-  txt(frX+frW/2,frY+frH/2-2,'LADO B · ALMOXARIFADO',{'font-family':'Oswald','font-size':17,'font-weight':700,fill:T.ink,'letter-spacing':'.05em'});
-  txt(frX+frW/2,frY+frH/2+14,'área da frente',{'font-size':10,fill:T.mute});
-  [['MÁQUINAS',CUR1B,CUR1B+36,false],['SALA ADM',CUR1B+36,CUR1B+78,true],['QUALIDADE 1',CUR1B+78,CUR1B+112,true],['QUALIDADE 2',CUR1B+112,CUR1B+146,true],['LIMPEZA',CUR1B+146,WALL,true]]
-    .forEach(([nm,y0,y1,fechada])=>{
-      el('rect',{x:xM+3,y:y0+2,width:W_M-6,height:y1-y0-4,fill:fechada?T.zone:'none',stroke:T.soft,'stroke-width':fechada?1.2:0,rx:2});
-      txt(xM+W_M/2,(y0+y1)/2+3.5,nm,{'font-size':9,'font-weight':600,fill:T.ink});
-    });
-  txt(xTunA+wTunA/2,EXT0-14,'EXTENSÃO A · ruas O–Y',{'font-size':10,fill:T.ext,'font-weight':600,'letter-spacing':'.06em'});
-  txt(xTunB+wTunB/2,EXT0-14,'EXTENSÃO B · ruas J–B',{'font-size':10,fill:T.ext,'font-weight':600,'letter-spacing':'.06em'});
-
-  // ---- docas (88 → 53, da esquerda para a direita) ----
-  function docas(x,w,de,ate){
-    const n = de-ate+1, step = w/n;
-    for (let i=0;i<n;i++){
-      const cx = x+step*i+step/2;
-      el('rect',{x:cx-step*0.36,y:WALL-3,width:step*0.72,height:7,fill:T.surface,stroke:T.soft,'stroke-width':1});
-      txt(cx,WALL+20,String(de-i),{'font-size':step<26?8:9,fill:T.soft});
-    }
-    txt(x+w/2,WALL+40,`DOCAS ${ate}–${de}`,{'font-size':10.5,'font-weight':600,fill:T.ink,'letter-spacing':'.08em'});
-  }
-  docas(xA,wA,88,79);
-  docas(xE,W_ECOM,78,66);
-  docas(xB,xM-xB-6,65,53);
-  txt(totalW/2,totalH-8,'FRENTE · PÁTIO DE DOCAS',{fill:T.mute,'font-size':10.5,'letter-spacing':'.12em'});
-}
-
-function renderDigitalTwin(root){
-  root.innerHTML = `<style>${TW3D_CSS}</style><div id="tw3d-root">${TW3D_MARKUP}</div>`;
-  if (window.__EXPORT__) {
-    root.querySelector('#tw3d-root .main').innerHTML = '<div style="padding:28px;color:#7d95b4;font:600 12px sans-serif">Torre de Controle 3D não disponível nesta exportação estática -- acesse o dashboard ao vivo.</div>';
-    return;
-  }
-  fetch('/api/dashboard/digital-twin', {credentials:'include'})
-    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(extra => { initDigitalTwin(DATA, CUBE, extra); })
-    .catch(err => {
-      const b = root.querySelector('#boot');
-      if (b) b.innerHTML = '<div>Erro ao carregar o Digital Twin<br><span style="font-size:10px;color:#4a5f7c">' + esc(err.message) + '</span></div>';
-    });
-}
-
-function initDigitalTwin(DATA, CUBE, EXTRA){
-/* =====================================================================
-   Utilitários
-   ===================================================================== */
-const $=s=>document.querySelector(s);
-const R=(a,b)=>a+Math.random()*(b-a);
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const pad=n=>String(n).padStart(2,'0');
-const nf=(v,d=0)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
-const nk=v=>v>=1e6?nf(v/1e6,2)+' mi':v>=1e4?nf(v/1e3,1)+' mil':nf(v);
-const pc=(v,d=1)=>nf(v*100,d)+'%';
-const sum=a=>a.reduce((x,y)=>x+y,0);
-const st=o=>o<.8?'ok':o<.92?'warn':'crit';
-const COL={pick:[167,139,250],ok:[34,245,154],warn:[255,210,63],crit:[255,46,69],blue:[31,182,255],blue2:[47,107,255],orange:[255,138,31],pallet:[214,162,98],glass:[120,170,230],dim:[70,95,140],info:[31,182,255]};
-const CSS={ok:'var(--green)',warn:'var(--yellow)',crit:'var(--red)',info:'var(--blue)'};
-const rgba=(c,a,b=1)=>`rgba(${c[0]*b|0},${c[1]*b|0},${c[2]*b|0},${a})`;
-const dBR=d=>d.slice(8,10)+'/'+d.slice(5,7);
-const dBRY=d=>dBR(d)+'/'+d.slice(0,4);
-const WD=['dom','seg','ter','qua','qui','sex','sáb'];
-const wd=d=>WD[new Date(d+'T12:00:00').getDay()];
-const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
-const isDate=d=>/^20\d\d-\d\d-\d\d$/.test(d||'');
-// "Nome.Sobrenome@empresa.com" → "Nome Sobrenome"; "Nome do Meio Sobrenome" → "Nome Sobrenome"
-const opName=n=>nomeOp(n); // operadores sempre pelo primeiro nome (nomeOp / DATA.nomes)
-
-/* =====================================================================
-   Dados reais -- DATA/CUBE já carregados pelo bootstrap() (mesmos usados
-   pelas outras abas); GRADES/MKT/MKTP/RUA vêm de /api/dashboard/digital-twin
-   (ver server/kpis/digitalTwin.ts) -- nada aqui é inventado.
-   ===================================================================== */
-const GRADES=EXTRA.GRADES||{}, MKT=EXTRA.MKT||[], MKTP=EXTRA.MKTP||{}, RUA=EXTRA.RUA||[];
-const MKT_BY=Object.fromEntries(MKT.map(e=>[e.endereco,e]));
-const mktParse=a=>{const m=/^([A-Z])(\d{2})(\d{2})$/.exec(a||'');return m?{s:m[1],mod:+m[2],pos:+m[3]}:null;};
-// picking (nível de separação) não é distinguido do restante do "inoperante" no nosso
-// schema real (não existe coluna que marque isso) -- simplificação vs. o protótipo original.
-const PICK_TOT=0;
-// nenhuma "parte" com zonas em foco nessa versão (só a visão geral) -- sempre vazio.
-const FOCUS=[];
-const AR=DATA.armazenagem, MV=DATA.movimentacao, RC=DATA.recebimento, EX=DATA.expedicao, DV=DATA.devolucao, AV=DATA.avarias, QL=DATA.qualidade, IV=DATA.inventario_ciclico, MK=DATA.estoque_marketing, RT=DATA.recebimento_terceiros;
-const [EXP0,EXP1]=DATA.meta.periodo_expedicao, [MOV0,MOV1]=DATA.meta.periodo_movimentacao;
-const GEN=DATA.meta.gerado_em;
-// correções de digitação confirmadas pela operação (nome digitado errado → nome correto)
-const NOME_FIX={HEBERT:'HERBERT',JANANA:'JANAINA'};
-CUBE.indicadores_conferentes.forEach(r=>{if(NOME_FIX[r.conferente])r.conferente=NOME_FIX[r.conferente];});
-(DATA.recebimento_terceiros.por_conferente||[]).forEach(r=>{if(NOME_FIX[r.nome])r.nome=NOME_FIX[r.nome];});
-const FULL_DAYS=[];for(let d=new Date(EXP0+'T12:00:00');d<=new Date(EXP1+'T12:00:00');d.setDate(d.getDate()+1))FULL_DAYS.push(d.toISOString().slice(0,10));
-const RECDAYS=[...new Set(CUBE.recebimento.map(x=>x.dia).filter(isDate))].sort();
-// recebimento: só entram carretas com data válida (linhas "0000-00-00" ficam fora de tudo)
-const RECV=CUBE.recebimento.filter(x=>isDate(x.dia));
-const REC_TOT={carretas:sum(RECV.map(x=>x.carretas)),paletes:sum(RECV.map(x=>x.paletes)),qtd:sum(RECV.map(x=>x.qtd))};
-const REC_TRANSP={},REC_TURNO={};RECV.forEach(x=>{REC_TRANSP[x.transportadora]=(REC_TRANSP[x.transportadora]||0)+x.carretas;REC_TURNO[x.turno]=(REC_TURNO[x.turno]||0)+x.carretas;});
-// avarias: registro com data fora do calendário da operação (ex.: 2027) fica fora de tudo
-const AVV=CUBE.avarias.filter(x=>isDate(x.dia)&&x.dia<=FULL_DAYS[FULL_DAYS.length-1].slice(0,4)+'-12-31');
-const AV_TOT={registros:sum(AVV.map(x=>x.registros)),qtd:sum(AVV.map(x=>x.qtd))};
-const AV_BYM=Object.entries(AVV.reduce((m,x)=>{const o=m[x.motivo]=m[x.motivo]||{nome:x.motivo,registros:0,qtd:0};o.registros+=x.registros;o.qtd+=x.qtd;return m;},{})).map(e=>e[1]).sort((a,b)=>b.registros-a.registros);
-
-// agregações por dia a partir do cubo (somente somas/contagens brutas)
-const by=arr=>{const m={};arr.forEach(x=>{(m[x.dia]=m[x.dia]||[]).push(x);});return m;};
-const cExp=by(CUBE.expedicao), cRec=by(CUBE.recebimento), cMov=by(CUBE.movimentacao), cConf=by(CUBE.conferentes), cConfT=by(CUBE.conferentes_totais), cRua=by(RUA);
-const zeroExp=()=>({pedidos:0,faturados:0,atrasados:0,com_status:0,qtd_pedida:0,qtd_entregue:0,volume:0,rua:0});
-function expDay(d){const o=zeroExp();(cExp[d]||[]).forEach(x=>{for(const k in o)if(k!=='rua')o[k]+=x[k]||0;});o.rua=sum((cRua[d]||[]).map(x=>x.volume));return o;}
-function recDay(d){const o={carretas:0,paletes:0,qtd:0,turno:{},transp:{}};(cRec[d]||[]).forEach(x=>{o.carretas+=x.carretas;o.paletes+=x.paletes;o.qtd+=x.qtd;
-  o.turno[x.turno]=(o.turno[x.turno]||0)+x.carretas;o.transp[x.transportadora]=(o.transp[x.transportadora]||0)+x.carretas;});return o;}
-function movDay(d){const o={mov:0,un:0,user:{},tipo:{}};(cMov[d]||[]).forEach(x=>{o.mov+=x.movimentacoes;o.un+=x.unidades;o.user[x.usuario]=(o.user[x.usuario]||0)+x.movimentacoes;o.tipo[x.tipo]=(o.tipo[x.tipo]||0)+x.movimentacoes;});return o;}
-const cum=(arr,keys)=>{const out=[];let acc=Object.fromEntries(keys.map(k=>[k,0]));arr.forEach(o=>{acc={...acc};keys.forEach(k=>acc[k]+=o[k]);out.push(acc);});return out;};
-// filtro De/Até do replay (docas/frota) -- os racks continuam mostrando a ocupação
-// atual (não existe histórico de posição por dia); só o replay dia a dia respeita o filtro.
-let FILT_FROM='', FILT_TO='';
-let DAYS, E, RD, MD, CONFT, EC, RCc, turnoC, transpC, MC, CC, MOVS, MOV_AVG, MOV_SD;
-function buildDayState(){
-  DAYS=FULL_DAYS.filter(d=>(!FILT_FROM||d>=FILT_FROM)&&(!FILT_TO||d<=FILT_TO));
-  if(!DAYS.length)DAYS=[...FULL_DAYS];
-  E=DAYS.map(expDay);RD=DAYS.map(recDay);MD=DAYS.map(movDay);
-  CONFT=DAYS.map(d=>sum((cConfT[d]||[]).map(x=>x.itens)));
-  EC=cum(E,Object.keys(zeroExp()));
-  RCc=cum(RD,['carretas','paletes','qtd']);
-  turnoC=[];transpC=[];{let t={},p={};RD.forEach(o=>{t={...t};p={...p};for(const k in o.turno)t[k]=(t[k]||0)+o.turno[k];for(const k in o.transp)p[k]=(p[k]||0)+o.transp[k];turnoC.push(t);transpC.push(p);});}
-  MC=[];{let a={mov:0,user:{},tipo:{}};MD.forEach(o=>{a={mov:a.mov+o.mov,user:{...a.user},tipo:{...a.tipo}};for(const k in o.user)a.user[k]=(a.user[k]||0)+o.user[k];for(const k in o.tipo)a.tipo[k]=(a.tipo[k]||0)+o.tipo[k];MC.push(a);});}
-  CC=[];{let a={};DAYS.forEach(d=>{a={...a};(cConf[d]||[]).forEach(x=>a[x.conferente]=(a[x.conferente]||0)+x.qtd_apontada);CC.push(a);});}
-  MOVS=Object.values(MV.movimentacoes_por_dia);MOV_AVG=sum(MOVS)/MOVS.length;MOV_SD=Math.sqrt(sum(MOVS.map(v=>(v-MOV_AVG)**2))/MOVS.length);
-  // totais do modo "Total" recalculados a partir do cubo, restritos ao período
-  // filtrado (senão o filtro de data não mudava nada nesses números).
-  const DAYSET=new Set(DAYS);
-  const inRange=x=>DAYSET.has(x.dia);
-  DEV_F={registros:sum(CUBE.devolucao.filter(inRange).map(x=>x.devolucoes)),qtd:sum(CUBE.devolucao.filter(inRange).map(x=>x.qtd))};
-  AVA_F={registros:sum(CUBE.avarias.filter(inRange).map(x=>x.registros)),qtd:sum(CUBE.avarias.filter(inRange).map(x=>x.qtd))};
-  RT_F={registros:sum(CUBE.recebimento_terceiros.filter(inRange).map(x=>x.registros)),qtd:sum(CUBE.recebimento_terceiros.filter(inRange).map(x=>x.qtd))};
-}
-let DEV_F,AVA_F,RT_F;
-buildDayState();
-
-/* =====================================================================
-   Estado do replay
-   ===================================================================== */
-const RP={i:0,t:0,spd:3,playing:true};
-const L_DAY=()=>RP.playing?RP.spd:6;
-const today=()=>DAYS[RP.i];
-const S={rec:0,conf:0,cons:0,exp:0,yard:[],leaving:[],events:[],ack:new Set(),arrivals:[],dayT:0};
-function ev(tag,msg){S.events.unshift({tag,msg});if(S.events.length>30)S.events.pop();}
-
-/* =====================================================================
-   Geometria: mapa real posição a posição (MAPA_GRADES)
-   ===================================================================== */
-const COR=[...AR.ocupacao_por_corredor].sort((a,b)=>a.corredor.localeCompare(b.corredor));
-const ACC=Object.fromEntries(IV.acuracidade_por_rua.map(a=>[a.rua,a]));
-const BW=140, BD=80, RACK_H=9, BAY0=24;
-const rackX=r=>5+r*5.7, RACK_W=2.6, aisleX=r=>rackX(r)+RACK_W+1.55;
-const dockX=n=>6+n*9.6, LANE=19.5;
-const ZONES=[
-  {id:'rec', name:'RECEBIMENTO', x:4,  y:3, w:30, d:11},
-  {id:'conf',name:'CONFERÊNCIA', x:36, y:3, w:30, d:11},
-  {id:'cons',name:'SEPARAÇÃO',   x:70, y:3, w:30, d:11},
-  {id:'exp', name:'EXPEDIÇÃO',   x:104,y:3, w:32, d:11},
-  {id:'blo', name:'REC. TERCEIROS',x:114,y:24,w:22, d:18},
-  {id:'mkt', name:'MARKETING',   x:114,y:45,w:22, d:10},
-  {id:'dev', name:'DEVOLUÇÃO',   x:114,y:58,w:10.5,d:14},
-  {id:'ava', name:'AVARIA',      x:125.5,y:58,w:10.5,d:14},
-];
-const Z=Object.fromEntries(ZONES.map(z=>[z.id,z]));
-// endereços mais movimentados: corredor + vaga (2 díg.) + nível (2 díg.)
-const HOT=MV.enderecos_mais_movimentados.map(e=>({...e,cor:e.endereco[0],vaga:+e.endereco.slice(1,3),niv:+e.endereco.slice(3,5)}));
-const HOTMAX=Math.max(...HOT.map(h=>h.registros));
-// baias = grupos de vagas; cada baia guarda as posições reais por nível
-const bays=[];
-COR.forEach((c,r)=>{
-  const g=GRADES[c.corredor];if(!g)return;
-  const deep=g.deep>1, vpb=deep?3:8, vlen=deep?44/g.vagas:.5, nb=Math.ceil(g.vagas/vpb);
-  for(let b=0;b<nb;b++){
-    const v0=b*vpb+1, v1=Math.min(g.vagas,v0+vpb-1);
-    const pos=g.pos.filter(p=>p[0]>=v0&&p[0]<=v1);
-    const lv=[];for(let l=1;l<=g.niveis;l++){const ps=pos.filter(p=>p[1]===l);lv.push({tot:ps.length,occ:ps.filter(p=>p[2]===1).length,inop:ps.filter(p=>p[2]>=2).length,pick:ps.filter(p=>p[2]===3).length});}
-    // inop = fora da armazenagem (inoperante + picking), como no "operacional" da origem; pick = picking do nível 1
-    const tot=pos.length, inop=pos.filter(p=>p[2]>=2).length, pick=pos.filter(p=>p[2]===3).length, occ=pos.filter(p=>p[2]===1).length;
-    const hot=HOT.filter(h=>h.cor===c.corredor&&h.vaga>=v0&&h.vaga<=v1);
-    bays.push({kind:'bay',id:`${c.corredor} · vagas ${pad(v0)}–${pad(v1)}`,v0,v1,cor:c,letter:c.corredor,rua:r,x:rackX(r),y:BAY0+(v0-1)*vlen,d:(v1-v0+1)*vlen,
-      niveis:g.niveis,lv,pos,tot,inop,pick,occ,op:tot-inop,o:tot-inop?occ/(tot-inop):0,hot});
-  }
-});
-const corOcc=c=>c.ocupadas/c.operacional;
-const accSt=a=>a>=.99?'ok':a>=.97?'warn':'crit';
-
-/* =====================================================================
-   Frota: operadores reais com ≥ 30 movimentações (mesmo corte do índice de equilíbrio)
-   ===================================================================== */
-const OPS=MV.top_operadores_por_volume.filter(o=>o.movimentacoes>=30);
-const forks=OPS.map((o,i)=>({kind:'fork',id:'EMP-'+pad(i+1),name:clean(o.operador),op:opName(o.operador),src:o,x:R(8,130),y:LANE,route:[],carry:false,task:'Parado',wait:R(0,2),act:0,trail:[],lane:LANE+R(-1.3,1.3),dir:'x'}));
-function setForkActivity(){
-  const d=today(), inBase=RP.playing?(d>=MOV0&&d<=MOV1):true;
-  let per={}, tipo={};
-  if(!RP.playing){OPS.forEach(o=>per[clean(o.operador)]=o.movimentacoes);tipo=MV.por_tipo;}
-  else if(inBase){const m=MD[RP.i];for(const k in m.user)per[clean(k)]=m.user[k];tipo=m.tipo;}
-  const mx=Math.max(1,...Object.values(per));
-  forks.forEach(f=>{f.act=(per[f.name]||0)/mx;f.day=per[f.name]||0;});
-  S.tipo=tipo;S.movNoData=RP.playing&&!inBase;
-}
-
-/* ---------- tarefas ilustrativas (não alteram o estoque real) ---------- */
-const opBays=bays.filter(b=>b.op>0);
-function bayPoint(b){return {x:aisleX(b.rua)-1,y:b.y+b.d/2};}
-function assign(f){
-  if(f.act<=0){f.task=S.movNoData?'Sem dado de movimentação':'Sem movimentação no dia';f.wait=.8;f.route=[];return;}
-  const t=S.tipo||{}, tot=Math.max(1,(t.STOCKENTRY||0)+(t.STOCKOUT||0)+(t.TRANSFERLOCATION_OUT||0));
-  const r=Math.random()*tot;
-  const zp=z=>({x:R(z.x+2,z.x+z.w-2),y:R(z.y+3,z.y+z.d-1.5)});
-  const rb=()=>{const hot=opBays.filter(b=>b.hot.length);return Math.random()<.35&&hot.length?pick(hot):pick(opBays);};
-  let name,src,dst;
-  if(r<(t.STOCKENTRY||0)){name='Entrada (STOCKENTRY)';src=zp(Z.conf);dst=bayPoint(rb());}
-  else if(r<(t.STOCKENTRY||0)+(t.STOCKOUT||0)){name='Saída (STOCKOUT)';src=bayPoint(rb());dst=zp(Z.cons);}
-  else{name='Transferência de endereço';src=bayPoint(rb());dst=bayPoint(rb());}
-  const rt=[];const add=(to,extra)=>{const from=rt.length?rt[rt.length-1]:f;rt.push({x:from.x,y:f.lane},{x:to.x,y:f.lane},{x:to.x,y:to.y,...extra});};
-  add(src,{wait:1,act:'pick'});add(dst,{wait:1,act:'drop'});
-  f.route=rt;f.task=name;
-}
-function stepForks(dt){
-  forks.forEach(f=>{
-    if(f.wait>0){f.wait-=dt;return;}
-    if(!f.route.length){assign(f);f.wait+=R(.2,1.2)*(1.4-f.act);return;}
-    const v=6+14*f.act;
-    const w=f.route[0];const dx=w.x-f.x, dy=w.y-f.y, dd=Math.hypot(dx,dy);
-    let slow=1;for(const o of forks){if(o!==f&&Math.hypot(o.x-f.x,o.y-f.y)<2.4&&((o.x-f.x)*dx+(o.y-f.y)*dy)>0){slow=.25;break;}}
-    const step=v*dt*slow;
-    if(dd<=step){f.x=w.x;f.y=w.y;f.route.shift();if(w.act)f.carry=w.act==='pick';if(w.wait)f.wait=w.wait;}
-    else{f.x+=dx/dd*step;f.y+=dy/dd*step;f.dir=Math.abs(dx)>Math.abs(dy)?'x':'y';}
-    f.trail.push([f.x,f.y]);if(f.trail.length>26)f.trail.shift();
-  });
-}
-
-/* =====================================================================
-   Docas e carretas — chegadas no ritmo real de carretas do dia
-   ===================================================================== */
-const docks=[];for(let n=0;n<14;n++)docks.push({kind:'dock',n,id:'D'+pad(n+1),tipo:n<8?'REC':'EXP',state:'livre',truck:null,t:0});
-function mkTruck(tipo,carrier,target){return {kind:'truck',tipo,carrier,target,qty:0,px:R(0,60),py:-62,anim:null,alpha:1};}
-function scheduleDay(){
-  let rec,exp;
-  if(RP.playing){rec=RD[RP.i];exp=E[RP.i];}
-  else{const n=RECDAYS.length;rec={carretas:Math.round(REC_TOT.carretas/n),paletes:REC_TOT.paletes/n,transp:REC_TRANSP};exp={faturados:EX.pedidos_faturados/DAYS.length};}
-  const L=L_DAY(), arr=[];
-  const carriers=[];for(const k in rec.transp)for(let i=0;i<rec.transp[k];i++)carriers.push(k);
-  const plt=rec.carretas?rec.paletes/rec.carretas:0;
-  for(let k=0;k<rec.carretas;k++)arr.push({t:(k+.5)/rec.carretas*L*.8,tipo:'REC',carrier:RP.playing?carriers[k]:pick(carriers),target:Math.round(plt)});
-  const ne=Math.round((exp.faturados||0)/80);
-  for(let k=0;k<ne;k++)arr.push({t:(k+.5)/ne*L*.8,tipo:'EXP',carrier:'Expedição',target:0});
-  S.arrivals=arr.sort((a,b)=>a.t-b.t);S.dayT=0;
-  if(RP.playing){
-    const d=today(), e=E[RP.i];
-    S.rec=Math.round(rec.paletes/3);S.conf=Math.round(CONFT[RP.i]/60);S.cons=Math.round(e.pedidos/25);S.exp=Math.round(e.faturados/25);
-    const bits=[`${nf(e.pedidos)} pedidos`,`${nf(e.faturados)} faturados`];
-    if(rec.carretas)bits.push(`${rec.carretas} carretas · ${nf(rec.paletes)} plt`);
-    if(MD[RP.i].mov)bits.push(`${nf(MD[RP.i].mov)} movimentações`);
-    ev(dBR(d)+' '+wd(d),bits.join(' · '));
-    if(MD[RP.i].mov>MOV_AVG+1.5*MOV_SD)ev('ALERTA',`sobrecarga na movimentação: ${nf(MD[RP.i].mov)} vs média ${nf(MOV_AVG)}/dia`);
-  } else {S.rec=18;S.conf=22;S.cons=18;S.exp=18;}
-  setForkActivity();
-}
-function stepDocks(dt){
-  const L=L_DAY();
-  S.dayT+=dt;
-  while(S.arrivals.length&&S.arrivals[0].t<=S.dayT){const a=S.arrivals.shift();S.yard.push(mkTruck(a.tipo,a.carrier,a.target));}
-  docks.forEach(d=>{
-    if(d.state==='livre'){const i=S.yard.findIndex(t=>t.tipo===d.tipo);if(i<0)return;
-      const tr=S.yard.splice(i,1)[0];d.truck=tr;d.state='manobra';d.t=0;tr.anim={t:0,fx:tr.px,fy:tr.py,tx:dockX(d.n)+.7,ty:-15.5,dur:Math.min(2.2,.25*L)};return;}
-    d.t+=dt;const tr=d.truck;
-    if(d.state==='manobra'&&d.t>.1*L&&!tr.anim){d.state=d.tipo==='REC'?'descarga':'carregamento';d.t=0;}
-    else if(d.state==='descarga'||d.state==='carregamento'){const u=clamp(d.t/(.45*L),0,1);tr.qty=Math.round(u*(tr.target||20));if(u>=1){d.state=d.tipo==='REC'?'conferencia':'lacre';d.t=0;}}
-    else if((d.state==='conferencia'||d.state==='lacre')&&d.t>.1*L){tr.anim={t:0,fx:tr.px,fy:tr.py,tx:tr.px,ty:-70,leave:true,dur:Math.min(2.2,.25*L)};S.leaving.push(tr);d.truck=null;d.state='livre';}
-  });
-}
-
-/* =====================================================================
-   Motor 3D (canvas 2D, projeção ortográfica com órbita)
-   ===================================================================== */
-const cv=$('#cv'), ctx=cv.getContext('2d');
-let W=0,H=0,dpr=1;
-const PRESETS={
-  geral:{yaw:-.5,pitch:.95,zoom:1,tx:70,ty:22},
-  docas:{yaw:-.18,pitch:.78,zoom:1.6,tx:70,ty:-10},
-  estoque:{yaw:-.75,pitch:1.02,zoom:1.5,tx:62,ty:46},
-  topo:{yaw:0,pitch:1.53,zoom:1.05,tx:70,ty:18},
-  terceiros:{yaw:-.62,pitch:.92,zoom:2.3,tx:118,ty:34},
-  devolucao:{yaw:-.62,pitch:.95,zoom:2.4,tx:120,ty:62},
-  avaria:{yaw:-.62,pitch:.95,zoom:2.4,tx:130,ty:64},
-  expedicao:{yaw:-.3,pitch:.85,zoom:1.9,tx:100,ty:2},
-  conferencia:{yaw:-.3,pitch:.88,zoom:2.2,tx:51,ty:6},
-  marketing:{yaw:-.55,pitch:.9,zoom:3,tx:125,ty:50},
-};
-const cam={...PRESETS.geral}, camT={...PRESETS.geral};
-let orbit=false;
-const L={fluxo:true,frota:true,carretas:true,calor:false,rotulos:true};
-let MODE='ocup', sel=null, hover=null, hits=[], tnow=0;
-function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;}
-new ResizeObserver(resize).observe(cv);resize();
-let cs=1,sn=0,sp=1,cp=0,K=1;
-function setupCam(){cs=Math.cos(cam.yaw);sn=Math.sin(cam.yaw);sp=Math.sin(cam.pitch);cp=Math.cos(cam.pitch);K=Math.min(W/172,H/(126*sp+16*cp+6))*cam.zoom;}
-function P(x,y,z){const dx=x-cam.tx,dy=y-cam.ty;const rx=dx*cs-dy*sn, ry=-(dx*sn+dy*cs);return [W/2+rx*K, H/2+ry*K*sp-z*K*cp+H*.04, ry];}
-const depth=(x,y)=>-((x-cam.tx)*sn+(y-cam.ty)*cs);
-function path(pts){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();}
-function poly(pts,fill,stroke,lw){path(pts);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke();}}
-function quad(x,y,w,d,z){return [P(x,y,z),P(x+w,y,z),P(x+w,y+d,z),P(x,y+d,z)];}
-function box(x,y,z,w,d,h,c,a,o={}){
-  const p=[P(x,y,z),P(x+w,y,z),P(x+w,y+d,z),P(x,y+d,z),P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)];
-  const F=[[0,1,5,4,0,-1],[1,2,6,5,1,0],[2,3,7,6,0,1],[3,0,4,7,-1,0]];
-  const faces=[];
-  for(const f of F){
-    const nry=-(f[4]*sn+f[5]*cs); if(nry<=0)continue;
-    const nrx=f[4]*cs-f[5]*sn;
-    const pts=[p[f[0]],p[f[1]],p[f[2]],p[f[3]]];
-    if(!o.wire) poly(pts,rgba(c,a*.8,.42+.28*nrx+.12),o.edge||null,o.lw||.6); else poly(pts,null,o.edge,o.lw||.6);
-    faces.push(pts);
-  }
-  const top=[p[4],p[5],p[6],p[7]];
-  if(!o.wire) poly(top,rgba(c,a,o.topB||1),o.edge||null,o.lw||.6); else poly(top,null,o.edge,o.lw||.6);
-  faces.push(top);
-  return faces;
-}
-const FLOWS=[
-  {c:COL.blue, pts:[[35,-20],[35,-1],[35,8],[50,8]]},
-  {c:COL.ok, pts:[[51,13],[51,LANE],[aisleX(8),LANE],[aisleX(8),56]]},
-  {c:[180,140,255], pts:[[aisleX(3),56],[aisleX(3),30]]},
-  {c:COL.orange, pts:[[aisleX(15),58],[aisleX(15),LANE],[85,LANE],[85,9],[118,9],[118,-1],[118,-20]]},
-];
-const heat=new Float32Array(36*22);
-function heatCell(x,y){const i=Math.floor(x/4),j=Math.floor((y+6)/4);return i>=0&&i<36&&j>=0&&j<22?j*36+i:-1;}
-const ruaPct=e=>e.volume?e.rua/e.volume:0;
-function zoneInfo(z){
-  const i=RP.i, p=RP.playing;
-  switch(z.id){
-    case 'rec': return {v:p?`${RD[i].carretas} carretas`:`${nf(RCc[DAYS.length-1].carretas)} carretas`, sub:p?`${nf(RD[i].paletes)} plt no dia`:`${nf(RCc[DAYS.length-1].paletes)} plt`};
-    case 'conf': return {v:p?`${nf(CONFT[i])} itens`:`${nf(sum(CONFT))} itens`, sub:'linhas conferidas'};
-    case 'cons': return {v:p?`${nf(E[i].pedidos)} pedidos`:`${nf(EC[DAYS.length-1].pedidos)} pedidos`, sub:'emitidos'};
-    case 'exp': {const e=p?E[i]:EC[DAYS.length-1];return {v:`${nf(e.faturados)} faturados`, sub:`vol. p/ rua ${pc(ruaPct(e),0)} dos emitidos`};}
-    case 'blo': return {v:nk(RT_F.qtd)+' un',sub:`${nf(RT_F.registros)} registros`};
-    case 'mkt': return {v:nk(MK.quantidade_total_em_estoque)+' un',sub:`${nf(MK.produtos_distintos_em_estoque)} produtos · ${MKT.length} endereços`};
-    case 'dev': return {v:nf(DEV_F.registros)+' reg.',sub:nk(DEV_F.qtd)+' un'};
-    case 'ava': return {v:nf(AVA_F.registros)+' reg.',sub:`${nf(AVA_F.qtd)} un`};
-  }
-}
-function levelColor(b,l){
-  const v=b.lv[l];
-  if(!v.tot)return null;
-  if(v.inop===v.tot){if(!v.pick)return null; // nível de picking: cor própria (no Giro, os endereços quentes seguem em azul)
-    if(MODE==='giro'){const h=b.hot.filter(x=>x.niv===l+1);if(h.length)return [COL.blue,.35+.6*sum(h.map(x=>x.registros))/HOTMAX];}
-    return [COL.pick,MODE==='ocup'?.42:.22];}
-  const o=v.occ/(v.tot-v.inop);
-  if(MODE==='giro'){const h=b.hot.filter(x=>x.niv===l+1);return h.length?[COL.blue,.35+.6*sum(h.map(x=>x.registros))/HOTMAX]:[[40,60,95],.14+.25*o];}
-  if(MODE==='inv'){const a=ACC[b.letter];return a?[COL[accSt(a.acuracidade)],.12+.55*o]:[COL.dim,.1+.3*o];}
-  return [COL[st(o)],o?.16+.6*o:.05];
-}
-function bayTint(b){if(MODE==='inv'){const a=ACC[b.letter];return a?COL[accSt(a.acuracidade)]:COL.dim;}if(MODE==='giro')return b.hot.length?COL.blue:[40,60,95];return b.op?COL[st(b.o)]:COL.dim;}
-function drawFloor(){
-  poly(quad(-2,-48,BW+4,47.5,0),'rgba(10,16,26,.55)','rgba(60,170,255,.12)');
-  ctx.setLineDash([3,6]);
-  for(let n=0;n<14;n++){const x=dockX(n)+2;ctx.beginPath();const a=P(x,-1,0),b=P(x,-20,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle='rgba(120,160,210,.12)';ctx.stroke();}
-  ctx.setLineDash([]);
-  poly(quad(0,0,BW,BD,0),'rgba(12,28,52,.55)','rgba(31,182,255,.55)',1.4);
-  ctx.strokeStyle='rgba(60,170,255,.06)';ctx.lineWidth=1;ctx.beginPath();
-  for(let x=6;x<BW;x+=6){const a=P(x,0,0),b=P(x,BD,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}
-  for(let y=6;y<BD;y+=6){const a=P(0,y,0),b=P(BW,y,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}
-  ctx.stroke();
-  poly(quad(2,16.5,BW-4,6,0),'rgba(31,182,255,.05)',null);
-  ctx.setLineDash([6,5]);poly(quad(2,16.5,BW-4,6,0),null,'rgba(255,210,63,.18)');ctx.setLineDash([]);
-  ZONES.forEach(z=>{const pts=quad(z.x,z.y,z.w,z.d,.02), f=FOCUS.includes(z.id), pu=.5+.5*Math.sin(tnow*3);poly(pts,rgba(COL.info,f?.14+.1*pu:.07),rgba(COL.info,f?.75+.25*pu:.5),f?2.2:1.2);hits.push({pts,obj:{kind:'zone',z}});});
-  bays.forEach(b=>{poly(quad(b.x-.8,b.y,RACK_W+1.6,b.d,.01),rgba(bayTint(b),.07),null);});
-  if(L.calor){for(let j=0;j<22;j++)for(let i=0;i<36;i++){const v=heat[j*36+i];if(v<.05)continue;const k=clamp(v,0,1),c=k<.4?COL.ok:k<.75?COL.warn:COL.crit;poly(quad(i*4,j*4-6,4,4,.03),rgba(c,.1+.35*k),null);}}
-}
-function drawFlows(){
-  if(!L.fluxo)return;
-  FLOWS.forEach((f,fi)=>{
-    const pp=f.pts.map(p=>P(p[0],p[1],.05));
-    ctx.beginPath();ctx.moveTo(pp[0][0],pp[0][1]);for(let i=1;i<pp.length;i++)ctx.lineTo(pp[i][0],pp[i][1]);
-    ctx.strokeStyle=rgba(f.c,.14);ctx.lineWidth=6;ctx.stroke();
-    ctx.setLineDash([5,9]);ctx.lineDashOffset=-tnow*22;ctx.strokeStyle=rgba(f.c,.7);ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
-    const seg=[];let tot=0;for(let i=1;i<f.pts.length;i++){const l=Math.hypot(f.pts[i][0]-f.pts[i-1][0],f.pts[i][1]-f.pts[i-1][1]);seg.push(l);tot+=l;}
-    for(let k=0;k<4;k++){let d=((tnow*8+k*tot/4+fi*7)%tot);let i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++;}
-      const a=f.pts[i],b=f.pts[i+1],u=d/seg[i];const q=P(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,.6);
-      const g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],8);g.addColorStop(0,rgba(f.c,.95));g.addColorStop(1,rgba(f.c,0));ctx.fillStyle=g;ctx.fillRect(q[0]-8,q[1]-8,16,16);}
-  });
-}
-// pilhas das áreas: altura proporcional ao volume real de cada área (escala visual)
-const stackOf=(n,cells,maxH)=>Array.from({length:cells},(_,i)=>clamp(Math.round(n*maxH/cells)-(i%3===2?1:0),0,maxH));
-const STK={blo:stackOf(RT.total_registros/12,15,4),mkt:stackOf(MKT.length/12,10,4),dev:stackOf(DV.total_registros/60,6,4),ava:stackOf(AV_TOT.registros/30,6,4)};
-function collectObjects(){
-  const O=[];
-  bays.forEach(b=>O.push({d:depth(b.x+RACK_W/2,b.y+b.d/2),draw:()=>{
-    const lh=RACK_H/b.niveis, isSel=sel&&sel.kind==='bay'&&sel===b, isCor=sel&&sel.kind==='bay'&&sel.letter===b.letter, isHov=hover===b;
-    const faces=[];
-    for(let l=0;l<b.niveis;l++){
-      const lc=levelColor(b,l), z=l*lh;
-      if(!lc){if(b.lv[l].tot)faces.push(...box(b.x+.15,b.y+.15,z,RACK_W-.3,b.d-.3,.18,COL.dim,.45,{edge:'rgba(120,140,170,.35)',lw:.4}));continue;}
-      faces.push(...box(b.x+.15,b.y+.15,z+.04,RACK_W-.3,b.d-.3,lh*.82,lc[0],lc[1],{edge:rgba(lc[0],.35),lw:.4}));
-    }
-    faces.push(...box(b.x,b.y,0,RACK_W,b.d,RACK_H,COL.glass,0,{wire:true,edge:isSel?'rgba(255,255,255,.95)':isCor?'rgba(255,255,255,.45)':isHov?'rgba(160,220,255,.8)':'rgba(110,180,255,.18)',lw:isSel?1.6:.6}));
-    hits.push({faces,obj:b});
-  }}));
-  const stacks=(z,arr,cols)=>{const rows=Math.ceil(arr.length/cols),cw=z.w/cols,cd=z.d/rows;
-    arr.forEach((v,i)=>{const x=z.x+(i%cols)*cw+.6,y=z.y+Math.floor(i/cols)*cd+.6;
-      O.push({d:depth(x+cw/2,y+cd/2),draw:()=>{for(let k=0;k<v;k++)box(x,y,k*1.15,cw-1.2,cd-1.2,1.05,k===v-1?COL.info:COL.pallet,.55,{edge:rgba(COL.info,.35),lw:.5,topB:k===v-1?1:.9});}});});};
-  stacks(Z.blo,STK.blo,5);
-  {const z=Z.mkt, mw=z.w/6, sd=z.d/5, lh=1.05, mxq=Math.max(1,...MKT.filter(e=>/^[A-E]\d{4}$/.test(e.endereco)).map(e=>e.quantidade));
-    ['A','B','C','D','E'].forEach((s,si)=>{for(let m=1;m<=6;m++){const x=z.x+(m-1)*mw+.25,y=z.y+si*sd+.3;
-      O.push({d:depth(x+mw/2,y+sd/2),draw:()=>{const faces=[];for(let ps=1;ps<=5;ps++){const a=`${s}${pad(m)}${pad(ps)}`,e=MKT_BY[a],isS=sel&&sel.kind==='mkt'&&sel.end===a;
-        if(e){faces.push({a,f:box(x,y,(ps-1)*lh,mw-.5,sd-.6,lh*.85,COL.blue,.25+.65*Math.sqrt(e.quantidade/mxq),{edge:isS?'rgba(255,255,255,.95)':rgba(COL.blue,.5),lw:isS?1.6:.5})});}
-        else box(x,y,(ps-1)*lh,mw-.5,sd-.6,lh*.85,COL.glass,0,{wire:true,edge:'rgba(110,180,255,.12)',lw:.4});}
-        faces.forEach(o=>hits.push({faces:o.f,obj:{kind:'mkt',end:o.a}}));}});}});
-    const ch=MKT_BY['ZCHÃO'];if(ch)O.push({d:depth(z.x+z.w/2,z.y+z.d+.8),draw:()=>{const f=box(z.x+.3,z.y+z.d+.2,0,z.w-.6,1.2,.5,COL.info,.55,{edge:rgba(COL.info,.6),lw:.6});hits.push({faces:f,obj:{kind:'mkt',end:'ZCHÃO'}});}});}
-  stacks(Z.dev,STK.dev,2);stacks(Z.ava,STK.ava,2);
-  [['rec',S.rec],['conf',S.conf],['cons',S.cons],['exp',S.exp]].forEach(([id,n])=>{
-    const z=Z[id],cols=12,cells=cols*4;
-    for(let i=0;i<Math.min(n,cells*2);i++){const k=i%cells,lv=Math.floor(i/cells);const x=z.x+1+(k%cols)*2.4,y=z.y+1.2+Math.floor(k/cols)*2.4;
-      O.push({d:depth(x+.8,y+.8)+lv*.01,draw:()=>box(x,y,lv*1.25,1.7,1.7,1.15,COL.pallet,.62,{edge:'rgba(255,200,140,.25)',lw:.4})});}
-  });
-  docks.forEach(d=>{
-    const x=dockX(d.n), s=dockStatus(d), c=s==='idle'?COL.dim:COL[s];
-    O.push({d:depth(x+2,0),draw:()=>{const pts=[P(x,0,0),P(x+4,0,0),P(x+4,0,4.6),P(x,0,4.6)];
-      poly(pts,rgba(c,s==='idle'?.08:.22),rgba(c,.9),sel===d?2:1.1);poly(quad(x,-1.4,4,1.4,.03),rgba(c,.25),null);hits.push({faces:[pts],obj:d});}});
-  });
-  if(L.carretas){
-    const trucks=[...docks.filter(d=>d.truck).map(d=>({tr:d.truck,d})),...S.yard.map((tr,i)=>({tr,yard:i})),...S.leaving.map(tr=>({tr}))];
-    trucks.forEach(({tr,d,yard})=>{
-      if(yard!=null&&!tr.anim){const p={x:4+yard*5.4,y:-43};tr.px+=(p.x-tr.px)*.08;tr.py+=(p.y-tr.py)*.08;}
-      const x=tr.px,y=tr.py;
-      O.push({d:depth(x+1.3,y+7),draw:()=>{
-        const s=d?dockStatus(d):'idle',c=d?COL[s]||COL.blue:COL.glass,a=tr.alpha;
-        const f1=box(x,y,.6,2.6,14,4,COL.glass,.22*a,{edge:rgba(c,.75*a),lw:sel===tr||sel===d?1.8:.9,topB:1});
-        poly(quad(x+.2,y+.3,2.2,13.4,4.62),rgba(c,.28*a),null);
-        const f2=box(x+.1,y-3.2,0,2.4,2.8,3.3,COL.blue2,.4*a,{edge:rgba(COL.blue,.6*a),lw:.7});
-        if(d&&(d.state==='descarga'||d.state==='carregamento')){const q=P(x+1.3,y+14,.5);ctx.fillStyle=rgba(c,.5+.4*Math.sin(tnow*6));ctx.beginPath();ctx.arc(q[0],q[1],2.2,0,7);ctx.fill();}
-        hits.push({faces:[...f1,...f2],obj:d||tr});
-      }});
-    });
-  }
-  if(L.frota){
-    forks.forEach(f=>{
-      O.push({d:depth(f.x,f.y)+.3,draw:()=>{
-        if(f.trail.length>2){ctx.beginPath();f.trail.forEach((p,i)=>{const q=P(p[0],p[1],.08);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.strokeStyle='rgba(31,182,255,.35)';ctx.lineWidth=2;ctx.stroke();}
-        const idle=f.act<=0, cong=forkCongested(f), c=idle?COL.dim:cong?COL.warn:f.carry?COL.ok:COL.blue;
-        const g=P(f.x,f.y,.05);const gr=ctx.createRadialGradient(g[0],g[1],0,g[0],g[1],14*cam.zoom);gr.addColorStop(0,rgba(c,idle?.15:.5));gr.addColorStop(1,rgba(c,0));ctx.fillStyle=gr;ctx.fillRect(g[0]-16*cam.zoom,g[1]-16*cam.zoom,32*cam.zoom,32*cam.zoom);
-        const w=f.dir==='x'?2.2:1.4,dd=f.dir==='x'?1.4:2.2;
-        const faces=box(f.x-w/2,f.y-dd/2,0,w,dd,1.3,c,.75,{edge:rgba(c,.9),lw:.8});
-        box(f.x-.3,f.y-.3,1.3,.6,.6,1.6,COL.glass,.35,{edge:'rgba(200,230,255,.5)',lw:.5});
-        if(f.carry)box(f.x-.7,f.y-.7,1.9,1.4,1.4,1,COL.pallet,.9,{edge:'rgba(255,200,140,.6)',lw:.5});
-        hits.push({faces,obj:f});
-      }});
-    });
-  }
-  for(let x=0;x<=BW;x+=28)[0,BD].forEach(y=>O.push({d:depth(x,y),draw:()=>{const a=P(x,y,0),b=P(x,y,12);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle='rgba(31,182,255,.22)';ctx.lineWidth=1;ctx.stroke();}}));
-  return O;
-}
-function forkCongested(f){return f.y>23&&forks.filter(o=>o.y>23&&Math.abs(o.x-f.x)<2).length>=3;}
-const LABEL_FONT='700 9.5px SFMono-Regular,Consolas,monospace';
-function holoLabel(x,y,z,text,c,sub){
-  const p=P(x,y,z),b=P(x,y,0);
-  ctx.strokeStyle=rgba(c,.35);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();
-  ctx.font=LABEL_FONT;
-  const w=ctx.measureText(text).width+(sub?ctx.measureText(sub).width+8:0)+12;
-  ctx.fillStyle='rgba(4,10,22,.78)';ctx.strokeStyle=rgba(c,.7);
-  ctx.beginPath();ctx.roundRect?ctx.roundRect(p[0]-w/2,p[1]-16,w,15,4):ctx.rect(p[0]-w/2,p[1]-16,w,15);ctx.fill();ctx.stroke();
-  ctx.fillStyle='#e6f2ff';ctx.textBaseline='middle';ctx.fillText(text,p[0]-w/2+6,p[1]-8.5);
-  if(sub){ctx.fillStyle=rgba(c,1);ctx.fillText(sub,p[0]-w/2+6+ctx.measureText(text).width+8,p[1]-8.5);}
-}
-function pin(x,y,z,c,h=4){
-  const pulse=.5+.5*Math.sin(tnow*4);const a=P(x,y,z),b=P(x,y,z+h+pulse);
-  ctx.strokeStyle=rgba(c,.8);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
-  ctx.fillStyle=rgba(c,.9);ctx.beginPath();ctx.moveTo(b[0],b[1]-6);ctx.lineTo(b[0]+4,b[1]);ctx.lineTo(b[0],b[1]+6);ctx.lineTo(b[0]-4,b[1]);ctx.closePath();ctx.fill();
-  const g=ctx.createRadialGradient(b[0],b[1],0,b[0],b[1],16);g.addColorStop(0,rgba(c,.45*pulse+.1));g.addColorStop(1,rgba(c,0));ctx.fillStyle=g;ctx.fillRect(b[0]-16,b[1]-16,32,32);
-}
-function corLabel(c){
-  if(MODE==='inv'){const a=ACC[c.corredor];return a?[COL[accSt(a.acuracidade)],pc(a.acuracidade)]:[COL.dim,'n/aud.'];}
-  const o=corOcc(c);return [COL[st(o)],Math.round(o*100)+'%'];
-}
-function drawLabels(){
-  ctx.strokeStyle='rgba(31,182,255,.25)';ctx.lineWidth=1;path(quad(0,0,BW,BD,12));ctx.stroke();
-  const top=RACK_H+.3;
-  if(MODE==='giro'){HOT.forEach(h=>{const b=bays.find(x=>x.letter===h.cor&&h.vaga>=x.v0&&h.vaga<=x.v1);if(b)pin(b.x+RACK_W/2,b.y+b.d/2,top,COL.blue,2+8*h.registros/HOTMAX);});}
-  else if(MODE==='inv'){IV.piores_acuracidades.filter(a=>a.acuracidade<.97).forEach(a=>{const r=COR.findIndex(c=>c.corredor===a.rua);if(r>=0)pin(rackX(r)+RACK_W/2,BAY0+2,top,COL.crit);});}
-  else COR.forEach((c,r)=>{if(corOcc(c)>.95)pin(rackX(r)+RACK_W/2,BAY0+2,top,COL.crit);});
-  if(!L.rotulos)return;
-  ZONES.forEach(z=>{const i=zoneInfo(z);holoLabel(z.x+z.w/2,z.y+z.d/2,z.id==='blo'||z.id==='mkt'?7:5,z.name,COL.info,i.v);});
-  COR.forEach((c,r)=>{if(cam.zoom<1.25&&r%2)return;const [col,t]=corLabel(c);holoLabel(rackX(r)+RACK_W/2,BAY0-1.5,RACK_H+2+(r%2)*1.8,c.corredor,col,t);});
-  if(cam.zoom>1.3)docks.forEach(d=>{const p=P(dockX(d.n)+2,0,5.6);ctx.font='700 9px monospace';ctx.fillStyle=d.tipo==='REC'?'#1fb6ff':'#ff8a1f';ctx.textAlign='center';ctx.fillText(d.id,p[0],p[1]);ctx.textAlign='left';});
-  if(cam.zoom>1.4&&L.frota)forks.forEach(f=>{const p=P(f.x,f.y,3.4);ctx.font='700 8.5px monospace';ctx.fillStyle='rgba(230,242,255,.85)';ctx.textAlign='center';ctx.fillText(f.op,p[0],p[1]);ctx.textAlign='left';});
-  holoLabel(60,-30,3,'PÁTIO',COL.blue,S.yard.length+' na fila');
-}
-function render(){
-  setupCam();
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  const g=ctx.createRadialGradient(W/2,H*.55,10,W/2,H*.55,Math.max(W,H)*.7);g.addColorStop(0,'rgba(31,182,255,.10)');g.addColorStop(1,'rgba(31,182,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  hits=[];drawFloor();drawFlows();
-  const O=collectObjects();O.sort((a,b)=>a.d-b.d);O.forEach(o=>o.draw());
-  drawLabels();
-}
-
-/* ---------- interação 3D ---------- */
-function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const xi=pts[i][0],yi=pts[i][1],xj=pts[j][0],yj=pts[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
-function hitTest(x,y){for(let i=hits.length-1;i>=0;i--){const h=hits[i];const fs=h.faces||[h.pts];for(const f of fs)if(inPoly(x,y,f))return h.obj;}return null;}
-let drag=null;
-cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId);});
-cv.addEventListener('pointermove',e=>{
-  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
-  if(drag&&!pinch){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;
-    if(drag.moved){camT.yaw+=dx*.006;camT.pitch=clamp(camT.pitch-dy*.004,.45,1.55);cam.yaw=camT.yaw;cam.pitch=camT.pitch;drag.x=e.clientX;drag.y=e.clientY;setCamBtn(null);orbit=false;}return;}
-  hover=hitTest(mx,my);const tip=$('#tip');
-  if(hover){tip.style.display='block';tip.style.left=mx+'px';tip.style.top=my+'px';tip.innerHTML=tipText(hover);cv.style.cursor='pointer';}else{tip.style.display='none';cv.style.cursor='';}
-});
-cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const r=cv.getBoundingClientRect(),o=hitTest(e.clientX-r.left,e.clientY-r.top);if(o&&o.kind==='mkt')selectMkt(o.end);else select(o);}drag=null;});
-cv.addEventListener('pointerleave',()=>{hover=null;$('#tip').style.display='none';});
-cv.addEventListener('wheel',e=>{e.preventDefault();camT.zoom=clamp(camT.zoom*Math.exp(-e.deltaY*.0012),.6,4);setCamBtn(null);},{passive:false});
-cv.addEventListener('dblclick',()=>setCam('geral'));
-/* zoom: botões, teclado, pinça (2 dedos) e mapa ampliado */
-const zoomBy=f=>{camT.zoom=clamp(camT.zoom*f,.6,4);setCamBtn(null);};
-const twinEl=document.getElementById('p-twin');
-function setMax(on){
-  twinEl.classList.toggle('twin-max',on);document.body.classList.toggle('has-max',on);
-  $('#zMax').textContent=on?'✕':'⛶';$('#zMax').title=on?'Fechar mapa ampliado (Esc)':'Ampliar o mapa (F)';
-  try{if(on&&twinEl.requestFullscreen&&!document.fullscreenElement)twinEl.requestFullscreen().catch(()=>{});
-      if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}
-}
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&twinEl.classList.contains('twin-max'))setMax(false);});
-$('#zoomCtl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z;
-  if(z==='in')zoomBy(1.3);else if(z==='out')zoomBy(1/1.3);else if(z==='reset'){setCam('geral');}else setMax(!twinEl.classList.contains('twin-max'));});
-document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;
-  if(e.key==='Escape'&&twinEl.classList.contains('twin-max'))setMax(false);
-  else if(e.key==='+'||e.key==='=')zoomBy(1.3);else if(e.key==='-')zoomBy(1/1.3);
-  else if(e.key==='0'){setCam('geral');}
-  else if(e.key==='f'||e.key==='F')setMax(!twinEl.classList.contains('twin-max'));});
-const touches=new Map();let pinch=null;
-cv.addEventListener('pointerdown',e=>{touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2){const [a,b]=[...touches.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:camT.zoom};drag=null;}});
-cv.addEventListener('pointermove',e=>{if(!touches.has(e.pointerId))return;touches.set(e.pointerId,[e.clientX,e.clientY]);
-  if(pinch&&touches.size===2){const [a,b]=[...touches.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);camT.zoom=clamp(pinch.z*d/Math.max(1,pinch.d),.6,4);cam.zoom=camT.zoom;setCamBtn(null);}});
-['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,e=>{touches.delete(e.pointerId);if(touches.size<2)pinch=null;}));
-function tipText(o){
-  if(o.kind==='bay')return `${o.id} · ${o.occ}/${o.op} ocupadas${o.pick?' · '+o.pick+' picking':''}${o.inop-o.pick?' · '+(o.inop-o.pick)+' inop.':''}`;
-  if(o.kind==='dock')return `${o.id} · ${o.truck?o.truck.carrier:'livre'}`;
-  if(o.kind==='fork')return `${o.op} · ${o.task}`;
-  if(o.kind==='truck')return `${o.carrier} · ${o.tipo==='REC'?'recebimento':'expedição'}`;
-  if(o.kind==='zone'){const i=zoneInfo(o.z);return `${o.z.name} · ${i.v}`;}
-  if(o.kind==='mkt'){const e=MKT_BY[o.end];return `Marketing ${o.end} · ${nf(e.quantidade)} un · ${e.produtos_distintos} produtos`;}
-  return '';
-}
-function select(o){
-  sel=o;
-  document.querySelectorAll('.cell.sel').forEach(e=>e.classList.remove('sel'));
-  if(o&&o.kind==='bay'){const el=document.querySelector(`.cell[data-c="${o.letter}"]`);el&&el.classList.add('sel');}
-  renderDetail();
-}
-function focusOn(x,y,zoom){camT.tx=x;camT.ty=y;camT.zoom=zoom;setCamBtn(null);}
-function setCamBtn(k){document.querySelectorAll('#camSeg button').forEach(b=>b.classList.toggle('on',b.dataset.c===k||(b.dataset.c==='orbita'&&orbit)));}
-function setCam(k){if(k==='orbita'){orbit=!orbit;setCamBtn(null);return;}Object.assign(camT,PRESETS[k]);setCamBtn(k);}
-$('#camSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCam(b.dataset.c);});
-function setMode(m){MODE=m;document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));updateLegend();}
-$('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m);});
-$('#layerSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L[b.dataset.l]=!L[b.dataset.l];b.classList.toggle('on',L[b.dataset.l]);updateLegend();});
-function updateLegend(){
-  $('#legend').innerHTML=MODE==='ocup'
-    ?`<span><i style="background:var(--green)"></i>Normal &lt;80%</span><span><i style="background:var(--yellow)"></i>Alerta 80–92%</span><span><i style="background:var(--red)"></i>Gargalo &gt;92%</span><span><i style="background:#a78bfa"></i>Picking</span><span><i style="background:#465f8c"></i>Inoperante</span>`
-    :MODE==='giro'?`<span><i style="background:var(--blue)"></i>Top 20 endereços mais movimentados</span><span><i style="background:#28405f"></i>Demais</span>`
-    :`<span><i style="background:var(--green)"></i>Acurácia ≥99%</span><span><i style="background:var(--yellow)"></i>97–99%</span><span><i style="background:var(--red)"></i>&lt;97%</span>`;
-  $('#twinSub').textContent=`CAMADA ${MODE==='ocup'?'OCUPAÇÃO POR NÍVEL':MODE==='giro'?'GIRO · ENDEREÇOS MAIS MOVIMENTADOS':'INVENTÁRIO CÍCLICO · ACURÁCIA POR RUA'}${L.calor?' + TÉRMICO':''} · ARRASTE PARA GIRAR`;
-  $('#twinNote').textContent=`Racks = foto real posição a posição (${GEN.slice(8,10)}/${GEN.slice(5,7)}) · movimento ilustrativo, no ritmo dos dados`;
-}
-
-/* =====================================================================
-   Painéis
-   ===================================================================== */
-function dockStatus(d){if(d.state==='livre')return 'idle';return d.tipo==='REC'?'ok':'info';}
-const STATE_LBL={manobra:'Manobra',descarga:'Descarga',carregamento:'Carregando',conferencia:'Conferência',lacre:'Lacre / NF'};
-const RECMEAN=sum(RECDAYS.map(d=>recDay(d).carretas))/RECDAYS.length;
-function renderDocks(){
-  $('#yard').innerHTML=['1° TURNO','2° TURNO','3° TURNO'].map(t=>`<span class="rec">${t.replace('° TURNO','º turno')} · ${REC_TURNO[t]||0}</span>`).join('');
-  const lim=RP.playing?today():EXP1, days=RECDAYS.filter(d=>d<=lim).reverse();
-  const vr=RC.valor_total_recebido;
-  $('#recTag').textContent=`EG→GLP · R$ ${nf(vr.valor_total/1e6,1)} mi · ${vr.total_nfs} NFs`;
-  const maxP=Math.max(...RECDAYS.map(d=>recDay(d).paletes));
-  let html=days.map(d=>{
-    const o=recDay(d), s=o.carretas>RECMEAN*1.3?'crit':o.carretas>RECMEAN?'warn':'ok';
-    const lbl=s==='crit'?'Pico':s==='warn'?'Acima da média':'Normal';
-    const tr=Object.entries(o.transp).sort((a,b)=>b[1]-a[1]);
-    const tu=Object.entries(o.turno).sort().map(([k,v])=>k.replace('° TURNO','º')+' '+v).join(' · ');
-    const cur=RP.playing&&d===today();
-    return `<div class="dock st-${s} ${cur?'sel':''}" data-day="${d}">
-      <div class="h"><span class="id">${dBR(d)}</span><span class="ty">${tr[0][0]}</span><span class="ty exp" style="${tr.length>1?'':'display:none'}">${tr[1]?tr[1][0]:''}</span><span class="chip" style="color:${CSS[s]}">${lbl}</span></div>
-      <div class="c"><span>${tr.map(([k,v])=>k+' '+v).join(' · ')}</span><span>${wd(d)} · ${tu}</span></div>
-      <div class="m"><div>Carretas<b class="${s}">${o.carretas}</b></div><div>Paletes<b>${nf(o.paletes)}</b></div><div>Qtd enviada<b>${nk(o.qtd)}</b></div></div>
-      <div class="bar"><i style="width:${o.paletes/maxP*100}%;background:${CSS[s]};box-shadow:0 0 8px ${CSS[s]}"></i></div></div>`;
-  }).join('');
-  $('#docks').innerHTML=html||'<div class="dock free"><div class="h"><span class="id">—</span><span class="chip" style="color:var(--muted)">sem carretas ainda</span></div></div>';
-}
-
-function ring(id,v,c){const r=22,C=2*Math.PI*r;const el=$(id);el.style.strokeDasharray=`${C*v} ${C}`;el.style.stroke=c;el.style.filter=`drop-shadow(0 0 4px ${c})`;}
-function renderTower(){
-  const i=RP.i, e=EC[i];
-  const car=RP.playing?RCc[i].carretas:REC_TOT.carretas, plt=RP.playing?RCc[i].paletes:REC_TOT.paletes;
-  const tp=RP.playing?transpC[i]:REC_TRANSP;
-  $('#k-wait').textContent=nf(car);
-  $('#k-wait-s').textContent=(Object.entries(tp).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k} ${v}`).join(' · ')||'—');
-  $('#k-unl').textContent=nf(plt);$('#k-unl-s').textContent=car?`${nf(plt/car,1)} plt/carreta · ${nk(RP.playing?RCc[i].qtd:REC_TOT.qtd)} un`:'—';
-  $('#k-done').textContent=nf(e.faturados);$('#k-done-s').textContent=`de ${nf(e.pedidos)} pedidos · ${nf(e.pedidos-e.faturados)} pendentes`;
-  $('#k-docks').textContent=pc(AR.taxa_ocupacao);$('#k-docks').className='v '+st(AR.taxa_ocupacao);
-  $('#k-segs').innerHTML=COR.map(c=>{const s=st(corOcc(c));return `<i title="${c.corredor} · ${pc(corOcc(c))}" style="background:${CSS[s]};box-shadow:0 0 6px ${CSS[s]}"></i>`;}).join('');
-  const pr=e.com_status?1-e.atrasados/e.com_status:0, at=e.qtd_pedida?e.qtd_entregue/e.qtd_pedida:0;
-  $('#k-sla').textContent=pc(pr);$('#k-sla-s').textContent=`${nf(e.atrasados)} atrasados de ${nf(e.com_status)}`;ring('#r-sla',pr,pr>=.95?'var(--green)':pr>=.9?'var(--yellow)':'var(--red)');
-  $('#k-ns').textContent=pc(at);ring('#r-ns',at,at>=.97?'var(--green)':at>=.94?'var(--yellow)':'var(--red)');
-  $('#clock').textContent=dBRY(today());
-  $('#shiftLbl').textContent=RP.playing?`REPLAY · dia ${RP.i+1}/${DAYS.length} · ${wd(today())}`:'PERÍODO COMPLETO';
-}
-
-const rankEls={};
-function rankList(el,items,key,fmt,color){
-  const max=Math.max(...items.map(i=>i.v),1);el.style.height=items.length*24+'px';
-  const keep=new Set(items.map(it=>key+it.id));
-  Object.keys(rankEls).filter(k=>k.startsWith(key)&&!keep.has(k)).forEach(k=>{rankEls[k].remove();delete rankEls[k];});
-  items.forEach((it,i)=>{
-    let r=rankEls[key+it.id];
-    if(!r){r=document.createElement('div');r.className='rrow';r.innerHTML='<span class="p"></span><span class="n"></span><span class="v"></span><span class="b"><i></i></span>';r.style.transform=`translateY(${items.length*24}px)`;el.appendChild(r);rankEls[key+it.id]=r;}
-    requestAnimationFrame(()=>r.style.transform=`translateY(${i*24}px)`);r.classList.toggle('first',i===0);
-    r.children[0].textContent=i+1;r.children[1].innerHTML=it.name;r.children[2].textContent=fmt(it.v);
-    const c=color(it.v,i);r.children[3].firstChild.style.width=(it.v/max*100)+'%';r.children[3].firstChild.style.background=c;r.children[3].firstChild.style.boxShadow=`0 0 6px ${c}`;
-  });
-}
-const HOURS=MV.movimentacoes_por_hora_do_dia, HK=Object.keys(HOURS).map(Number).sort((a,b)=>a-b), HAVG=sum(Object.values(HOURS))/HK.length;
-function renderProd(){
-  const i=RP.i, d=today();
-  $('#prodTag').textContent=RP.playing?`dia ${dBR(d)}`:'período completo';
-  if(RP.playing){
-    const m=MD[i].mov;
-    $('#p-rec').textContent=nf(m);$('#p-rec-s').textContent=`no dia · média ${nf(MOV_AVG)}/dia`;
-    $('#p-rec').className='v '+(m>MOV_AVG+1.5*MOV_SD?'crit':m&&m<MOV_AVG-1.5*MOV_SD?'warn':'info');
-    $('#p-plt').textContent=nf(CONFT[i]);$('#p-plt-s').textContent=`linhas no dia · ${nf(E[i].pedidos)} pedidos`;
-  } else {
-    $('#p-rec').textContent=nf(MV.total_movimentacoes);$('#p-rec').className='v info';$('#p-rec-s').textContent=`${dBR(MOV0)}–${dBR(MOV1)} · ${MV.operadores_ativos} usuários`;
-    $('#p-plt').textContent=nf(sum(CONFT));$('#p-plt-s').textContent=`linhas conferidas no período`;
-  }
-  const cad=MV.tempo_medio_por_movimentacao.proxy_cadencia_minutos;
-  $('#p-un').textContent=nf(cad.mediana,1)+' min';$('#p-un-s').textContent=`mediana entre movimentos · média ${nf(cad.media,1)}`;
-  const curH=HK[0]+Math.floor(clamp(S.dayT/L_DAY(),0,.999)*HK.length), mx=Math.max(...Object.values(HOURS));
-  $('#hours').innerHTML=HK.map(h=>{const v=HOURS[h],isCur=h===curH;
-    const c=isCur?'linear-gradient(to top,rgba(31,182,255,.3),#1fb6ff)':v>=HAVG?'linear-gradient(to top,rgba(34,245,154,.2),rgba(34,245,154,.85))':'linear-gradient(to top,rgba(255,210,63,.2),rgba(255,210,63,.85))';
-    return `<div title="${pad(h)}h · ${nf(v)} movimentações" style="height:${v/mx*100}%;background:${c};${isCur?'box-shadow:0 0 12px rgba(31,182,255,.6)':''}"></div>`;}).join('')+`<span class="meta" style="bottom:${HAVG/mx*100}%"></span>`;
-  $('#hlab').innerHTML=HK.map(h=>`<span>${h%2?'':pad(h)}</span>`).join('');
-  const t=RP.playing?turnoC[i]:REC_TURNO, tt=sum(Object.values(t))||1, tmax=Math.max(0,...Object.values(t));
-  $('#shifts').innerHTML=['1° TURNO','2° TURNO','3° TURNO'].map(k=>{const v=t[k]||0,top=v===tmax&&v>0;
-    return `<div class="${top?'cur':''}">${k.replace('° TURNO','º turno')}<b class="${top?'info':''}">${nf(v)}</b>carretas · ${nf(v/tt*100,0)}%</div>`;}).join('');
-  const mc=MC[i];
-  rankList($('#rkOp'),Object.entries(mc.user).map(([k,v])=>({id:clean(k),name:opName(k),v})).sort((a,b)=>b.v-a.v).slice(0,6),'op',v=>nf(v),(v,j)=>j===0?'var(--yellow)':'var(--blue)');
-  rankList($('#rkEmp'),Object.entries(CC[i]).map(([k,v])=>({id:k,name:k.replace('integral.',''),v})).sort((a,b)=>b.v-a.v).slice(0,6),'cf',v=>nk(v),(v,j)=>j===0?'var(--yellow)':'var(--green)');
-  const tp=mc.tipo;
-  $('#os').innerHTML=`<div>Entradas<b>${nf(tp.STOCKENTRY||0)}</b></div><div>Saídas<b class="info">${nf(tp.STOCKOUT||0)}</b></div><div>Transf. saída<b>${nf(tp.TRANSFERLOCATION_OUT||0)}</b></div><div>Transf. entrada<b>${nf(tp.TRANSFERLOCATION_ENTRY||0)}</b></div>`;
-  $('#prodStamp').textContent=`acumulado ${dBR(MOV0)}–${dBR(RP.playing?d:MOV1)}`;
-}
-
-function renderStock(){
-  $('#stockMode').textContent=MODE==='ocup'?'ocupação por corredor':MODE==='giro'?'endereços mais movimentados':'acurácia do inventário';
-  const hotBy={};HOT.forEach(h=>hotBy[h.cor]=(hotBy[h.cor]||0)+h.registros);const hm=Math.max(1,...Object.values(hotBy));
-  let h='';
-  [COR.slice(0,10),COR.slice(10)].forEach((row,ri)=>{h+=`<span class="rl">${ri?'11+':'1–10'}</span>`;
-    row.forEach(c=>{const o=corOcc(c),a=ACC[c.corredor];let col,al,txt,warn=false;
-      if(MODE==='ocup'){col=COL[st(o)];al=.25+.65*o;txt=Math.round(o*100);warn=o>.95;}
-      else if(MODE==='giro'){col=COL.blue;al=.15+.8*((hotBy[c.corredor]||0)/hm);txt=nk(hotBy[c.corredor]||0);}
-      else{col=a?COL[accSt(a.acuracidade)]:COL.dim;al=a?.7:.3;txt=a?nf(a.acuracidade*100,1):'—';warn=a&&a.acuracidade<.97;}
-      h+=`<div class="cell cell-t ${warn?'rup':''} ${sel&&sel.letter===c.corredor?'sel':''}" data-c="${c.corredor}" title="Corredor ${c.corredor} · ${c.ocupadas}/${c.operacional} posições operacionais · ${pc(o)}${a?' · acurácia '+pc(a.acuracidade):''}" style="background:${rgba(col,al)}"><b>${c.corredor}</b>${txt}</div>`;});
-    for(let k=row.length;k<10;k++)h+='<span></span>';});
-  $('#heat').innerHTML=h;
-  $('#ruas').innerHTML=[...COR].sort((a,b)=>corOcc(b)-corOcc(a)).map(c=>{const o=corOcc(c),s=st(o);
-    return `<div class="rua"><span>COR ${c.corredor}</span><div class="bar"><i style="width:${o*100}%;background:${CSS[s]};box-shadow:0 0 6px ${CSS[s]}"></i></div><span><b class="${s}">${pc(o)}</b> · ${c.ocupadas}/${c.operacional}</span></div>`;}).join('');
-  const par=AR.estoque_potencialmente_parado, bg=AR.produtos_baixo_giro, pi=IV.piores_acuracidades;
-  $('#alerts').innerHTML=`
-    <div><div class="hd crit">Parados<b>${par.length}</b></div><ul>${par.slice(0,3).map(p=>`<li title="${clean(p.descricao)} · ${nf(p.qtd)} un"><b>${p.dias_desde_ultima_requisicao}d</b>${clean(p.descricao)}</li>`).join('')}</ul></div>
-    <div><div class="hd alert">Baixo giro<b>${bg.length}</b></div><ul>${bg.slice(0,3).map(p=>`<li><b>${p.produto}</b>giro ${nf(p.giro_aproximado,2)} · ${nk(p.estoque_atual)} un</li>`).join('')}</ul></div>
-    <div><div class="hd warn">Acurácia<b>${pc(IV.acuracidade_media)}</b></div><ul>${pi.slice(0,3).map(a=>`<li data-c="${a.rua}"><b>Rua ${a.rua}</b>${pc(a.acuracidade)} · ${a.divergencia} div.</li>`).join('')}</ul></div>`;
-  $('#areas').innerHTML=`<div>Estoque GLP<b class="info">${nk(AR.volume_total_em_estoque)}</b></div><div>Marketing<b>${nk(MK.quantidade_total_em_estoque)}</b></div><div>Picking N1<b style="color:#a78bfa">${nf(PICK_TOT)} pos.</b></div><div>Inoperantes<b class="crit">${nf(AR.posicoes_inoperantes-PICK_TOT)} pos.</b></div><div>Sem saída<b class="warn">${AR.produtos_sem_movimentacao_no_periodo.qtd_produtos} prod.</b></div>`;
-  const abc=AR.abc_produtos_por_volume_estoque;
-  $('#stockTot').innerHTML=`${nf(AR.posicoes_ocupadas)}/${nf(AR.capacidade_operacional)} · ${nf(AR.posicoes_livres)} livres · ABC ${abc.A}/${abc.B}/${abc.C}`;
-}
-function pickCor(letter){const r=COR.findIndex(x=>x.corredor===letter);if(r<0)return;const bs=bays.filter(x=>x.rua===r);select(bs[Math.floor(bs.length/2)]);focusOn(rackX(r)+RACK_W/2,46,2.2);}
-
-/* ---------- previsões (estimativa linear sobre o realizado — sinalizada como tal) ---------- */
-function avgLast(i,n){const a=E.slice(Math.max(0,i-n+1),i+1);return sum(a.map(o=>o.pedidos))/Math.max(1,a.length);}
-function renderForecast(){
-  const i=RP.i, d=today(), ym=d.slice(0,7), dim=new Date(+d.slice(0,4),+d.slice(5,7),0).getDate(), day=+d.slice(8,10);
-  const mtd=sum(DAYS.map((x,k)=>x.slice(0,7)===ym&&k<=i?E[k].pedidos:0));
-  const proj=Math.round(mtd/day*dim);
-  $('#f-shift').textContent=nf(day===dim?mtd:proj);$('#f-shift').className='v '+(day===dim?'ok':'info');
-  $('#f-shift-s').textContent=day===dim?`${ym.slice(5)}/${ym.slice(0,4)} · fechado (real)`:`${ym.slice(5)}/${ym.slice(0,4)} · ${nf(mtd)} até ${dBR(d)} · estimativa`;
-  const w=E.slice(Math.max(0,i-6),i+1), wp=E.slice(Math.max(0,i-13),Math.max(0,i-6));
-  const ta=sum(w.map(o=>o.atrasados))/Math.max(1,sum(w.map(o=>o.com_status))), tp=sum(wp.map(o=>o.atrasados))/Math.max(1,sum(wp.map(o=>o.com_status)));
-  $('#f-day').textContent=pc(ta);$('#f-day').className='v '+(ta<=.1?'ok':ta<=.2?'warn':'crit');
-  $('#f-day-s').textContent=wp.length?`7 dias anteriores ${pc(tp)} · ${ta>tp?'▲ piora':'▼ melhora'}`:'—';
-  const ie=DATA.indices_eficiencia.armazenagem, cp2=ie.componentes;
-  $('#f-mr').textContent=nf(ie.score,1);$('#f-mr').className='v '+(ie.score>=80?'ok':ie.score>=60?'warn':'crit');
-  $('#f-mr-s').textContent=`armazenagem · ocupação saudável ${nf(cp2.ocupacao_saudavel.score,0)} · em giro ${pc(cp2.produtos_em_giro.valor_pct,0)}`;
-  const endD=new Date(+EXP1.slice(0,4),+EXP1.slice(5,7),0,12).toISOString().slice(0,10), N=Math.round((new Date(endD)-new Date(EXP0))/864e5)+1;
-  const a14=avgLast(i,14), cumReal=EC[i].pedidos, projEnd=cumReal+a14*(N-1-i);
-  const ymax=Math.max(projEnd*1.12,EC[DAYS.length-1].pedidos*1.1);
-  const X=k=>8+k/(N-1)*384, Y=v=>140-v/ymax*128;
-  const real=EC.slice(0,i+1).map((o,k)=>[X(k),Y(o.pedidos)]);
-  const band=[];for(let k=i;k<N;k++){const v=cumReal+a14*(k-i),e=(k-i)*a14*.18;band.push([X(k),Y(v+e),Y(v-e)]);}
-  const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-  const avgAll=EX.pedidos_recebidos/DAYS.length;
-  let grid='';const step=ymax>30000?10000:5000;for(let v=0;v<=ymax;v+=step)grid+=`<line x1="8" x2="392" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(60,170,255,.08)"/><text x="10" y="${Y(v)-2}" fill="#4a5f7c" font-size="8" font-family="monospace">${nk(v)}</text>`;
-  for(let k=0;k<N;k+=15){const dd=new Date(EXP0+'T12:00:00');dd.setDate(dd.getDate()+k);grid+=`<text x="${X(k)-8}" y="149" fill="#4a5f7c" font-size="8" font-family="monospace">${pad(dd.getDate())}/${pad(dd.getMonth()+1)}</text>`;}
-  $('#fchart').innerHTML=`<defs><linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1fb6ff" stop-opacity=".35"/><stop offset="1" stop-color="#1fb6ff" stop-opacity="0"/></linearGradient></defs>${grid}
-    <line x1="${X(0)}" y1="${Y(0)}" x2="${X(N-1)}" y2="${Y(avgAll*N)}" stroke="#ffd23f" stroke-width="1.4" stroke-dasharray="1.5 3"/>
-    <polygon points="${pts(band.map(p=>[p[0],p[1]]))} ${pts(band.map(p=>[p[0],p[2]]).reverse())}" fill="rgba(31,182,255,.1)"/>
-    <polygon points="${pts(real)} ${X(i)},${Y(0)} ${X(0)},${Y(0)}" fill="url(#fg)"/>
-    <polyline points="${pts(real)}" fill="none" stroke="#1fb6ff" stroke-width="2" style="filter:drop-shadow(0 0 4px #1fb6ff)"/>
-    <polyline points="${pts(band.map(p=>[p[0],(p[1]+p[2])/2]))}" fill="none" stroke="#1fb6ff" stroke-width="1.6" stroke-dasharray="5 4"/>
-    <line x1="${X(i)}" x2="${X(i)}" y1="6" y2="140" stroke="rgba(230,242,255,.35)" stroke-dasharray="2 3"/>
-    <circle cx="${X(i)}" cy="${Y(cumReal)}" r="3.5" fill="#1fb6ff"><animate attributeName="r" values="3;6;3" dur="1.6s" repeatCount="indefinite"/></circle>
-    <text x="${Math.min(X(i)+6,300)}" y="12" fill="#e6f2ff" font-size="8.5" font-family="monospace">${dBR(d)} · ${nf(cumReal)}</text>
-    <text x="330" y="${Math.max(10,Y(projEnd)-5)}" fill="#1fb6ff" font-size="9" font-family="monospace" font-weight="700">${nk(projEnd)}</text>`;
-  const vols=[0,1,2,3].map(k=>{const dd=new Date(d+'T12:00:00');dd.setDate(dd.getDate()+k*7+1);return {v:Math.round(a14*7),d:pad(dd.getDate())+'/'+pad(dd.getMonth()+1)};});
-  $('#f-vol').textContent=nf(sum(vols.map(x=>x.v)));
-  $('#vol').innerHTML=vols.map(x=>`<div><div class="vb"><i style="height:100%"></i></div><b>${nf(x.v)}</b>sem. ${x.d}</div>`).join('');
-}
-
-/* ---------- IA operacional: regras explícitas sobre os dados auditados ---------- */
-const SEVC={alta:'var(--red)',media:'var(--yellow)',baixa:'var(--blue)',gargalo:'var(--orange)',inv:'var(--green)',limite:'var(--muted)'};
-function buildInsights(){
-  const out=[], add=o=>out.push(o);
-  const atr=EX.pedidos_atrasados/EX.pedidos_com_status_transporte;
-  add({k:'atr',cat:atr>.1?'alta':'media',h:'Expedição · prazo',tipo:'regra: atraso > 10%',t:`${nf(EX.pedidos_atrasados)} pedidos atrasados (${pc(atr)} dos com status)`,d:`No prazo: ${pc(EX.pct_no_prazo_sobre_com_status)}. Exceções de transporte: ${Object.entries(QL.excecoes_transporte_categorias).map(([k,v])=>k.toLowerCase()+' '+v).join(', ')}.`,a:'Atacar primeiro as exceções "averiguar falha na entrega" com a transportadora.'});
-  const hi=COR.filter(c=>corOcc(c)>.95).sort((a,b)=>corOcc(b)-corOcc(a));
-  if(hi.length){const lo=[...COR].sort((a,b)=>corOcc(a)-corOcc(b)).slice(0,2);
-    add({k:'cap',cat:'alta',h:'Armazenagem · capacidade',tipo:'regra: corredor > 95%',t:`${hi.length} corredores acima de 95%: ${hi.map(c=>c.corredor+' '+pc(corOcc(c),0)).join(', ')}`,d:`${nf(AR.posicoes_livres)} posições livres no CD (${pc(AR.posicoes_livres/AR.capacidade_operacional)} do operacional).`,a:`Direcionar entradas para ${lo.map(c=>c.corredor+' ('+pc(corOcc(c),0)+')').join(' e ')}.`});}
-  IV.piores_acuracidades.filter(a=>a.acuracidade<.97).forEach(a=>add({k:'acc'+a.rua,cat:a.acuracidade<.95?'alta':'media',h:'Inventário cíclico',tipo:'regra: acurácia < 97%',t:`Rua ${a.rua} com acurácia de ${pc(a.acuracidade)}`,d:`${a.divergencia} divergências em ${nf(a.total)} itens contados (${a.auditorias} auditoria${a.auditorias>1?'s':''}).`,a:`Recontar a Rua ${a.rua} e revisar endereçamento dos itens divergentes.`}));
-  add({k:'inop',cat:'media',h:'Armazenagem · posições paradas',tipo:'fato observado',t:`${nf(AR.posicoes_inoperantes-PICK_TOT)} posições inoperantes (${pc((AR.posicoes_inoperantes-PICK_TOT)/AR.capacidade_total_posicoes)} da capacidade)`,d:`Fora as ${nf(PICK_TOT)} de picking no nível 1 (Z, A–G e H até o túnel). Maiores: `+COR.map(c=>[c.corredor,c.capacidade-c.operacional]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x.join(' ')).join(' · ')+' posições.',a:'Priorizar liberação das posições nos corredores mais cheios.'});
-  add({k:'div',cat:QL.pct_itens_com_divergencia>.05?'media':'baixa',h:'Qualidade · conferência',tipo:'regra: divergência > 5%',t:`${nf(QL.itens_com_divergencia_liberado_vs_apontado)} itens com divergência liberado × apontado (${pc(QL.pct_itens_com_divergencia)})`,d:`Pedidos incompletos: ${nf(QL.pedidos_incompletos)} (${pc(QL.pct_pedidos_incompletos)}).`,a:'Cruzar divergências por conferente para achar a origem.'});
-  const ci=EX.tempo_ciclo_emissao_romaneio_dias, ce=EX.tempo_ciclo_emissao_entrega_dias;
-  add({k:'ciclo',cat:'gargalo',h:'Gargalo · fluxo do pedido',tipo:'comparação de etapas',t:`Transporte domina o ciclo: emissão→entrega ${nf(ce.media,1)} d vs emissão→romaneio ${nf(ci.media,1)} d`,d:`Mediana ${nf(ce.mediana,0)} d, p90 ${nf(ce.p90,0)} d até a entrega; romaneio sai em mediana ${nf(ci.mediana,0)} d.`,a:'O gargalo está fora do CD. Acompanhar o prazo por transportadora.'});
-  const ag=DATA.aging_conferentes_mediano;
-  add({k:'aging',cat:'gargalo',h:'Gargalo · conferência',tipo:'fato observado',t:`Aging mediano B2B ${nf(ag.B2B.aging_mediano_dias,1)} d vs B2C ${nf(ag.B2C.aging_mediano_dias,1)} d`,d:`n = ${nf(ag.B2B.n)} itens B2B e ${nf(ag.B2C.n)} B2C.`,a:'Reservar janela de conferência dedicada ao B2B.'});
-  const top=MV.top_operadores_por_volume[0];
-  if(top){const share=top.movimentacoes/MV.total_movimentacoes;
-    if(share>.25)add({k:'conc',cat:'media',h:'Produtividade · carga',tipo:'regra: 1 operador > 25%',t:`${opName(top.operador)} responde por ${pc(share,0)} das movimentações`,d:`${nf(top.movimentacoes)} de ${nf(MV.total_movimentacoes)}; ${MV.operadores_ativos} usuários ativos, média ${nf(MV.media_movimentacoes_por_operador)}.`,a:'Balancear tarefas para reduzir dependência de um operador.'});}
-  const sob=Object.entries(MV.movimentacoes_por_dia).filter(([,v])=>v>MOV_AVG+1.5*MOV_SD);
-  if(sob.length)add({k:'sob',cat:'media',h:'Movimentação · sobrecarga',tipo:'regra: média + 1,5 desvio',t:`${sob.length} dia${sob.length>1?'s':''} de sobrecarga na movimentação`,d:sob.map(([d,v])=>`${dBR(d)} (${nf(v)})`).join(', ')+` · média ${nf(MOV_AVG)}/dia.`,a:'Verificar se coincidem com picos de recebimento.'});
-  const avm=AV_BYM[0], ven=AV_BYM.find(m=>m.nome==='VENCIDO');
-  if(avm)add({k:'ava',cat:'media',h:'Avarias',tipo:'fato observado',t:`${nf(AV_TOT.registros)} avarias (${nf(AV_TOT.qtd)} un) · principal: ${avm.nome.toLowerCase()} ${avm.registros}`,d:AV_BYM.map(m=>`${m.nome.toLowerCase()} ${m.registros}`).join(' · '),a:ven?`${ven.registros} registros de vencidos: revisar FEFO/validade.`:'Revisar manuseio.'});
-  const par=AR.estoque_potencialmente_parado;
-  if(par.length)add({k:'par',cat:'media',h:'Estoque parado',tipo:'fato observado',t:`${par.length} produtos sem requisição há muito tempo (até ${par[0].dias_desde_ultima_requisicao} dias)`,d:`${AR.produtos_sem_movimentacao_no_periodo.qtd_produtos} produtos sem saída no período (${pc(AR.produtos_sem_movimentacao_no_periodo.pct_do_catalogo_em_estoque)} do catálogo).`,a:'Avaliar liberação dessas posições (descarte, retorno ou ação comercial).'});
-  const ofe=DV.por_ofensor[0];
-  if(ofe&&DV.por_motivo[0])add({k:'dev',cat:'baixa',h:'Devolução',tipo:'fato observado',t:`${nf(DV.total_registros)} devoluções · ofensor ${ofe.ofensor.toLowerCase()} ${pc(ofe.pct_registros,0)}`,d:`Descarte ${pc(DV.taxa_descarte_sobre_qtd_recebida)} da qtd recebida. Motivo principal: ${DV.por_motivo[0].nome.toLowerCase()}.`,a:'Maior parte não é logística; acompanhar os ofensores logística/transporte.'});
-  add({k:'pend',cat:'baixa',h:'Expedição · faturamento',tipo:'fato observado',t:`${nf(EX.pedidos_pendentes_faturamento)} pedidos pendentes de faturamento`,d:`${nf(EX.pedidos_faturados)} faturados de ${nf(EX.pedidos_recebidos)}.`,a:'Checar pendências mais antigas.'});
-  add({k:'invok',cat:'inv',h:'Inventário cíclico',tipo:'fato observado',t:`Acurácia média ${pc(IV.acuracidade_media)} em ${IV.ruas_auditadas} ruas`,d:`${IV.total_auditorias} auditorias · ${nf(IV.total_itens_contados)} itens · ${IV.total_divergencias} divergências.`,a:'Manter o ciclo e reforçar nas ruas abaixo de 97%.'});
-  [['cancelamentos','Cancelamentos'],['retrabalho','Retrabalho'],['taxa_erro_taxa_retrabalho','Taxa de erro/retrabalho']].forEach(([k,n])=>{const q=QL[k];if(q&&q.calculavel===false)add({k:'q'+k,cat:'limite',h:'Limitação · qualidade',tipo:'não calculável',t:`${n}: sem dado na origem`,d:q.motivo,a:'Depende de mudança no sistema de origem.'});});
-  add({k:'cad',cat:'limite',h:'Limitação · movimentação',tipo:'não calculável',t:'Tempo real por movimentação não existe na base',d:MV.tempo_medio_por_movimentacao.motivo,a:'Usamos a cadência entre movimentos como proxy.'});
-  const ord={alta:0,gargalo:1,media:2,inv:3,baixa:4,limite:5};
-  return out.sort((a,b)=>ord[a.cat]-ord[b.cat]);
-}
-const INS=buildInsights();
-function renderInsights(){
-  const cnt=k=>INS.filter(o=>o.cat===k).length;
-  const cats=[['alta','Severidade alta'],['media','Severidade média'],['baixa','Severidade baixa'],['gargalo','Gargalos'],['inv','Inventário'],['limite','Limitações']];
-  $('#cats').innerHTML=cats.map(([k,n])=>`<div style="border-color:${cnt(k)?SEVC[k]:''}">${n}<b style="color:${cnt(k)?SEVC[k]:'var(--muted)'}">${cnt(k)}</b></div>`).join('');
-  $('#insights').innerHTML=INS.map((o,i)=>{const done=S.ack.has(o.k);
-    return `<div class="ins new" style="--c:${SEVC[o.cat]}"><div class="h">${o.h}<span class="cf">${o.tipo}</span></div><div class="t">${o.t}</div><div class="d">${o.d}</div>
-      <div class="a"><span>${o.a}</span><button data-i="${i}" class="${done?'done':''}">${done?'✓ CIENTE':'CIENTE'}</button></div></div>`;}).join('');
-  $('#aiStamp').textContent=`${INS.length} insights · gerado ${GEN.slice(8,10)}/${GEN.slice(5,7)} ${GEN.slice(11,16)}`;
-}
-
-/* ---------- detalhe ---------- */
-function bayProducts(b){
-  const m={};
-  b.pos.forEach(p=>(p[3]||[]).forEach(prod=>{
-    const k=prod.codigo||prod.descricao||'—';
-    const cur=m[k]=m[k]||{cod:prod.codigo,desc:prod.descricao||'',q:0,lotes:new Set(),n:0};
-    cur.q+=prod.quantidade||0;cur.n++;if(prod.lote)cur.lotes.add(prod.lote);
-  }));
-  return Object.values(m).map(v=>({...v,desc:clean(v.desc)})).sort((a,b)=>b.q-a.q);
-}
-function renderDetail(){
-  const el=$('#detail'),o=sel;
-  if(!o){el.classList.remove('show');return;}
-  let h='',kv=[];
-  if(o.kind==='bay'){const c=o.cor,s=st(corOcc(c)),a=ACC[c.corredor];h=`▦ ${o.id}`;
-    const pr=bayProducts(o).slice(0,3);
-    kv=[['Corredor',`${c.corredor} · <b class="${s}">${pc(corOcc(c))}</b> (${c.ocupadas}/${c.operacional})`],
-      ['Este trecho',`${o.occ} ocupadas · ${o.op-o.occ} livres${o.pick?' · '+o.pick+' picking':''}${o.inop-o.pick?' · '+(o.inop-o.pick)+' inop.':''}`],
-      ['Por nível',o.lv.map((v,l)=>`N${l+1} ${v.inop===v.tot?(v.pick===v.tot?'picking':v.pick?'picking/inop':'inop'):v.occ+'/'+(v.tot-v.inop)}`).join(' · ')],
-      ['Acurácia rua',a?`<b class="${accSt(a.acuracidade)}">${pc(a.acuracidade)}</b> · ${a.divergencia} div.`:'não auditada'],
-      ['Top endereços',o.hot.length?o.hot.map(x=>`${x.endereco} ${nf(x.registros)}`).join(' · '):'—'],
-      ...pr.map(p=>[p.cod,`${p.desc.slice(0,22)} · ${nf(p.q)} un`])];}
-  else if(o.kind==='mkt'){const e=MKT_BY[o.end], ag={};(MKTP[o.end]||[]).forEach(x=>{const k=x[0];ag[k]=ag[k]||[x[0],x[1],x[2],x[3],0,x[5]];ag[k][4]+=x[4];});const it=Object.values(ag).sort((a,b)=>b[4]-a[4]), pp=mktParse(o.end);h=`◈ MARKETING ${o.end}`;
-    kv=[['Local',pp?`prateleira ${pp.s} · módulo ${pad(pp.mod)} · posição ${pad(pp.pos)}`:'chão'],['Quantidade',nf(e.quantidade)+' un'],['Produtos',e.produtos_distintos],...it.slice(0,6).map(x=>[x[0],`${clean(x[1]).slice(0,24)} · ${nf(x[4])} un`])];}
-  else if(o.kind==='day'&&o.part==='A10'){const ds=IV.detalhe.filter(d=>d.data===o.day);h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · inventário`;
-    kv=ds.map(d=>[`Rua ${d.rua}`,`${nf(d.total)} itens · ${d.divergencia} div. · ${pc(d.acuracidade,2)}`]);}
-  else if(o.kind==='day'&&o.part==='A9'){const rs=CUBE.indicadores_conferentes.filter(r=>r.dia===o.day);h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · conferentes`;
-    kv=[...IC_AREAS.filter(a=>rs.some(r=>r.area===a)).map(a=>{const x=rs.filter(r=>r.area===a);return [IC_LBL[a],`${nf(sumK(x,'registros'))} reg · ${nk(sumK(x,'qtd'))} un`];}),...Object.entries(groupK(rs,'conferente','registros')).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[nomeOp(k),nf(v)+' reg'])];}
-  else if(o.kind==='day'&&o.part==='A7'){const rs=CUBE.movimentacao.filter(r=>r.dia===o.day);h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · movimentação`;
-    const bt=groupK(rs,'tipo','movimentacoes'), bu=Object.entries(groupK(rs,'usuario','movimentacoes')).sort((a,b)=>b[1]-a[1]);
-    kv=[['Movimentações',nf(sumK(rs,'movimentacoes'))],['Unidades',nf(sumK(rs,'unidades'))],...TP_ORD.filter(t=>bt[t]).map(t=>[TP_LBL[t],nf(bt[t])]),...bu.map(([u,v])=>[opName(u),nf(v)+' mov.'])];}
-  else if(o.kind==='day'&&o.part==='A6'){const t=CUBE.conferentes_totais.filter(r=>r.dia===o.day), cr=a6Rank(CUBE.conferentes.filter(r=>r.dia===o.day));h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · conferência`;
-    kv=[...['B2B','B2C'].map(c=>{const x=t.filter(r=>r.canal===c);return [c,`${nf(sumK(x,'qtd_apontada'))} apontado · ${nf(sumK(x,'itens'))} itens · ${nf(sumK(x,'sem_apontamento'))} sem apont.`];}),...cr.slice(0,5).map(x=>[fmtConf(x.c),nf(x.ap)+' apontado'])];}
-  else if(o.kind==='day'&&o.part==='B4'){const rs=CUBE.devolucao.filter(r=>r.dia===o.day&&(!B4.motivo||r.motivo===B4.motivo));h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · devolução`;
-    kv=rs.length?[['Registros',nf(sumK(rs,'devolucoes'))],['Quantidade',nf(sumK(rs,'qtd'))+' un'],['Ofensores',Object.entries(groupK(rs,'ofensor','devolucoes')).map(([k,v])=>k.toLowerCase()+' '+v).join(' · ')],...Object.entries(groupK(rs,'motivo','devolucoes')).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>[k.toLowerCase(),v+' reg'])]:[['Registros','sem devolução no dia']];}
-  else if(o.kind==='day'&&o.part==='B5'){const rs=CUBE.movimentacao.filter(r=>r.dia===o.day&&(!B5.tipo||r.tipo===B5.tipo));h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · movimentação`;
-    kv=rs.length?[['Movimentações',nf(sumK(rs,'movimentacoes'))],['Unidades',nf(sumK(rs,'unidades'))],...TP_ORD.filter(t=>rs.some(r=>r.tipo===t)).map(t=>[TP_LBL[t],nf(sumK(rs.filter(r=>r.tipo===t),'movimentacoes'))+' mov · '+nk(sumK(rs.filter(r=>r.tipo===t),'unidades'))+' un']),['Operadores',Object.entries(groupK(rs,'usuario','movimentacoes')).sort((a,b)=>b[1]-a[1]).map(([k,v])=>opName(k)+' '+nf(v)).join(' · ')]]:[['Movimentações','sem registro no dia']];}
-  else if(o.kind==='day'&&o.part==='B6'){const rs=CUBE.movimentacao.filter(r=>r.dia===o.day&&(!B6.tipo||r.tipo===B6.tipo)),mine=rs.filter(r=>r.usuario===B6.op),rk=Object.entries(groupK(rs,'usuario',B6.metric)).sort((a,b)=>b[1]-a[1]),i=rk.findIndex(x=>x[0]===B6.op);h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · ${opName(B6.op)}`;
-    kv=[['Movimentações',nf(sumK(mine,'movimentacoes'))],['Unidades',nf(sumK(mine,'unidades'))],...TP_ORD.filter(t=>mine.some(r=>r.tipo===t)).map(t=>[TP_LBL[t],nf(sumK(mine.filter(r=>r.tipo===t),'movimentacoes'))+' mov']),['Posição no dia',i>=0?`${i+1}º de ${rk.length}`:'sem registro'],...rk.map(([u,v])=>[opName(u),b5Fmt(v,B6.metric)])];}
-  else if(o.kind==='day'&&o.part==='B2'){const f=r=>r.dia===o.day&&(B2.canal==='TODOS'||r.canal===B2.canal),rs=CUBE.expedicao.filter(f),ru=RUA.filter(f),e=sumK(rs,'volume'),u=sumK(ru,'volume');h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · expedição${B2.canal!=='TODOS'?' · '+B2.canal:''}`;
-    kv=[['Pedidos',nf(sumK(rs,'pedidos'))],['Faturados',nf(sumK(rs,'faturados'))],['Atrasados',nf(sumK(rs,'atrasados'))],['Volumes emitidos',nf(e)],['Volumes para rua',u?nf(u):'sem registro'],['Por canal',['B2B','B2C'].map(c=>`${c} ${nf(sumK(rs.filter(r=>r.canal===c),'pedidos'))} ped · ${nk(sumK(rs.filter(r=>r.canal===c),'volume'))} vol`).join(' · ')]];}
-  else if(o.kind==='day'&&o.part==='B1'){const rs=CUBE.conferentes.filter(r=>r.dia===o.day&&(B1.canal==='TODOS'||r.canal===B1.canal)),M=B1.metric,mine=rs.filter(r=>r.conferente===B1.conf);h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · ${fmtConf(B1.conf)}`;
-    const rk=Object.entries(groupK(rs,'conferente',M)).sort((a,b)=>b[1]-a[1]),i=rk.findIndex(x=>x[0]===B1.conf);
-    kv=[...['itens','pedidos','qtd_apontada','qtd_liberada'].map(k=>[B1_ML[k],nf(sumK(mine,k))]),['Por canal',Object.entries(groupK(mine,'canal',M)).map(([k,v])=>k+' '+nf(v)).join(' · ')||'—'],['Posição no dia',i>=0?`${i+1}º de ${rk.length}`:'sem registro'],...rk.slice(0,4).map(([c,v])=>[fmtConf(c),nf(v)+' · '+B1_ML[M].toLowerCase()])];}
-  else if(o.kind==='day'&&o.part==='A5'){const rs=CUBE.expedicao.filter(r=>r.dia===o.day);h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · pedidos`;
-    const cs=sumK(rs,'com_status'), bs={};rs.forEach(r=>bs[stKey(r)]=(bs[stKey(r)]||0)+r.pedidos);
-    kv=[['Pedidos',nf(sumK(rs,'pedidos'))],['Faturados',nf(sumK(rs,'faturados'))],['Atrasados',`${nf(sumK(rs,'atrasados'))}${cs?' · '+pc(sumK(rs,'atrasados')/cs)+' dos com status':''}`],['Por canal',Object.entries(groupK(rs,'canal','pedidos')).map(([k,v])=>k+' '+nf(v)).join(' · ')],...ST_ORD.filter(k=>bs[k]).map(k=>[ST_LBL[k],nf(bs[k])])];}
-  else if(o.kind==='day'&&o.part==='A4'){const rs=CUBE.avarias.filter(r=>r.dia===o.day);h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · avarias`;
-    kv=[['Registros',nf(sumK(rs,'registros'))],['Quantidade',nf(sumK(rs,'qtd'))+' un'],...rs.sort((a,b)=>b.registros-a.registros).map(r=>[r.motivo.toLowerCase(),`${r.registros} reg · ${r.qtd} un`])];}
-  else if(o.kind==='day'&&o.part==='A3'){const rs=CUBE.devolucao.filter(r=>r.dia===o.day);h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · devolução`;
-    const bm=Object.entries(groupK(rs,'motivo','devolucoes')).sort((a,b)=>b[1]-a[1]);
-    kv=[['Registros',nf(sumK(rs,'devolucoes'))],['Quantidade',nf(sumK(rs,'qtd'))+' un'],['Ofensores',Object.entries(groupK(rs,'ofensor','devolucoes')).map(([k,v])=>k.toLowerCase()+' '+v).join(' · ')],...bm.slice(0,5).map(([k,v])=>[k.toLowerCase(),v+' reg'])];}
-  else if(o.kind==='day'&&o.part==='A2'){const rs=CUBE.recebimento_terceiros.filter(r=>r.dia===o.day), cf=CUBE.indicadores_conferentes.filter(r=>r.dia===o.day&&r.area==='recebimento_terceiros');h=`▤ ${dBRY(o.day)} · ${wd(o.day)} · terceiros`;
-    kv=[['Registros',nf(sumK(rs,'registros'))],['Quantidade',nf(sumK(rs,'qtd'))+' un'],...rs.map(r=>[r.empresa,`${r.transportadora} · ${r.registros} reg · ${nk(r.qtd)} un`]),['Conferentes',Object.entries(groupK(cf,'conferente','registros')).map(([k,v])=>nomeOp(k)+' '+v).join(' · ')||'—']];}
-  else if(o.kind==='day'){const r=recDay(o.day),e=expDay(o.day);h=`▤ ${dBRY(o.day)} · ${wd(o.day)}`;
-    kv=[['Carretas',r.carretas],['Paletes',nf(r.paletes)],['Qtd enviada',nf(r.qtd)],['Transportadoras',Object.entries(r.transp).map(([k,v])=>k+' '+v).join(' · ')],['Turnos',Object.entries(r.turno).sort().map(([k,v])=>k.replace('° TURNO','º')+' '+v).join(' · ')],['Pedidos no dia',nf(e.pedidos)],['Faturados',nf(e.faturados)],['Vol. p/ rua',e.volume?`${nf(e.rua)} de ${nf(e.volume)} emitidos`:'—']];}
-  else if(o.kind==='dock'){const tr=o.truck;h=`▤ DOCA ${o.id} · ${o.tipo}`;
-    kv=[['Status',tr?STATE_LBL[o.state]:'Livre'],['Carreta',tr?tr.carrier:'—'],[o.tipo==='REC'?'Paletes (média real do dia)':'Carga',tr?`${tr.qty}/${tr.target||'—'}`:'—'],['Observação','Docas ilustrativas: a base não tem doca/horário por carreta']];}
-  else if(o.kind==='fork'){const s=o.src;h=`⚙ ${o.id}`;
-    kv=[['Operador',o.op],['Usuário',o.name],['Tarefa',o.task],['Movimentações (período)',nf(s.movimentacoes)],['Unidades',nk(s.unidades)],['Acima da média',s.acima_da_media?'<b class="ok">sim</b>':'não'],['No dia do replay',RP.playing?(S.movNoData?'sem dado':nf(o.day)+' mov.'):'—']];}
-  else if(o.kind==='truck'){h=`🚚 ${o.carrier}`;kv=[['Tipo',o.tipo==='REC'?'Recebimento (carreta real do dia)':'Expedição (ilustrativo)'],['Paletes',o.target||'—']];}
-  else if(o.kind==='zone'){const z=o.z,i=zoneInfo(z);h=`◈ ${z.name}`;kv=[['Valor',i.v],['Detalhe',i.sub]];
-    if(z.id==='mkt')kv.push(...MK.quantidade_por_categoria.slice(0,4).map(c=>[c.nome.toLowerCase(),nf(c.qtd)+' un']));
-    if(z.id==='ava')kv.push(...AV_BYM.slice(0,4).map(m=>[m.nome.toLowerCase(),`${m.registros} reg · ${m.qtd} un`]));
-    if(z.id==='dev')kv.push(...DV.por_ofensor.slice(0,4).map(m=>[m.ofensor.toLowerCase(),`${m.registros} reg · ${pc(m.pct_registros,0)}`]));
-    if(z.id==='blo')kv.push(...RT.por_empresa.slice(0,4).map(m=>[m.nome,`${m.registros} reg · ${nk(m.qtd)} un`]));}
-  el.innerHTML=`<h3>${h}<span class="x" id="dx">✕</span></h3><div class="kv">${kv.map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join('')}</div>`;
-  if(!el.classList.contains('show'))el.classList.add('show');
-  $('#dx').onclick=()=>select(null);
-}
-function renderTicker(){$('#ticker').innerHTML=S.events.slice(0,8).map(e=>`<span><b>${e.tag}</b>${e.msg}</span>`).join('');}
-
-
-/* =====================================================================
-   Boot / loop -- adaptado do protótipo original: sem as "partes" A/B
-   (essas já existem como abas de verdade no dashboard), só a visão geral
-   com o mapa 3D, docas, frota, estoque, IA e previsões.
-   ===================================================================== */
-$('#speed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=+b.dataset.s;
-  document.querySelectorAll('#speed button').forEach(x=>x.classList.toggle('on',x===b));
-  if(s===0){RP.playing=false;RP.i=DAYS.length-1;}else{if(!RP.playing)RP.i=0;RP.playing=true;RP.spd=s;RP.t=0;}
-  scheduleDay();refresh();});
-function endReplay(){RP.playing=false;RP.i=DAYS.length-1;document.querySelectorAll('#speed button').forEach(x=>x.classList.toggle('on',x.dataset.s==='0'));ev('REPLAY','fim do período · exibindo totais auditados');scheduleDay();refresh();}
-
-/* ---------- filtro De/Até do replay (docas/frota) -- os racks não têm
-   histórico de ocupação por dia, então só o replay respeita esse filtro ---------- */
-function applyDateFilter(){
-  const from=$('#tw-from').value, to=$('#tw-to').value;
-  if(from&&to&&from>to){
-    [$('#tw-from'),$('#tw-to')].forEach(el=>el.style.borderColor='var(--red)');
-    ev('FILTRO','intervalo inválido: "De" é depois de "Até" -- filtro não aplicado');
-    return;
-  }
-  [$('#tw-from'),$('#tw-to')].forEach(el=>el.style.borderColor='');
-  FILT_FROM=from;FILT_TO=to;
-  buildDayState();
-  RP.i=0;RP.t=0;RP.playing=true;RP.spd=3;
-  document.querySelectorAll('#speed button').forEach(x=>x.classList.toggle('on',x.dataset.s==='3'));
-  ev('FILTRO',(from||to)?`replay restrito a ${from?dBR(from):'início'}–${to?dBR(to):'fim'} (${DAYS.length} dia${DAYS.length>1?'s':''})`:'filtro removido · período completo');
-  scheduleDay();refresh();
-}
-{const pmin=MOV0&&MOV0<EXP0?MOV0:EXP0, pmax=MOV1&&MOV1>EXP1?MOV1:EXP1;
-$('#tw-from').setAttribute('min',pmin);$('#tw-from').setAttribute('max',pmax);
-$('#tw-to').setAttribute('min',pmin);$('#tw-to').setAttribute('max',pmax);}
-$('#tw-apply').addEventListener('click',applyDateFilter);
-$('#tw-clear').addEventListener('click',()=>{$('#tw-from').value='';$('#tw-to').value='';applyDateFilter();});
-
-function refresh(){$('#clock').textContent=dBRY(today());if(sel)renderDetail();}
-$('#hdrCap').textContent=nf(AR.capacidade_total_posicoes);
-$('#hdrGen').textContent=`${GEN.slice(8,10)}/${GEN.slice(5,7)} ${GEN.slice(11,16)}`;
-$('#hdrExp').textContent=`${dBR(EXP0)}–${dBR(EXP1)}`;$('#hdrMov').textContent=`${dBR(MOV0)}–${dBR(MOV1)}`;
-ev('SISTEMA','dados auditados carregados · Controle Geral + Ritmo Operacional');
-let last=performance.now(),uiT=0;
-function frame(now){
-  // painel escondido (outra aba ativa) -- não gasta CPU desenhando/simulando à toa
-  const activeEl=document.getElementById('panel-digital_twin');
-  if(!activeEl||!activeEl.classList.contains('active')){last=now;requestAnimationFrame(frame);return;}
-  const dt=Math.min(.1,(now-last)/1000);last=now;tnow+=dt;
-  if(RP.playing){RP.t+=dt;if(RP.t>=RP.spd){RP.t=0;if(RP.i<DAYS.length-1){RP.i++;scheduleDay();refresh();}else endReplay();}}
-  else if(S.dayT>=L_DAY())scheduleDay();
-  stepDocks(dt);stepForks(dt);
-  const all=[...docks.map(d=>d.truck).filter(Boolean),...S.leaving];
-  all.forEach(tr=>{if(!tr.anim)return;tr.anim.t=Math.min(1,tr.anim.t+dt/tr.anim.dur);const u=tr.anim.t<.5?2*tr.anim.t*tr.anim.t:1-Math.pow(-2*tr.anim.t+2,2)/2;
-    if(tr.anim.leave){tr.py=tr.anim.fy+(tr.anim.ty-tr.anim.fy)*u;tr.alpha=1-u;}
-    else{const mid=-24;if(u<.5){const k=u*2;tr.px=tr.anim.fx+(tr.anim.tx-tr.anim.fx)*k;tr.py=tr.anim.fy+(mid-tr.anim.fy)*k;}else{const k=(u-.5)*2;tr.px=tr.anim.tx;tr.py=mid+(tr.anim.ty-mid)*k;}}
-    if(tr.anim.t>=1){if(tr.anim.leave)tr.gone=true;tr.anim=null;}});
-  S.leaving=S.leaving.filter(t=>!t.gone);
-  if(S.yard.length>20)S.yard.splice(0,S.yard.length-20);
-  for(let i=0;i<heat.length;i++)heat[i]*=Math.pow(.6,dt);
-  forks.forEach(f=>{const c=heatCell(f.x,f.y);if(c>=0)heat[c]=Math.min(1.4,heat[c]+dt*.9);});
-  if(orbit)camT.yaw+=dt*.08;
-  const k=Math.min(1,dt*4);for(const p of ['yaw','pitch','zoom','tx','ty'])cam[p]+=(camT[p]-cam[p])*k;
-  if(W>0)render();
-  requestAnimationFrame(frame);
-}
-updateLegend();scheduleDay();refresh();
-requestAnimationFrame(frame);
-setTimeout(()=>{const b=$('#boot');if(b)b.classList.add('off');},900);
-}
-
 
 /* ============================================================ */
 /* Recebimento de terceiros (operador logístico externo) -- log
@@ -7369,10 +5694,10 @@ async function runBuscarEstoque(termo){
    alfabética (FIFO) → alocado, como vem do backend; "alocado" = área →
    endereço (Alocado, ordem natural: G2405 antes de G10101) → lote, pra
    percorrer o galpão na sequência dos endereços. A escolha fica salva no
-   navegador (glp-be-ordem). */
+   navegador (cg-be-ordem). */
 const BE_ORDENS = {lote: 'Lote (FIFO)', alocado: 'Alocado'};
 const BE_BUSCA = {resultados: null, ordem: 'lote'};
-try { const o = localStorage.getItem('glp-be-ordem'); if (BE_ORDENS[o]) BE_BUSCA.ordem = o; } catch (e) {}
+try { const o = localStorage.getItem('cg-be-ordem'); if (BE_ORDENS[o]) BE_BUSCA.ordem = o; } catch (e) {}
 
 function ordenaEnderecos(lista, ordem){
   const areas = Object.keys(BE_AREAS);
@@ -7395,7 +5720,7 @@ function desenhaBuscaEstoque(){
       `<button type="button" data-k="${k}" class="${BE_BUSCA.ordem === k ? 'on' : ''}" aria-pressed="${BE_BUSCA.ordem === k}">${l}</button>`).join('');
     seg.querySelectorAll('button').forEach(b => b.onclick = () => {
       BE_BUSCA.ordem = b.dataset.k;
-      try { localStorage.setItem('glp-be-ordem', BE_BUSCA.ordem); } catch (e) {}
+      try { localStorage.setItem('cg-be-ordem', BE_BUSCA.ordem); } catch (e) {}
       desenhaBuscaEstoque();
     });
   }
@@ -7415,7 +5740,7 @@ function desenhaBuscaEstoque(){
 
 /* Áreas da busca do estoque (ordem e cores fixas). */
 const BE_AREAS = {
-  'GLP':            {label:'GLP',            cor:'#2e86c1'},
+  'PRINCIPAL':            {label:'Principal',            cor:'#2e86c1'},
   'ARM40':          {label:'ARM40',          cor:'#8e44ad'},
   'BLOQUEADOS':     {label:'Bloqueados',     cor:'#c0392b'},
   'ARM40 UNIDADES': {label:'ARM40 unidades', cor:'#d68910'},
@@ -7432,7 +5757,7 @@ function enderecosEstoque(lista, ordem){
   return '<div class="end-list"><table><thead><tr><th>Área</th>' + th('alocado', 'Endereço') + '<th class="num">Qtd.</th>' + th('lote', 'Lote') + '<th>Baixa</th></tr></thead><tbody>'
     + lista.map(e => {
       const a = BE_AREAS[e.area] || {label:e.area, cor:'#888'};
-      const pal = (e.area === 'GLP' || e.area === 'ARM40' || e.area === 'BLOQUEADOS') && e.paletes > 1
+      const pal = (e.area === 'PRINCIPAL' || e.area === 'ARM40' || e.area === 'BLOQUEADOS') && e.paletes > 1
         ? ' <span style="color:var(--ink-soft)">(' + fmtN(e.paletes) + ' pal.)</span>' : '';
       return `<tr><td><span class="be-dot" style="--be-cor:${a.cor}"></span>${esc(a.label)}</td>`
         + `<td class="end">${esc(e.endereco || '—')}</td>`

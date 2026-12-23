@@ -13,7 +13,7 @@
  *                data da NF, a do pedido);
  *   - expedido : pedido com romaneio (carga que saiu), pela data do romaneio;
  *   - aberto   : pedido ainda não faturado (carteira a faturar), pela emissão.
- * `interno` = 1 nos pedidos para a própria BRG Suplementos (intercompany:
+ * `interno` = 1 nos pedidos para a própria empresa (intercompany:
  * transferência entre empresas do grupo, não é venda a cliente) -- a tela
  * deixa incluir ou excluir.
  *
@@ -21,10 +21,14 @@
  * existe cubo de frete -- a tela mostra "não calculável" com o motivo.
  */
 import { linhas, type Linha } from "../dados/tabelas";
+import { lerConfig } from "./config";
 import { agrupar, conta, dia, maximo, soma } from "./grupo";
 
 /** Cliente da própria empresa (venda intercompany). */
-const interno = (p: Linha) => ((p.cliente_nome ?? "").toUpperCase().startsWith("BRG SUPLEMENTOS") ? 1 : 0);
+const interno = (p: Linha) => {
+  const nome = lerConfig().cliente_interno.trim().toUpperCase();
+  return nome && (p.cliente_nome ?? "").toUpperCase().startsWith(nome) ? 1 : 0;
+};
 /** Pedido faturado (FATURADO / FATURADO-PARCIAL) e o dia dele (data da NF; sem NF, a do pedido). */
 const faturado = (p: Linha) => (p.status_pedido ?? "").toUpperCase().startsWith("FATURADO");
 const diaNf = (p: Linha) => dia(p.nf_emissao ?? p.ped_emissao);
@@ -103,10 +107,13 @@ export async function cuboFinClientes() {
   };
 }
 
-/** NF de transferência da fábrica (BRG) para o GLP. */
-export const daFabrica = (r: Linha) => r.data !== null && (r.origem ?? "").toUpperCase() === "BRG" && (r.destino ?? "GLP").toUpperCase() === "GLP";
+/** NF de transferência da fábrica para o CD (códigos em Dados e ajustes). */
+export const daFabrica = (r: Linha) => {
+  const c = lerConfig(), cd = c.codigo_cd.trim().toUpperCase();
+  return r.data !== null && (r.origem ?? "").toUpperCase() === c.codigo_fabrica.trim().toUpperCase() && (r.destino ?? cd).toUpperCase() === cd;
+};
 
-/** Valor das NFs de transferência da fábrica (BRG -> GLP), por dia. */
+/** Valor das NFs de transferência da fábrica (fábrica -> CD), por dia. */
 export async function cuboFinTransferencias() {
   const rows = agrupar(linhas("recebimento_resumo").filter(daFabrica), (r) => ({ dia: r.data }))
     .map(({ d, g }) => ({ ...d, nfs: g.length, com_valor: conta(g, (r) => r.valor_nf !== null), valor: soma(g, "valor_nf"), paletes: soma(g, "qtd_paletes") }));

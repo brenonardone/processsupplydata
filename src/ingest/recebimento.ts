@@ -112,7 +112,7 @@ export function agruparRecebimento(rows: Row[]) {
 }
 
 export async function ingestRecebimentoFromRows(conn: Base, rows: Row[]): Promise<number> {
-  // ME/MP (aba "MP-ME GLP") fora: NF só com ME/MP some inteira, NF mista
+  // ME/MP (aba "MP-ME") fora: NF só com ME/MP some inteira, NF mista
   // fica só com os produtos acabados -- ver ehMaterialMeMp.
   const { carretas, produtosRows, itensRows } = agruparRecebimento(rows.filter((r) => !ehMaterialMeMp(r["CÓDIGO"])));
   // CUMULATIVO (migration 028): a unidade é a NF de transferência -- NF que
@@ -129,7 +129,7 @@ export async function ingestRecebimentoFromRows(conn: Base, rows: Row[]): Promis
 
 /** Junta as linhas de toda aba que tiver a coluna "NFT" -- em vez de
  * depender do nome da(s) aba(s) (que muda de exportação pra exportação:
- * duas abas "CONTROLE DE TRANSF. EG X GLP" + "MP-ME GLP" numa, um extrato
+ * duas abas "CONTROLE DE TRANSF." + "MP-ME" numa, um extrato
  * combinado numa "Planilha1" só em outra), o que importa é a coluna
  * existir; a ordem/nome das outras colunas na planilha não afeta nada,
  * cada valor é lido pelo nome do cabeçalho. Cobre os dois formatos de
@@ -137,7 +137,7 @@ export async function ingestRecebimentoFromRows(conn: Base, rows: Row[]): Promis
  * aba com os dados entra. Descarta linhas sem data/NF -- mesma regra de
  * _unifica_transferencias no clean.py original. */
 export async function ingestRecebimento(conn: Base, buffer: Uint8Array): Promise<number> {
-  // A aba "MP-ME GLP" (matéria-prima / material de embalagem) também tem a
+  // A aba "MP-ME" (matéria-prima / material de embalagem) também tem a
   // coluna NFT, mas não entra em métrica nenhuma -- descartada pelo nome.
   const rows = await loadRowsByAnchor(buffer, "NFT", 10, { comAba: true });
   const filtradas = rows.filter((r) => !ehAbaMpMe(r[ABA_ORIGEM]) && toStringOrNull(r["DATA"]) && toStringOrNull(r["NFT"]));
@@ -198,7 +198,7 @@ function nfTexto(v: unknown): string {
   return typeof v === "number" ? String(Math.trunc(v)) : String(v ?? "").trim();
 }
 
-/** NFs que aparecem SÓ na aba "MP-ME GLP" do mesmo arquivo (carreta só de
+/** NFs que aparecem SÓ na aba "MP-ME" do mesmo arquivo (carreta só de
  * matéria-prima/embalagem) -- saem do resumo em R$ também. NF que tem
  * produto acabado na aba de transferências continua (o valor da NF não
  * vem separado por item, então não dá pra descontar a parte de MP/ME).

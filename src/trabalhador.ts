@@ -13,7 +13,7 @@ const acoes = {
   exemplo: (a: { em: string }) => alterar(() => motor.carregarExemplo(a.em)),
   restaurar: (a: { texto: string }) => alterar(async () => motor.restaurarCopia(a.texto)),
   config: (a: Parameters<typeof motor.salvarConfig>[0]) => alterar(async () => motor.salvarConfig(a)),
-  apagar: () => alterar(async () => { base.tabelas = { config: base.linhas("config") }; }),
+  apagar: () => alterar(async () => { base.tabelas = { config: motor.configPessoal() }; }),
 };
 export type Acoes = typeof acoes;
 

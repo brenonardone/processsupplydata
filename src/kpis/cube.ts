@@ -92,7 +92,7 @@ export async function cuboDestinos() {
   );
 }
 
-/** Carretas da FÁBRICA (origem BRG = Embu-Guaçu) rumo ao GLP, por dia e
+/** Carretas da FÁBRICA rumo ao CD, por dia e
  * turno, a partir do resumo por NF (aba "CONTROLE DE TRANSF - ENVIO"). Uma
  * carreta = um lacre; NF sem lacre conta como uma carreta própria. Terceiros
  * ficam fora (não saem da fábrica). `nfs` e `paletes` entram só como contexto. */
@@ -319,7 +319,7 @@ export async function cuboRecebimentoTerceiros() {
 
 /** Indicadores de Conferentes -- cruza o "CONFERENTE" da Devolução, o
  * "RESPONSÁVEL RECEB." do Recebimento (quem confere na chegada, distinto do
- * "RESPONSÁVEL" que despacha do lado EG) e o conferente já existente em
+ * "RESPONSÁVEL" que despacha do lado da fábrica) e o conferente já existente em
  * Recebimento Terceiros, numa única dimensão (dia x área x conferente) --
  * mesmo padrão de cubo granular das outras áreas, filtrável pela barra de
  * filtro genérica (dimKey='conferente', dimKey2='area'). */

@@ -4,18 +4,19 @@
  * vier dos relatórios:
  *   - "Ana.lima", "Nome.Sobrenome@empresa.com" -> "Ana", "Nome"
  *   - "JOAO OLIVEIRA", "Maria silva", "PEDRO"       -> "Joao", "Maria", "Pedro"
- *   - login do WMS "integral.gabrielrs" (nome + iniciais) -> "Gabriel"
+ *   - login do WMS "empresa.anars" (nome + iniciais) -> "Ana"
  *     (a lista NOMES_COMUNS separa o nome das iniciais grudadas; nome fora
- *     da lista fica o login inteiro, como antes: "integral.xyzk" -> "Xyzk")
+ *     da lista fica o login inteiro, como antes: "empresa.xyzk" -> "Xyzk")
  * Quando duas pessoas da mesma lista caem no mesmo primeiro nome, ganham a
- * inicial do sobrenome ("Rafael L." / "Rafael S.") -- rotulosNomes().
+ * inicial do sobrenome ("Ana L." / "Ana S.") -- rotulosNomes().
  * Antes de agrupar, cada nome cru passa por padronizarNome() (mesma pessoa
  * escrita com outra caixa = um nome só); rotulosNomes/primeiroNome dão só o
  * rótulo exibido.
  */
+import { lerConfig } from "./kpis/config";
 
 // primeiros nomes comuns (sem acento, minúsculos) -- só usada nos logins
-// "integral.<nome><iniciais>", onde o nome e as iniciais vêm grudados
+// "empresa.<nome><iniciais>", onde o nome e as iniciais vêm grudados
 const NOMES_COMUNS = new Set((
   "adao adriana adriano adriel agata agatha aline alessandra alessandro alex alexandre alice alisson amanda ana anderson andre andrea andreia andressa " +
   "angela angelica anselmo antonio aparecida ariane arthur artur augusto aurea barbara beatriz benedito bernardo bianca brenda breno " +
@@ -49,16 +50,17 @@ export function partesNome(bruto: unknown): Partes {
   const so = (primeiro: string): Partes => ({ primeiro, sobrenomes: [], iniciais: "" });
   if (!s) return so("—");
   if (NAO_PESSOA.test(s)) return so(cap(s));
-  if (/^integral\s*medica$/i.test(s)) return so("IntegralMedica");
-  const login = /^integral\./i.test(s);
-  const tokens = s.replace(/^integral\./i, "").replace(/@.*$/, "").split(/[\s._-]+/).filter(Boolean);
+  // prefixo que o WMS põe antes do nome no login (ex.: "empresa."), de Dados e ajustes
+  const prefixo = lerConfig().prefixo_login.trim().toLowerCase();
+  const login = prefixo !== "" && s.toLowerCase().startsWith(prefixo);
+  const tokens = (login ? s.slice(prefixo.length) : s).replace(/@.*$/, "").split(/[\s._-]+/).filter(Boolean);
   if (!tokens.length) return so(cap(s));
   if (tokens.length > 1) {
     return { primeiro: cap(tokens[0]!), sobrenomes: tokens.slice(1).filter((t) => !PARTICULAS.has(t.toLowerCase())), iniciais: "" };
   }
   const t = tokens[0]!.toLocaleLowerCase("pt-BR");
   if (login && !NOMES_COMUNS.has(t)) {
-    // "gabrielrs" -> "gabriel" + "RS": o nome conhecido mais longo, sobrando 1 a 3 letras de iniciais
+    // "anars" -> "ana" + "RS": o nome conhecido mais longo, sobrando 1 a 3 letras de iniciais
     for (let k = t.length - 1; k >= Math.max(2, t.length - 3); k--) {
       if (NOMES_COMUNS.has(t.slice(0, k))) return { primeiro: cap(t.slice(0, k)), sobrenomes: [], iniciais: t.slice(k).toUpperCase() };
     }
@@ -67,11 +69,11 @@ export function partesNome(bruto: unknown): Partes {
 }
 
 /** Chave de comparação de um nome: sem diferença de maiúscula/minúscula,
- * acento ou espaços repetidos ("JOHNATA", " johnata ", "Johnatã" -> "johnata"). */
+ * acento ou espaços repetidos ("JOAO", " joao ", "João" -> "joao"). */
 export const chaveNome = (bruto: unknown) =>
   String(bruto ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pt-BR");
 
-/** Forma única de um nome cru, para AGRUPAR: "johnata", "JOHNATA" e
+/** Forma única de um nome cru, para AGRUPAR: "johnata", "JOAO" e
  * "Johnata" viram o mesmo "Johnata" (cada palavra com só a 1ª letra
  * maiúscula, espaços normalizados; logins/e-mails seguem iguais fora a
  * caixa). Variações só de acento caem na primeira forma vista (o MySQL, com
@@ -98,8 +100,8 @@ export const primeiroNome = (bruto: unknown) => partesNome(bruto).primeiro;
 
 /** Rótulo de cada nome cru de UMA lista (um ranking, um filtro): o primeiro
  * nome; se nomes diferentes caem no mesmo primeiro nome, desempata com a
- * inicial do (último) sobrenome -- "Rafael L." / "Rafael S." --, depois com
- * todas as iniciais ("Gabriel RS."), depois com o sobrenome inteiro. */
+ * inicial do (último) sobrenome -- "Ana L." / "Ana S." --, depois com
+ * todas as iniciais ("Ana RS."), depois com o sobrenome inteiro. */
 export function rotulosNomes(nomes: Iterable<unknown>): Record<string, string> {
   const todos = [...new Set([...nomes].filter((n) => n !== null && n !== undefined && String(n).trim() !== "").map(String))];
   // variações só de caixa/acento/espaço ("johnata" / "Johnata") são a mesma

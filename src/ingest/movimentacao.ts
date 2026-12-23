@@ -4,7 +4,7 @@ import { appendRows } from "./dbInsert";
 
 const MOVIMENTOS_COLUMNS = `(data_criacao, data_valor, produto, codigo_produto, quantidade, locacao, usuario, tipo_movimentacao, filial)`;
 
-/** Filial do extrato ("GLP", "ARM 40 ", "BLOQUEADO") -> GLP / ARM40 /
+/** Filial do extrato ("PRINCIPAL", "ARM 40 ", "BLOQUEADO") -> PRINCIPAL / ARM40 /
  * BLOQUEADOS, o mesmo vocabulário das origens do estoque. Valor
  * desconhecido vira texto em maiúsculas sem espaços; vazio, null. */
 export function normalizaFilial(v: unknown): string | null {
@@ -16,7 +16,7 @@ export function normalizaFilial(v: unknown): string | null {
 }
 
 /** Deriva o código normalizado do produto a partir de "Produto" (formato
- * "76785 - NT OMEGA 3 60 CAPS" -> "76785") -- mesma regra de
+ * "12345 - PRODUTO MODELO" -> "12345") -- mesma regra de
  * clean_movimentos no pipeline Python original. */
 function codigoNormalizado(produto: string | null): string | null {
   if (!produto) return null;
@@ -55,7 +55,7 @@ export async function ingestMovimentacaoFromRows(conn: Base, rows: Row[]): Promi
   if (datasValor.length > 0) {
     const minData = datasValor.reduce((a, b) => (a < b ? a : b));
     const maxData = datasValor.reduce((a, b) => (a > b ? a : b));
-    // Só as filiais que vieram no arquivo (GLP não apaga ARM40 nem
+    // Só as filiais que vieram no arquivo (PRINCIPAL não apaga ARM40 nem
     // Bloqueados); linhas antigas sem filial entram sempre. Arquivo sem
     // coluna Filial (nenhuma filial) mantém a regra antiga: período inteiro.
     const filiais = [...new Set(mapped.map((r) => r[8]).filter((f): f is string => typeof f === "string"))];
@@ -70,9 +70,9 @@ export async function ingestMovimentacaoFromRows(conn: Base, rows: Row[]): Promi
 
 export async function ingestMovimentacao(conn: Base, buffer: Uint8Array): Promise<number> {
   // Extrato de uma filial só: aba "Movimentação de estoque" (formato antigo).
-  // Arquivo combinado (abas GLP / ARM40 / Bloqueados, uma por filial): junta
+  // Arquivo combinado (abas PRINCIPAL / ARM40 / Bloqueados, uma por filial): junta
   // TODAS as abas que tiverem a coluna "Movimentação" -- antes só a primeira
-  // (GLP) era lida e ARM40/Bloqueados ficavam de fora sem aviso. A filial de
+  // (PRINCIPAL) era lida e ARM40/Bloqueados ficavam de fora sem aviso. A filial de
   // cada linha vem da coluna "Filial" (ver normalizaFilial).
   const names = await listSheetNames(buffer);
   const rows = resolveSheetName(names, "Movimentação de estoque")

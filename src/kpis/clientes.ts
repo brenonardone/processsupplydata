@@ -11,8 +11,8 @@ const LIGACOES = new Set(["DE", "DA", "DO", "DAS", "DOS", "E"]);
 /** Chave de cruzamento entre planilhas por NOME do cliente (a planilha de
  * devolução não traz o código do cliente; o NF/NFD dela é o da nota do cliente,
  * não o nosso). Sem acento/pontuação, sem sufixo societário (LTDA, S.A., ME…),
- * sem ligações (DE/DA/DO/E) e com plural simples tirado — assim "WMS
- * SUPERMERCADOS DO BRASIL LTDA." e "WMS SUPERMERCADO DO BRASIL LTDA" casam. */
+ * sem ligações (DE/DA/DO/E) e com plural simples tirado — assim "LOJA MODELO
+ * SUPERMERCADOS DO BRASIL LTDA." e "LOJA MODELO SUPERMERCADO DO BRASIL LTDA" casam. */
 export function chaveCliente(nome: string | null | undefined): string {
   if (!nome) return "";
   const base = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase()

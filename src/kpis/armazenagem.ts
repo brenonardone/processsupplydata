@@ -42,29 +42,29 @@ export async function kpiArmazenagem() {
     porCorredor.set(key, cur);
   }
   // Origem do palete em cada posição ocupada (operacional): cruza
-  // capacidade.posicao com estoque.alocado. Origem vazia = GLP (linhas
+  // capacidade.posicao com estoque.alocado. Origem vazia = PRINCIPAL (linhas
   // antigas, mesma regra da busca do estoque), e posição marcada como
   // ocupada na capacidade sem palete no relatório de estoque também conta
-  // como GLP -- assim a coluna sempre soma a taxa de ocupação. Se uma
+  // como PRINCIPAL -- assim a coluna sempre soma a taxa de ocupação. Se uma
   // posição tiver paletes de mais de uma origem (não acontece na prática),
   // vale a primeira em ordem alfabética.
   const origemPorAlocado = new Map<string, string>();
   for (const e of estoqueRows) {
     if (e.alocado === null) continue;
-    const o = e.origem === "ARM40" || e.origem === "BLOQUEADOS" ? e.origem : "GLP";
+    const o = e.origem === "ARM40" || e.origem === "BLOQUEADOS" ? e.origem : "PRINCIPAL";
     const k = chave(e.alocado), atual = origemPorAlocado.get(k);
     if (atual === undefined || o < atual) origemPorAlocado.set(k, o);
   }
   const origemRows = agrupar(capacidade.filter((c) => c.ocupado && !c.inoperante),
-    (c) => ({ corredor: c.corredor, origem: (c.posicao !== null && origemPorAlocado.get(chave(c.posicao))) || "GLP" })).map(({ d, g }) => ({ ...d, n: g.length }));
-  const origemPorCorredor = new Map<string, { glp: number; arm40: number; bloqueados: number }>();
+    (c) => ({ corredor: c.corredor, origem: (c.posicao !== null && origemPorAlocado.get(chave(c.posicao))) || "PRINCIPAL" })).map(({ d, g }) => ({ ...d, n: g.length }));
+  const origemPorCorredor = new Map<string, { principal: number; arm40: number; bloqueados: number }>();
   for (const r of origemRows) {
     const key = r.corredor ?? "—";
-    const cur = origemPorCorredor.get(key) ?? { glp: 0, arm40: 0, bloqueados: 0 };
+    const cur = origemPorCorredor.get(key) ?? { principal: 0, arm40: 0, bloqueados: 0 };
     const n = Number(r.n ?? 0);
     if (r.origem === "ARM40") cur.arm40 += n;
     else if (r.origem === "BLOQUEADOS") cur.bloqueados += n;
-    else cur.glp += n;
+    else cur.principal += n;
     origemPorCorredor.set(key, cur);
   }
 
@@ -77,7 +77,7 @@ export async function kpiArmazenagem() {
         operacional,
         ocupadas: v.ocupado,
         taxa_ocupacao: operacional ? v.ocupado / operacional : null,
-        por_origem: origemPorCorredor.get(corredor) ?? { glp: 0, arm40: 0, bloqueados: 0 },
+        por_origem: origemPorCorredor.get(corredor) ?? { principal: 0, arm40: 0, bloqueados: 0 },
       };
     })
     .sort((a, b) => (b.taxa_ocupacao ?? 0) - (a.taxa_ocupacao ?? 0));

@@ -1,4 +1,4 @@
-# Controle Geral GLP
+# Controle Geral
 
 Painel de indicadores de armazém que roda inteiro no navegador: sem servidor e sem banco de dados. As planilhas são lidas no próprio aparelho e ficam salvas só naquele navegador.
 
@@ -7,7 +7,7 @@ Painel de indicadores de armazém que roda inteiro no navegador: sem servidor e 
 ```text
 .
 ├── index.html              página inicial do app
-├── public/paginas/         painéis (Controle Geral, Ritmo Operacional e galpão 3D)
+├── public/paginas/         painéis (Controle Geral e Ritmo Operacional)
 ├── src/
 │   ├── main.ts             telas e navegação
 │   ├── estilo.css          visual do app

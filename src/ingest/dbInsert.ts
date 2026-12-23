@@ -6,7 +6,7 @@ export async function replaceAll(b: Base, tabela: string, colunas: string, rows:
   return b.inserir(tabela, colunas, rows);
 }
 
-/** Substitui só a fatia de uma origem (ex.: estoque GLP/ARM40/BLOQUEADOS). */
+/** Substitui só a fatia de uma origem (ex.: estoque PRINCIPAL/ARM40/BLOQUEADOS). */
 export async function replaceOrigem(b: Base, tabela: string, colunas: string, rows: unknown[][], origem: string): Promise<number> {
   b.apagar(tabela, (l) => l.origem === origem);
   return b.inserir(tabela, colunas, rows);
