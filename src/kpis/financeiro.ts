@@ -25,13 +25,13 @@ import { lerConfig } from "./config";
 import { agrupar, conta, dia, maximo, soma } from "./grupo";
 
 /** Cliente da própria empresa (venda intercompany). */
-const interno = (p: Linha) => {
+export const interno = (p: Linha) => {
   const nome = lerConfig().cliente_interno.trim().toUpperCase();
   return nome && (p.cliente_nome ?? "").toUpperCase().startsWith(nome) ? 1 : 0;
 };
 /** Pedido faturado (FATURADO / FATURADO-PARCIAL) e o dia dele (data da NF; sem NF, a do pedido). */
-const faturado = (p: Linha) => (p.status_pedido ?? "").toUpperCase().startsWith("FATURADO");
-const diaNf = (p: Linha) => dia(p.nf_emissao ?? p.ped_emissao);
+export const faturado = (p: Linha) => (p.status_pedido ?? "").toUpperCase().startsWith("FATURADO");
+export const diaNf = (p: Linha) => dia(p.nf_emissao ?? p.ped_emissao);
 const ouPadrao = (v: string | null, padrao: string) => (v ?? "").trim() || padrao;
 
 const n = (v: unknown) => Number(v ?? 0);

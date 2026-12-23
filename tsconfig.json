@@ -12,6 +12,7 @@
       "vite/client"
     ],
     "strict": true,
+    "jsx": "react-jsx",
     "noUnusedLocals": true,
     "skipLibCheck": true,
     "noEmit": true

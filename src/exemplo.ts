@@ -68,9 +68,9 @@ export function gerarExemplo(dias = 45, fim = Date.UTC(2026, 10, 30)): Planilhas
       const n = int(2, 5); let pal = 0;
       for (let j = 0; j < n; j++) {
         const p = um(produtos), np = int(2, 6); pal += np;
-        rec.push({ NFT: nf, DATA: data(d), TURNO: turno, PLACA: placa, MOTORISTA: `Motorista ${int(1, 4)}`, TRANSPORTADORA: transp, "HORA SAIDA": h, "CÓDIGO": p.cod, "DESCRIÇÃO": p.desc, "QTD. ENVIADA": np * p.palete, "QTDA RECEB.": np * p.palete, PALETE: np, LACRE: lacre, "RESPONSÁVEL": "Expedição EG", "RESPONSÁVEL RECEB.": um(conferentes) });
+        rec.push({ NFT: nf, DATA: data(d), TURNO: turno, PLACA: placa, MOTORISTA: `Motorista ${int(1, 4)}`, TRANSPORTADORA: transp, "HORA SAIDA": h, "CÓDIGO": p.cod, "DESCRIÇÃO": p.desc, "QTD. ENVIADA": np * p.palete, "QTDA RECEB.": np * p.palete, PALETE: np, LACRE: lacre, "RESPONSÁVEL": "Expedição", "RESPONSÁVEL RECEB.": um(conferentes) });
       }
-      resumo.push({ "N° NF": nf, DATA: data(d), ORIGEM: "FABRICA", DESTINO: "CD", VEICULO: "CARRETA", TURNO: turno, PLACA: placa, MOTORISTA: "Motorista 1", "TOTAL R$ NF": int(80000, 420000), "QTD PALETES": pal, LACRE: lacre, "RESPONSÁVEL": "Expedição EG" });
+      resumo.push({ "N° NF": nf, DATA: data(d), ORIGEM: "FABRICA", DESTINO: "CD", VEICULO: "CARRETA", TURNO: turno, PLACA: placa, MOTORISTA: "Motorista 1", "TOTAL R$ NF": int(80000, 420000), "QTD PALETES": pal, LACRE: lacre, "RESPONSÁVEL": "Expedição" });
     }
     for (let k = 0; k < int(0, 4); k++) {
       const p = um(produtos), q = int(1, 60);
@@ -96,6 +96,17 @@ export function gerarExemplo(dias = 45, fim = Date.UTC(2026, 10, 30)): Planilhas
   for (let i = 0; i < 60; i++) mkt.push({ "Data entrada": data(soma(hojeEst, -int(1, 90))), "Código": `MK${1000 + i}`, "Descrição": `${um(["CAMISETA", "SACOLA", "DISPLAY", "COQUETELEIRA", "BANNER"])} MODELO ${i + 1}`, Categoria: um(["VESTUARIO", "PDV", "BRINDE"]), Marca: um(["MARCA A", "MARCA B"]), Quantidade: int(5, 900), "Endereço Prat.": i % 15 === 14 ? null : `${um(["A", "B", "C"])}${p2(int(1, 8))}${p2(int(1, 4))}`, NF: String(int(1000, 9999)) });
   for (let i = 0; i < 40; i++) { const p = um(produtos); arm.push({ CAIXA: String(1 + (i % 14)), "CÓDIGO": p.cod, "DESCRIÇÃO": p.desc, LOTE: `0${int(80000, 89999)}`, VALIDADE: data(soma(hojeEst, int(-30, 400))), QUANTIDADE: int(3, 90), DATA: data(soma(hojeEst, -int(1, 60))), OBS: null }); }
 
+  // Marketing App: relatórios de endereços, saldo e movimentos; medidas; e a ficha de paletização
+  const mktEnd: Row[] = [], mktSaldo: Row[] = [], mktMov: Row[] = [], mktMed: Row[] = [];
+  for (const [i, m] of mkt.entries()) {
+    const q = Number(m["Quantidade"]), item = { "Código": m["Código"], "Descrição": m["Descrição"] }, onde = i % 15 === 14 ? null : i % 7 === 6 ? `CF${p2(i)}` : i % 6 === 5 ? `CHÃO ${p2(int(1, 12))}` : m["Endereço Prat."];
+    if (onde) mktEnd.push({ "Endereço": onde, WMS: null, ...item, Quantidade: q });
+    mktSaldo.push({ ...item, Categoria: m["Categoria"], "Saldo Atual": i % 11 === 10 ? q + 3 : q, Status: "Ativo" });
+    mktMed.push({ "Código": m["Código"], "Peso (g)": int(20, 900), "Altura (cm)": int(2, 40), "Largura (cm)": int(5, 30), "Comprimento (cm)": int(5, 45) });
+    for (let k = 0; k < 3; k++) mktMov.push({ Data: data(soma(hojeEst, -int(0, dias))), Tipo: k ? "Saída" : "Entrada", ...item, Quantidade: int(1, 40), Documento: String(int(1000, 9999)), "Endereço": onde });
+  }
+  const fichas: Row[] = produtos.map((p, i) => { const camadas = um([4, 5, 6]); return { "Código": p.cod, "Un/caixa": p.cx, Lastro: Math.max(4, Math.round(p.palete / p.cx / camadas)), Camadas: camadas, Picking: `${"ABCD"[i % 4]}${p2(i % 6 + 1)}01` }; });
+
   return [
     { kind: "expedicao_pedidos", aba: "Planilha1", rows: pedidos },
     { kind: "expedicao_itens", aba: "Planilha1", rows: itens },
@@ -108,6 +119,11 @@ export function gerarExemplo(dias = 45, fim = Date.UTC(2026, 10, 30)): Planilhas
     { kind: "armazenagem_capacidade", aba: "Capacidade", rows: cap },
     ...(["PRINCIPAL", "ARM40", "BLOQUEADOS"] as const).map((o) => ({ kind: "armazenagem_estoque" as const, aba: o, rows: est.filter((e) => e["AREA"] === o) })),
     { kind: "estoque_marketing", aba: "Mk - Mkt", rows: mkt },
+    { kind: "mkt_enderecos", aba: "Endereços", rows: mktEnd },
+    { kind: "mkt_estoque_atual", aba: "Estoque atual", rows: mktSaldo },
+    { kind: "mkt_movimentos", aba: "Movimentos", rows: mktMov },
+    { kind: "mkt_medidas", aba: "Medidas", rows: mktMed },
+    { kind: "fichas_palete", aba: "Fichas", rows: fichas },
     { kind: "arm40_unidades", aba: "BASE", rows: arm },
     { kind: "inventario_ciclico", aba: "BASE", rows: inv },
     { kind: "condicoes_ambientais", aba: "", rows: cond },

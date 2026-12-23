@@ -1,5 +1,6 @@
 import "./estilo.css";
 import { UPLOAD_KINDS, type UploadKind } from "./ingest/registry";
+import type { Pedido } from "./api";
 import type { Resumo } from "./motor";
 import type { Acoes } from "./trabalhador";
 
@@ -15,6 +16,16 @@ worker.onerror = () => { for (const p of espera.values()) p.erro(new Error("O ap
 function pedir<A extends keyof Acoes>(acao: A, arg?: Parameters<Acoes[A]>[0], transferir: Transferable[] = []): Promise<Awaited<ReturnType<Acoes[A]>>> {
   return new Promise((ok, erro) => { espera.set(++seq, { ok, erro }); worker.postMessage({ id: seq, acao, arg }, transferir); });
 }
+
+/** Atende as páginas dos painéis (public/paginas/ponte.js) e atualiza o resumo depois de cada gravação. */
+Object.assign(window, {
+  __API__: async (p: Omit<Pedido, "site">) => {
+    const r = await pedir("api", { ...p, site: new URL(".", location.href).href }, p.arquivo ? [p.arquivo.dados] : []);
+    if (p.metodo !== "GET" && r.status < 400) { R = await pedir("resumo"); rodape(); }
+    return r;
+  },
+  __AVISO__: (msg: string) => toast(msg, true),
+});
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
 const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -36,18 +47,23 @@ function toast(msg: string, erro = false) {
 const GRUPOS: { titulo: string; tipos: UploadKind[] }[] = [
   { titulo: "Expedição", tipos: ["expedicao_pedidos", "expedicao_itens"] },
   { titulo: "Recebimento", tipos: ["recebimento", "recebimento_resumo", "recebimento_terceiros"] },
-  { titulo: "Armazenagem", tipos: ["armazenagem_capacidade", "armazenagem_estoque", "arm40_unidades", "estoque_marketing", "movimentacao"] },
+  { titulo: "Armazenagem", tipos: ["armazenagem_capacidade", "armazenagem_estoque", "fichas_palete", "arm40_unidades", "estoque_marketing", "movimentacao"] },
+  { titulo: "Marketing App", tipos: ["mkt_enderecos", "mkt_estoque_atual", "mkt_movimentos", "mkt_medidas"] },
   { titulo: "Devolução e avarias", tipos: ["devolucao", "avarias"] },
   { titulo: "Controles", tipos: ["inventario_ciclico", "condicoes_ambientais"] },
 ];
-const TELAS = ["inicio", "controle", "ritmo", "uploads", "ajustes"] as const;
+const TELAS = ["inicio", "controle", "ritmo", "resumo", "telemetria", "admin", "uploads", "ajustes"] as const;
 type Tela = (typeof TELAS)[number];
-/** Abas do Controle Geral que funcionam sem servidor. */
-const ABAS = ["recebimento", "recebimento_terceiros", "armazenagem", "estoque_marketing", "arm40_unidades", "movimentacao", "devolucao", "dev_cruzamento",
-  "avarias", "expedicao", "transp_b2b", "transp_destinos", "transp_km", "clientes_servico", "financeiro", "conferentes", "indicadores_conferentes", "inventario_ciclico", "condicoes_ambientais"];
+/** Painéis: páginas próprias, abertas num quadro que conversa com o app pela ponte. */
+const PAINEIS: Partial<Record<Tela, { titulo: string; url: (aba: string) => string }>> = {
+  controle: { titulo: "Controle Geral", url: (aba) => `paginas/dashboard.html${aba ? `#${encodeURIComponent(aba)}` : ""}` },
+  ritmo: { titulo: "Ritmo Operacional", url: () => "paginas/ritmo.html" },
+  resumo: { titulo: "Resumo", url: () => "telas.html#/resumo" },
+  telemetria: { titulo: "Telemetria", url: () => "telas.html#/telemetria" },
+  admin: { titulo: "Administração", url: () => "telas.html#/admin" },
+};
 
 let R: Resumo;
-let desenho = 0;
 const view = $("#view");
 
 function cabecalho(titulo: string, texto: string) {
@@ -92,7 +108,7 @@ function telaUploads() {
 }
 
 function telaAjustes() {
-  const campo = (nome: "codigo_fabrica" | "codigo_cd" | "cliente_interno" | "prefixo_login", rotulo: string, ajuda: string, obrigatorio = false) =>
+  const campo = (nome: "codigo_fabrica" | "codigo_cd" | "cliente_interno" | "prefixo_login" | "nome_usuario", rotulo: string, ajuda: string, obrigatorio = false) =>
     `<label>${rotulo}<input name="${nome}" maxlength="60" autocomplete="off" ${obrigatorio ? "required" : ""} value="${esc(R.config[nome])}"></label>${ajuda ? `<small>${ajuda}</small>` : ""}`;
   view.innerHTML = `<div class="wrap">${cabecalho("Dados e ajustes", "Os dados ficam só neste navegador. Para usar em outro aparelho, baixe a cópia aqui e restaure lá.")}${selo()}
     <div class="cols">
@@ -105,28 +121,25 @@ function telaAjustes() {
         ${campo("codigo_cd", "Código do seu armazém na coluna DESTINO", "", true)}
         ${campo("cliente_interno", "Início do nome da própria empresa em CLI NOME", "Separa as vendas internas no Financeiro. Em branco, não separa.")}
         ${campo("prefixo_login", "Texto antes do nome no login do operador", "Por exemplo, \"empresa.\" em empresa.anasilva.")}
+        ${campo("nome_usuario", "Seu nome", "Assina as contagens feitas neste aparelho.")}
         <div class="acoes"><button class="pri" ${R.exemplo ? "disabled" : ""}>Salvar ajustes</button></div></form>
       <section class="card"><h2>Apagar tudo</h2><p>Remove todas as planilhas carregadas neste navegador. Não dá para desfazer.</p>
         <div class="acoes"><button class="dan" data-acao="apagar" ${R.temDados ? "" : "disabled"}>Apagar dados</button></div></section>
     </div></div>`;
 }
 
-/** Os painéis são as páginas originais, num iframe que recebe os dados prontos. */
-async function telaPainel(qual: "controle" | "ritmo", aba: string, vez: number) {
-  if (!R.temDados) { view.innerHTML = `<div class="wrap">${cabecalho(qual === "controle" ? "Controle Geral" : "Ritmo Operacional", "")}${vazio()}</div>`; return; }
-  view.innerHTML = `<div class="carregando" role="status">Calculando os indicadores…</div>`;
-  const dados: Record<string, unknown> = await pedir(qual);
-  if (vez !== desenho) return; // a pessoa já foi para outra tela
-  (window as any).__PAINEL__ = { dados, abas: qual === "controle" ? ABAS : undefined };
+function telaPainel(tela: Tela, aba: string) {
+  const p = PAINEIS[tela]!;
+  if (!R.temDados && tela !== "admin") { view.innerHTML = `<div class="wrap">${cabecalho(p.titulo, "")}${vazio()}</div>`; return; }
   const f = document.createElement("iframe");
-  f.title = qual === "controle" ? "Controle Geral" : "Ritmo Operacional";
-  f.allow = "fullscreen";
-  f.src = `paginas/${qual === "controle" ? "dashboard" : "ritmo"}.html${aba ? `#${encodeURIComponent(aba)}` : ""}`;
+  f.title = p.titulo;
+  f.allow = "fullscreen; clipboard-write";
+  f.src = p.url(aba);
   view.replaceChildren(f);
 }
+function rodape() { $("#pe").textContent = R.exemplo ? "Dados fictícios de exemplo" : R.temDados ? "Dados salvos neste navegador" : "Sem dados carregados"; }
 
-async function desenhar() {
-  const vez = ++desenho;
+function desenhar() {
   const [t, aba = ""] = decodeURIComponent(location.hash.slice(1)).split("/");
   const tela: Tela = TELAS.includes(t as Tela) ? (t as Tela) : "inicio";
   document.querySelectorAll<HTMLAnchorElement>("#nav a").forEach((a) => {
@@ -134,13 +147,12 @@ async function desenhar() {
     a.classList.toggle("on", on);
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  const painel = tela === "controle" || tela === "ritmo";
-  view.classList.toggle("cheio", painel && R.temDados);
-  $("#pe").textContent = R.exemplo ? "Dados fictícios de exemplo" : R.temDados ? "Dados salvos neste navegador" : "Sem dados carregados";
-  if (painel) await telaPainel(tela, aba, vez).catch((e) => { view.classList.remove("cheio"); view.innerHTML = `<div class="wrap"><section class="card vazio"><h2>Não consegui montar o painel</h2><p>${esc(e.message)}</p></section></div>`; });
-  else ({ inicio: telaInicio, uploads: telaUploads, ajustes: telaAjustes })[tela]();
+  const painel = !!PAINEIS[tela];
+  view.classList.toggle("cheio", painel && (R.temDados || tela === "admin"));
+  rodape();
+  if (painel) telaPainel(tela, aba); else ({ inicio: telaInicio, uploads: telaUploads, ajustes: telaAjustes } as Record<string, () => void>)[tela]!();
 }
-async function recarregar() { R = await pedir("resumo"); await desenhar(); }
+async function recarregar() { R = await pedir("resumo"); desenhar(); }
 
 async function enviar(cartao: HTMLElement, arq: File) {
   const est = cartao.querySelector(".est")!;
@@ -150,9 +162,11 @@ async function enviar(cartao: HTMLElement, arq: File) {
   est.textContent = `Lendo ${arq.name}…`;
   try {
     const dados = await arq.arrayBuffer();
-    const r = await pedir("importar", { kind: cartao.dataset.kind as UploadKind, nome: arq.name, dados, em: agora() }, [dados]);
+    const res = await pedir("api", { metodo: "POST", url: `/api/uploads/${cartao.dataset.kind}`, site: "", arquivo: { nome: arq.name, dados } }, [dados]);
+    const r = res.json as { rowsInserted: number; ignoradas: number; detalhe?: string; error?: string };
+    if (r.error) throw new Error(r.error);
     await recarregar();
-    toast([`${plural(r.linhas, "linha carregada", "linhas carregadas")} de ${arq.name}`, r.detalhe, r.ignoradas ? `${num(r.ignoradas)} ignoradas por serem anteriores à data de início` : ""].filter(Boolean).join(" · "));
+    toast([`${plural(r.rowsInserted, "linha carregada", "linhas carregadas")} de ${arq.name}`, r.detalhe, r.ignoradas ? `${num(r.ignoradas)} ignoradas por serem anteriores à data de início` : ""].filter(Boolean).join(" · "));
   } catch (e) {
     cartao.classList.add("falhou");
     est.textContent = (e as Error).message;
@@ -175,7 +189,7 @@ view.addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = new FormData(e.target as HTMLFormElement), inicio = String(f.get("inicio") ?? ""), txt = (n: string) => String(f.get(n) ?? "").trim();
   try {
-    const saiu = await pedir("config", { km_fabrica_cd: Number(f.get("km")), data_inicio_historico: inicio || null, codigo_fabrica: txt("codigo_fabrica"), codigo_cd: txt("codigo_cd"), cliente_interno: txt("cliente_interno"), prefixo_login: txt("prefixo_login") });
+    const saiu = await pedir("config", { km_fabrica_cd: Number(f.get("km")), data_inicio_historico: inicio || null, codigo_fabrica: txt("codigo_fabrica"), codigo_cd: txt("codigo_cd"), cliente_interno: txt("cliente_interno"), prefixo_login: txt("prefixo_login"), nome_usuario: txt("nome_usuario") });
     await recarregar();
     toast(saiu ? `Ajustes salvos · ${plural(saiu, "registro removido", "registros removidos")}` : "Ajustes salvos");
   } catch (err) { toast((err as Error).message, true); }
@@ -187,7 +201,7 @@ view.addEventListener("click", async (e) => {
   b.disabled = true;
   try {
     if (b.dataset.acao === "exemplo") { await pedir("exemplo", { em: agora() }); await recarregar(); }
-    else if (b.dataset.acao === "apagar") { await pedir("apagar"); await recarregar(); toast("Dados apagados"); }
+    else if (b.dataset.acao === "apagar") { await pedir("apagar"); try { localStorage.removeItem("cg-marketing-app"); } catch { /* nada guardado */ } await recarregar(); toast("Dados apagados"); }
     else if (b.dataset.acao === "copia") {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([await pedir("copia")], { type: "application/json" }));
@@ -208,5 +222,8 @@ for (const ev of ["dragover", "dragleave", "drop"] as const) view.addEventListen
 });
 // soltar um arquivo fora dos cartões não pode tirar a pessoa do app
 for (const ev of ["dragover", "drop"]) window.addEventListener(ev, (e) => e.preventDefault());
-window.addEventListener("hashchange", () => { if (R) void desenhar(); });
+window.addEventListener("hashchange", () => { if (R) desenhar(); });
+const tema = $<HTMLSelectElement>("#tema");
+try { tema.value = localStorage.getItem("cg-theme") ?? "im"; } catch { /* sem armazenamento: fica o padrão */ }
+tema.addEventListener("change", () => { try { localStorage.setItem("cg-theme", tema.value); } catch { toast("Este navegador não deixa guardar o tema.", true); } });
 recarregar().catch((e) => { view.innerHTML = `<div class="wrap"><section class="card vazio"><h2>Não consegui abrir os dados deste navegador</h2><p>${esc(e.message)}</p></section></div>`; });

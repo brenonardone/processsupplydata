@@ -39,6 +39,22 @@ export class Base {
     return valores.length;
   }
 
+  /** Troca campos das linhas que passam no teste (linha nova no lugar da
+   * antiga, para a alteração poder ser desfeita). Devolve quantas mudaram. */
+  atualizar(tabela: string, teste: (l: Linha) => boolean, campos: (l: Linha) => Linha): number {
+    let n = 0;
+    this.tabelas[tabela] = this.linhas(tabela).map((l) => (teste(l) ? (n++, { ...l, ...campos(l) }) : l));
+    return n;
+  }
+
+  /** Próximo número de uma numeração que nunca se repete. */
+  proximo(nome: string): number {
+    const s = { ...this.linhas("numeracao")[0] };
+    s[nome] = (s[nome] ?? 0) + 1;
+    this.tabelas["numeracao"] = [s];
+    return s[nome];
+  }
+
   /** Remove as linhas que passam no teste e devolve quantas saíram. */
   apagar(tabela: string, teste: (l: Linha) => boolean): number {
     const antes = this.linhas(tabela);
