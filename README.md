@@ -32,8 +32,28 @@ Nenhuma thread deixa pergunta pendente: assume a opção mais segura, entrega co
 Regras: entrada só leitura, nunca inventar dados, validar linhas, somas e duplicados antes de entregar.
 
 ## App Controle Geral GLP
-Cópia do código do repositório `Controle_Geral`, na raiz deste: `src/` (telas, React + Vite), `server/` (API, Express), `scripts/` e `docs/`. Documentação completa em `docs/README_CONTROLE_GERAL.md`.
 
-- Sem credenciais nem endereço de servidor: o `.env` não veio e está no `.gitignore`.
-- O código do servidor ainda lê e grava os dados em MySQL.
-- **CI** (`.github/workflows/ci.yml`): em todo push e pull request para a `main`, roda `npm ci`, `npm run typecheck` e `npm run build`. Não usa banco nem secrets.
+Painel do armazém que roda inteiro no navegador: sem servidor, sem banco SQL e sem hospedagem contratada. As telas e as regras de cálculo vieram do Controle Geral; o menu e o visual seguem o Marketing GLP.
+
+- **Dados:** cada pessoa envia as planilhas em *Uploads*. Elas são lidas no aparelho e ficam salvas só naquele navegador. Para levar a outro aparelho, use *Dados e ajustes > Baixar cópia*. Planilha e cópia nunca entram no repositório.
+- **Exemplo:** "Ver com dados de exemplo" abre o app com dados fictícios, apagados no primeiro envio real.
+- **Fora desta versão:** login, buscas de pedido/cliente/produto, telas de contagem de inventário, Resumo, Telemetria e chat.
+
+| Comando | O que faz |
+|---|---|
+| `npm ci` | instala as dependências |
+| `npm run dev` | abre o app para desenvolvimento |
+| `npm run typecheck` | confere os tipos |
+| `npm run conferir` | confere os painéis contra somas feitas direto nas planilhas fictícias |
+| `npm run build` | gera o site em `dist/` |
+
+Código: `src/ingest` (leitura das planilhas), `src/kpis` (cálculos), `src/dados` (base local), `src/main.ts` (telas), `public/paginas` (painéis).
+
+### GitHub Actions
+
+| Workflow | Quando roda | O que faz |
+|---|---|---|
+| `ci.yml` | push e pull request na `main` | `npm ci`, `typecheck`, `conferir` e `build` |
+| `publicar.yml` | só manual | os mesmos passos e publica no GitHub Pages |
+
+Nenhum secret é necessário. Para publicar: em *Settings > Pages*, escolha **GitHub Actions** como origem (uma vez só); depois, *Actions > Publicar site > Run workflow*. O site publicado fica aberto a quem tiver o link (só o app, sem planilhas). Em repositório privado, o Pages exige plano pago.

@@ -40,3 +40,4 @@ demo-saida/
 !/package-lock.json
 !/tsconfig.json
 !/tsconfig.server.json
+!src/dados/
