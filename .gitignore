@@ -28,3 +28,15 @@ posts/
 __pycache__/
 *.pyc
 .venv/
+# App Controle Geral GLP (Node/TypeScript)
+.env
+node_modules/
+dist/
+dist-server/
+dist-export/
+dist-demo/
+demo-saida/
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/tsconfig.server.json

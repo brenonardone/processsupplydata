@@ -30,3 +30,10 @@ Repositório central do projeto Process Supply Data (Filial GLP). Aqui ficam os 
 Nenhuma thread deixa pergunta pendente: assume a opção mais segura, entrega completo e registra a premissa em uma linha no final.
 
 Regras: entrada só leitura, nunca inventar dados, validar linhas, somas e duplicados antes de entregar.
+
+## App Controle Geral GLP
+Cópia do código do repositório `Controle_Geral`, na raiz deste: `src/` (telas, React + Vite), `server/` (API, Express), `scripts/` e `docs/`. Documentação completa em `docs/README_CONTROLE_GERAL.md`.
+
+- Sem credenciais nem endereço de servidor: o `.env` não veio e está no `.gitignore`.
+- O código do servidor ainda lê e grava os dados em MySQL.
+- **CI** (`.github/workflows/ci.yml`): em todo push e pull request para a `main`, roda `npm ci`, `npm run typecheck` e `npm run build`. Não usa banco nem secrets.
