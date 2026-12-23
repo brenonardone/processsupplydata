@@ -91,7 +91,7 @@ export async function loadSheetsStreaming(buffer: Uint8Array, wanted: Map<string
 /** Coluna "escondida" com o nome da aba de origem (`comAba: true`). */
 export const ABA_ORIGEM = "__ABA__";
 
-/** Aba de matéria-prima/material de embalagem do Recebimento ("MP-ME GLP"...):
+/** Aba de matéria-prima/material de embalagem do Recebimento ("MP-ME"...):
  * não entra em métrica nenhuma do dashboard. */
 export function ehAbaMpMe(nome: unknown): boolean {
   return /\bMP\s*-?\s*ME\b|\bME\s*-?\s*MP\b/.test(String(nome ?? "").toUpperCase());
@@ -141,7 +141,7 @@ export async function loadRowsByExactSheet(buffer: Uint8Array, nameCandidates: s
   return aba ? lerAba(p, aba, { anchor, maxScan }) : null;
 }
 
-/** Código de produto pode vir como texto ("609.9810") ou número (76764).
+/** Código de produto pode vir como texto ("123.4567") ou número (12345).
  * Padroniza tudo para string, sem casas decimais artificiais (mesma regra
  * de `_std_code` no clean.py original). */
 export function stdCode(v: unknown): string | null {
@@ -155,7 +155,7 @@ export function stdCode(v: unknown): string | null {
 /** Código de material de embalagem (ME) ou matéria-prima (MP), ex.:
  * "ME3743.3", "MP 1020" -- não é produto acabado e fica FORA do dashboard
  * inteiro: as ingestões descartam essas linhas antes de gravar (a planilha
- * de Recebimento, por exemplo, traz uma aba "MP-ME GLP" junto das
+ * de Recebimento, por exemplo, traz uma aba "MP-ME" junto das
  * transferências, e uma bobina de embalagem em "unidades" distorcia
  * totais, caixas e o Top produtos). Prefixo ME/MP seguido de número,
  * ignorando espaços e maiúsculas. Mesmo critério em SQL na migration 020. */
@@ -301,7 +301,7 @@ export function parseCsvRows(text: string): Row[] {
 
 /** Converte um arquivo .json em linhas objeto -- aceita tanto o formato
  * `{columns: string[], rows: unknown[][]}` (como os extratos exportados
- * direto do Protheus) quanto uma lista de objetos `[{...}, {...}]`. */
+ * direto do ERP) quanto uma lista de objetos `[{...}, {...}]`. */
 export function parseJsonRows(text: string): Row[] {
   const data = JSON.parse(text);
   if (Array.isArray(data)) {

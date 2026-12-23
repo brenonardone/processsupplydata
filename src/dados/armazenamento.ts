@@ -1,7 +1,7 @@
 import type { Linha } from "./tabelas";
 
 /** Guarda a base no IndexedDB deste navegador, uma chave por tabela. */
-const BANCO = "controle-geral-glp", LOJA = "tabelas";
+const BANCO = "controle-geral", LOJA = "tabelas";
 
 function abrir(): Promise<IDBDatabase> {
   return new Promise((ok, erro) => {

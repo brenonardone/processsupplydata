@@ -1,9 +1,0 @@
-const { chromium } = require('playwright');
-const [,, w, nw] = process.argv.map(Number); const FPS = 20, N = 600;
-(async()=>{
-  const b = await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-  const p = await b.newPage({viewport:{width:1920,height:1080}, deviceScaleFactor:2/3});
-  await p.goto('file://'+process.cwd()+'/dout/devolucao_3d.html?rec=1'); await p.waitForTimeout(1500);
-  for (let i=w; i<N; i+=nw){ await p.evaluate(t=>window.__seek(t), i/FPS); await p.screenshot({path:`dframes/f${String(i).padStart(4,'0')}.png`}); }
-  await b.close(); console.log('fim', w);
-})();

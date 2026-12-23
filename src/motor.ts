@@ -4,7 +4,7 @@ import { ingestEstoqueFromRows } from "./ingest/armazenagem";
 import { aplicarCorte } from "./ingest/corte";
 import { UPLOAD_KINDS, runIngestion, runIngestionFromRows, type UploadKind } from "./ingest/registry";
 import { buildDashboardBundle } from "./kpis/bundle";
-import { lerConfig } from "./kpis/config";
+import { CONFIG_PADRAO, lerConfig } from "./kpis/config";
 import { buildCube } from "./kpis/cube";
 import { listarCorredores, mapaDoCorredor } from "./kpis/mapaArmazenagem";
 import { listarEnderecosMarketing, produtosDoEnderecoMarketing } from "./kpis/mapaEstoqueMarketing";
@@ -14,12 +14,21 @@ import { buildRitmoBundle } from "./kpis/ritmoBundle";
  * memória entra, as planilhas somam nela e os painéis saem daqui. */
 export interface Carga { kind: UploadKind; status: "ok"; em: string; arquivo: string; linhas: number }
 export type Config = ReturnType<typeof lerConfig>;
-const VERSAO_COPIA = 1, TIPO_COPIA = "controle-geral-glp";
+const VERSAO_COPIA = 1, TIPO_COPIA = "controle-geral";
+
+/** Como os dados fictícios nomeiam a fábrica, o CD e a própria empresa. */
+const CONFIG_EXEMPLO = { data_inicio_historico: null, codigo_fabrica: "FABRICA", codigo_cd: "CD", cliente_interno: "EMPRESA MODELO", prefixo_login: "empresa." };
+/** Ajustes da pessoa: o exemplo usa os dele e devolve estes quando sai. */
+export function configPessoal(): Linha[] {
+  const app = base.linhas("app")[0];
+  if (!app?.exemplo) return base.linhas("config");
+  return app.config ? [app.config] : [];
+}
 
 const ehExemplo = () => !!base.linhas("app")[0]?.exemplo;
 
 export async function importar(kind: UploadKind, nome: string, dados: Uint8Array, em: string) {
-  if (ehExemplo()) base.tabelas = { config: base.linhas("config") }; // dado real nunca se mistura com o fictício
+  if (ehExemplo()) base.tabelas = { config: configPessoal() }; // dado real nunca se mistura com o fictício
   const r = await runIngestion(kind, base, dados, nome);
   const { linhas, detalhe } = typeof r === "number" ? { linhas: r, detalhe: undefined } : r;
   if (!linhas) throw new Error("Nenhuma linha reconhecida nesta planilha. Confira se é o arquivo certo para este cartão.");
@@ -30,10 +39,10 @@ export async function importar(kind: UploadKind, nome: string, dados: Uint8Array
 
 export async function carregarExemplo(em: string) {
   if (base.linhas("uploads").length && !ehExemplo()) throw new Error("Já existem planilhas carregadas. Apague os dados antes de abrir o exemplo.");
-  base.tabelas = { config: base.linhas("config"), app: [{ exemplo: true }] };
+  base.tabelas = { app: [{ exemplo: true, config: base.linhas("config")[0] ?? null }], config: [{ ...lerConfig(), ...CONFIG_EXEMPLO }] };
   for (const p of gerarExemplo()) {
     const n = p.kind === "armazenagem_estoque"
-      ? await ingestEstoqueFromRows(base, p.rows, p.aba as "GLP" | "ARM40" | "BLOQUEADOS")
+      ? await ingestEstoqueFromRows(base, p.rows, p.aba as "PRINCIPAL" | "ARM40" | "BLOQUEADOS")
       : await runIngestionFromRows(p.kind, base, p.rows);
     const anterior = base.linhas("uploads").at(-1);
     if (anterior?.kind === p.kind) anterior.linhas += n; // estoque: uma planilha, três áreas
@@ -41,9 +50,9 @@ export async function carregarExemplo(em: string) {
   }
 }
 
-export function salvarConfig(c: { km_fabrica_cd: number; data_inicio_historico: string | null }): number {
+export function salvarConfig(c: Omit<Config, "km_fabrica_cd_confirmado">): number {
   if (!(c.km_fabrica_cd > 0 && c.km_fabrica_cd <= 500)) throw new Error("Informe uma distância entre 0,5 e 500 km.");
-  base.tabelas["config"] = [{ ...c, km_fabrica_cd_confirmado: true }];
+  base.tabelas["config"] = [{ ...CONFIG_PADRAO, ...c, km_fabrica_cd_confirmado: true }];
   return aplicarCorte(base, c.data_inicio_historico);
 }
 

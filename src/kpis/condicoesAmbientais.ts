@@ -5,8 +5,8 @@ import { mean, type DateRange } from "./util";
  * medição do relatório original (ver comentário em ingest/condicoesAmbientais.ts
  * sobre por que isso não é extraído do texto da planilha). */
 export const ZONA_LABEL: Record<string, string> = {
-  PA: "Estoque PA (docas 79–88)",
-  MP_ME: "Estoque MP e ME (docas 53–65)",
+  PA: "Estoque PA",
+  MP_ME: "Estoque MP e ME",
 };
 
 export async function kpiCondicoesAmbientais(range: DateRange) {

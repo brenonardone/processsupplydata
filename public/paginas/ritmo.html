@@ -8,7 +8,7 @@
   /* Tema padrão = Clean. Ver bloco de temas Future/Orbital perto do fim
      deste <style> -- mesmo mecanismo do dashboard Controle Geral: só
      custom properties CSS trocadas via data-theme no elemento raiz,
-     compartilhando a mesma chave de localStorage ("glp-theme"), então
+     compartilhando a mesma chave de localStorage ("cg-theme"), então
      escolher o tema em qualquer página do app aplica em todas. */
   :root {
     --paper:#FDFDFC; --surface:#F6F7F9; --surface-2:#EEF1F5; --line:#E3E6EC;
@@ -201,7 +201,7 @@
   [data-theme="orbital"] .tooltip { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 
   /* ============================================================
-     TEMA IM -- cores oficiais da marca IntegralMedica (vermelho
+     TEMA IM -- paleta clara (vermelho
      rgb(230,0,0), preto #221a16, branco #f7f7f7). Tema claro, mesma
      estrutura do Clean (padrão), só troca a paleta.
      ============================================================ */
@@ -597,7 +597,7 @@
       <h4 id="rt-title">Evolução diária — Cargas, Paletes, Unidades e Volumes</h4>
       <div class="chart-meta" id="rt-meta"></div>
       <div class="legend-row lc-legenda">
-        <div class="item"><span class="lc-sw" style="--c:var(--rt-l1)"></span>Recebimento (transferências EG → GLP)</div>
+        <div class="item"><span class="lc-sw" style="--c:var(--rt-l1)"></span>Recebimento (transferências fábrica → CD)</div>
         <div class="item"><span class="lc-sw" style="--c:var(--rt-l2)"></span>Recebimento Terceiros</div>
         <div class="item"><span class="lc-sw" style="--c:var(--rt-l3)"></span>Total (Recebimento + Terceiros)</div>
       </div>
@@ -719,13 +719,13 @@ function setupTheme(){
   }
   // No HTML exportado (window.__EXPORT__) não existe a topbar do app nem
   // localStorage compartilhado pra ler -- sempre abre no tema IM (cores
-  // oficiais da IntegralMedica), fixo.
+  // do tema claro), fixo.
   if (window.__EXPORT__) { apply('im'); return; }
   let saved = 'im';
-  try { saved = localStorage.getItem('glp-theme') || 'im'; } catch (e) {}
+  try { saved = localStorage.getItem('cg-theme') || 'im'; } catch (e) {}
   apply(saved);
   window.addEventListener('storage', (e) => {
-    if (e.key === 'glp-theme') apply(e.newValue);
+    if (e.key === 'cg-theme') apply(e.newValue);
   });
 }
 setupTheme();
@@ -771,14 +771,14 @@ const MOTION = {
     });
   },
   init(){
-    let pref = null; try { pref = localStorage.getItem('glp-motion'); } catch(e){}
+    let pref = null; try { pref = localStorage.getItem('cg-motion'); } catch(e){}
     document.documentElement.dataset.motion = pref === 'off' ? 'off' : 'on';
     const btn = document.getElementById('motion-toggle');
     const paint = () => { btn.textContent = '✦ Animações: ' + (document.documentElement.dataset.motion === 'off' ? 'desligadas' : 'ligadas'); };
     btn.onclick = () => {
       const off = document.documentElement.dataset.motion !== 'off';
       document.documentElement.dataset.motion = off ? 'off' : 'on';
-      try { localStorage.setItem('glp-motion', off ? 'off' : 'on'); } catch(e){}
+      try { localStorage.setItem('cg-motion', off ? 'off' : 'on'); } catch(e){}
       paint(); if (!off) MOTION.enter(document.querySelector('section.panel.active'));
     };
     paint();
@@ -1557,7 +1557,7 @@ function nomeOp(raw){
   if (raw === null || raw === undefined || String(raw).trim() === '') return '—';
   const k = String(raw), m = (DATA && DATA.nomes) || {};
   if (m[k]) return m[k];
-  const t = k.trim().replace(/^integral\./i, '').replace(/@.*$/, '').split(/[\s._-]+/).filter(Boolean)[0] || k.trim();
+  const t = k.trim().replace(DATA.config && DATA.config.prefixo_login ? DATA.config.prefixo_login : '', '').replace(/@.*$/, '').split(/[\s._-]+/).filter(Boolean)[0] || k.trim();
   return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
 }
 const confSel = document.getElementById('c-conferente');
@@ -1865,7 +1865,7 @@ function renderRecebimentoTotal(){
         <tbody>${linhas}${rodape}</tbody></table>`
     : '<div class="note">Nenhum recebimento no periodo escolhido.</div>';
   document.getElementById('rt-nota').textContent =
-    'Recebimento = transferências EG → GLP (uma carreta por NF; unidades = QTD. ENVIADA; paletes reais). Terceiros = NFs de operadores logísticos. ' +
+    'Recebimento = transferências fábrica → CD (uma carreta por NF; unidades = QTD. ENVIADA; paletes reais). Terceiros = NFs de operadores logísticos. ' +
     'Paletes de Terceiros (≈): a planilha não informa palete, então é estimado = unidades ÷ palete padrão do produto (o mais comum no histórico de estoque e de entradas; arredonda pra cima)' +
     (cobertura !== null ? ` — cobre ${fmtN(cobertura*100)}% das unidades de Terceiros do período (produto sem histórico confiável fica de fora).` : '.') +
     ' Caixas = mesma regra do Controle Geral (Qtd.Embalag.); produtos sem fator são estimados pela média un/cx do periodo escolhido, de cada recebimento (≈).';

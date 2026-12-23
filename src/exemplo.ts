@@ -21,7 +21,7 @@ export function gerarExemplo(dias = 45, fim = Date.UTC(2026, 10, 30)): Planilhas
   const clientes = ["LOJA MODELO ALFA LTDA", "SUPLEMENTOS BETA ME", "MERCADO GAMA S.A.", "FARMACIA DELTA LTDA", "ACADEMIA EPSILON", "ATACADO ZETA LTDA", "NUTRI ETA COMERCIO", "EMPORIO TETA LTDA"];
   const transps = ["TRANSPORTADORA NORTE", "RODO EXEMPLO", "EXPRESSO FICTICIO", "LOG MODELO"];
   const conferentes = ["Ana Exemplo", "BRUNO MODELO", "Carla Teste", "diego amostra", "Bruno modelo"];
-  const operadores = ["integral.anaex@exemplo.com", "integral.brunomo@exemplo.com", "integral.carlate@exemplo.com", "integral.diegoam@exemplo.com"];
+  const operadores = ["empresa.anaex@exemplo.com", "empresa.brunomo@exemplo.com", "empresa.carlate@exemplo.com", "empresa.diegoam@exemplo.com"];
   const destinos = [["SP", "SAO PAULO"], ["SP", "CAMPINAS"], ["RJ", "RIO DE JANEIRO"], ["MG", "BELO HORIZONTE"], ["PR", "CURITIBA"], ["BA", "SALVADOR"], ["RS", "PORTO ALEGRE"], ["PE", "RECIFE"]] as const;
 
   const pedidos: Row[] = [], itens: Row[] = [], mov: Row[] = [], rec: Row[] = [], resumo: Row[] = [], dev: Row[] = [], ava: Row[] = [], ter: Row[] = [], inv: Row[] = [], cond: Row[] = [];
@@ -39,7 +39,7 @@ export function gerarExemplo(dias = 45, fim = Date.UTC(2026, 10, 30)): Planilhas
       const entrega = rom && b2b && al() < 0.8 ? soma(rom, int(1, 9)) : null;
       const vol = Math.max(1, Math.round(qtd / 12));
       pedidos.push({
-        PEDIDO: pedido, CLIENTE: b2b ? (interno ? "999" : String(1001 + c)) : "0", LOJA: "01", "CLI NOME": interno ? "BRG SUPLEMENTOS MODELO" : b2b ? clientes[c] : "NAO LOCALIZADO",
+        PEDIDO: pedido, CLIENTE: b2b ? (interno ? "999" : String(1001 + c)) : "0", LOJA: "01", "CLI NOME": interno ? "EMPRESA MODELO LTDA" : b2b ? clientes[c] : "NAO LOCALIZADO",
         "ORIGEM PV": b2b ? um(["..-Manual", "03-WEBTRADE"]) : um(["20-SHOPEE", "21-MERCADO LIVRE", "22-AMAZON"]),
         "STATUS.PEDIDO": faturado ? um(["FATURADO", "FATURADO", "FATURADO-PARCIAL"]) : "LIBERADO",
         "STATUS.ENTREGA": rom ? um(["ENTREGUE", "ENTREGUE", "ENTREGUE COM ATRASO", "EM TRANSPORTE", "EM TRANSPORTE ATRASADO"]) : null, "STATUS.TRANSP": rom ? "ENTREGA REALIZADA" : null,
@@ -61,7 +61,7 @@ export function gerarExemplo(dias = 45, fim = Date.UTC(2026, 10, 30)): Planilhas
     for (let k = 0; k < Math.round(int(50, 90) * ritmo); k++) {
       const p = um(produtos), tipo = um(["STOCKENTRY", "STOCKOUT", "STOCKOUT", "TRANSFERLOCATION_OUT", "TRANSFERLOCATION_ENTRY"]);
       const q = al() < 0.75 ? p.palete : int(20, p.palete);
-      mov.push({ "Data criação": `${data(d)} ${hora()}:${p2(int(0, 59))}`, Produto: `${p.cod} - ${p.desc}`, Quantidade: /OUT/.test(tipo) ? -q : q, Locação: `${um(["A", "B", "C", "D"])}${p2(int(1, 12))}${p2(int(1, 5))}`, Usuário: um(operadores), Movimentação: tipo, Filial: um(["GLP", "GLP", "GLP", "ARM 40"]) });
+      mov.push({ "Data criação": `${data(d)} ${hora()}:${p2(int(0, 59))}`, Produto: `${p.cod} - ${p.desc}`, Quantidade: /OUT/.test(tipo) ? -q : q, Locação: `${um(["A", "B", "C", "D"])}${p2(int(1, 12))}${p2(int(1, 5))}`, Usuário: um(operadores), Movimentação: tipo, Filial: um(["PRINCIPAL", "PRINCIPAL", "PRINCIPAL", "ARM 40"]) });
     }
     for (let k = 0; k < Math.round(int(2, 5) * ritmo); k++) {
       const nf = String(nNfFab++), turno = um(["1º TURNO", "2º TURNO", "3º TURNO"]), placa = `EXE${int(1, 9)}A${p2(int(10, 99))}`, transp = um(["FROTA MODELO", "RODO EXEMPLO"]), h = hora(6, 22), lacre = String(int(100000, 999999));
@@ -70,7 +70,7 @@ export function gerarExemplo(dias = 45, fim = Date.UTC(2026, 10, 30)): Planilhas
         const p = um(produtos), np = int(2, 6); pal += np;
         rec.push({ NFT: nf, DATA: data(d), TURNO: turno, PLACA: placa, MOTORISTA: `Motorista ${int(1, 4)}`, TRANSPORTADORA: transp, "HORA SAIDA": h, "CÓDIGO": p.cod, "DESCRIÇÃO": p.desc, "QTD. ENVIADA": np * p.palete, "QTDA RECEB.": np * p.palete, PALETE: np, LACRE: lacre, "RESPONSÁVEL": "Expedição EG", "RESPONSÁVEL RECEB.": um(conferentes) });
       }
-      resumo.push({ "N° NF": nf, DATA: data(d), ORIGEM: "BRG", DESTINO: "GLP", VEICULO: "CARRETA", TURNO: turno, PLACA: placa, MOTORISTA: "Motorista 1", "TOTAL R$ NF": int(80000, 420000), "QTD PALETES": pal, LACRE: lacre, "RESPONSÁVEL": "Expedição EG" });
+      resumo.push({ "N° NF": nf, DATA: data(d), ORIGEM: "FABRICA", DESTINO: "CD", VEICULO: "CARRETA", TURNO: turno, PLACA: placa, MOTORISTA: "Motorista 1", "TOTAL R$ NF": int(80000, 420000), "QTD PALETES": pal, LACRE: lacre, "RESPONSÁVEL": "Expedição EG" });
     }
     for (let k = 0; k < int(0, 4); k++) {
       const p = um(produtos), q = int(1, 60);
@@ -91,7 +91,7 @@ export function gerarExemplo(dias = 45, fim = Date.UTC(2026, 10, 30)): Planilhas
   for (const c of ["A", "B", "C", "D", "E", "R"]) for (let v = 1; v <= 24; v++) for (let n = 1; n <= 5; n++) {
     const cod = `${c}${p2(v)}${p2(n)}`, inop = n === 1 && v <= 6, ocup = !inop && al() < (c === "E" ? 0.55 : 0.86);
     cap.push({ Corredor: c, Vaga: v, Nivel: n, Codigo: cod, Ocupado: ocup ? 1 : 0, "Inoperante (marque X)": inop ? "X" : null });
-    if (ocup) { const p = um(produtos); est.push({ "Codigo do produto": p.cod, "Descrição": p.desc, Quantidade: al() < 0.8 ? p.palete : int(20, p.palete), "Posição de baixa": `${c}${p2(int(1, 40))}`, "Depósito": "01", "Data Requisição": data(soma(hojeEst, -int(1, 120))), "Data Validade": data(soma(hojeEst, int(30, 500))), Alocado: cod, Lote: `0${int(80000, 89999)}`, "Número Palete": String(palete++), AREA: c === "R" ? "ARM40" : al() < 0.03 ? "BLOQUEADOS" : "GLP" }); }
+    if (ocup) { const p = um(produtos); est.push({ "Codigo do produto": p.cod, "Descrição": p.desc, Quantidade: al() < 0.8 ? p.palete : int(20, p.palete), "Posição de baixa": `${c}${p2(int(1, 40))}`, "Depósito": "01", "Data Requisição": data(soma(hojeEst, -int(1, 120))), "Data Validade": data(soma(hojeEst, int(30, 500))), Alocado: cod, Lote: `0${int(80000, 89999)}`, "Número Palete": String(palete++), AREA: c === "R" ? "ARM40" : al() < 0.03 ? "BLOQUEADOS" : "PRINCIPAL" }); }
   }
   for (let i = 0; i < 60; i++) mkt.push({ "Data entrada": data(soma(hojeEst, -int(1, 90))), "Código": `MK${1000 + i}`, "Descrição": `${um(["CAMISETA", "SACOLA", "DISPLAY", "COQUETELEIRA", "BANNER"])} MODELO ${i + 1}`, Categoria: um(["VESTUARIO", "PDV", "BRINDE"]), Marca: um(["MARCA A", "MARCA B"]), Quantidade: int(5, 900), "Endereço Prat.": i % 15 === 14 ? null : `${um(["A", "B", "C"])}${p2(int(1, 8))}${p2(int(1, 4))}`, NF: String(int(1000, 9999)) });
   for (let i = 0; i < 40; i++) { const p = um(produtos); arm.push({ CAIXA: String(1 + (i % 14)), "CÓDIGO": p.cod, "DESCRIÇÃO": p.desc, LOTE: `0${int(80000, 89999)}`, VALIDADE: data(soma(hojeEst, int(-30, 400))), QUANTIDADE: int(3, 90), DATA: data(soma(hojeEst, -int(1, 60))), OBS: null }); }
@@ -106,7 +106,7 @@ export function gerarExemplo(dias = 45, fim = Date.UTC(2026, 10, 30)): Planilhas
     { kind: "devolucao", aba: "DEVOLUÇÃO", rows: dev },
     { kind: "avarias", aba: "BASE", rows: ava },
     { kind: "armazenagem_capacidade", aba: "Capacidade", rows: cap },
-    ...(["GLP", "ARM40", "BLOQUEADOS"] as const).map((o) => ({ kind: "armazenagem_estoque" as const, aba: o, rows: est.filter((e) => e["AREA"] === o) })),
+    ...(["PRINCIPAL", "ARM40", "BLOQUEADOS"] as const).map((o) => ({ kind: "armazenagem_estoque" as const, aba: o, rows: est.filter((e) => e["AREA"] === o) })),
     { kind: "estoque_marketing", aba: "Mk - Mkt", rows: mkt },
     { kind: "arm40_unidades", aba: "BASE", rows: arm },
     { kind: "inventario_ciclico", aba: "BASE", rows: inv },

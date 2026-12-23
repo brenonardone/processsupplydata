@@ -5,12 +5,12 @@ import { replaceAll, replaceOrigem } from "./dbInsert";
 const CAPACIDADE_COLUMNS = "(corredor, posicao, vaga, nivel, ocupado, inoperante)";
 const ESTOQUE_COLUMNS = "(codigo_produto, descricao, quantidade, posicao_baixa, deposito, data_requisicao, data_validade, alocado, origem, lote, numero_palete)";
 
-/** As 3 fontes de "posições ocupadas" do galpão: GLP é a área principal
+/** As 3 fontes de "posições ocupadas" do galpão: PRINCIPAL é a área principal
  * (relatório original), ARM40 é o armazém drive-in (inclui o corredor R,
  * com profundidade A-D) e BLOQUEADOS é estoque em quarentena/bloqueio --
  * as três usam o mesmo grid físico de corredores da Capacidade, então
  * precisam conviver na mesma tabela `estoque` sem se apagarem entre si. */
-export type EstoqueOrigem = "GLP" | "ARM40" | "BLOQUEADOS";
+export type EstoqueOrigem = "PRINCIPAL" | "ARM40" | "BLOQUEADOS";
 
 /** Fallback pra quando a planilha não traz Vaga/Nivel em colunas próprias
  * (ou o nome da coluna varia entre exportações, ex. "Nível" com acento) --
@@ -55,7 +55,7 @@ export async function ingestCapacidade(conn: Base, buffer: Uint8Array): Promise<
   return ingestCapacidadeFromRows(conn, rows);
 }
 
-export function mapEstoqueRow(r: Row, origem: EstoqueOrigem = "GLP") {
+export function mapEstoqueRow(r: Row, origem: EstoqueOrigem = "PRINCIPAL") {
   return [
     stdCode(r["Codigo do produto"]),
     toStringOrNull(r["Descrição"]),
@@ -71,7 +71,7 @@ export function mapEstoqueRow(r: Row, origem: EstoqueOrigem = "GLP") {
   ];
 }
 
-export async function ingestEstoqueFromRows(conn: Base, rows: Row[], origem: EstoqueOrigem = "GLP"): Promise<number> {
+export async function ingestEstoqueFromRows(conn: Base, rows: Row[], origem: EstoqueOrigem = "PRINCIPAL"): Promise<number> {
   const validas = rows.filter((r) => toStringOrNull(r["Codigo do produto"]) !== null && !ehMaterialMeMp(r["Codigo do produto"]));
   return replaceOrigem(conn, "estoque", ESTOQUE_COLUMNS, validas.map((r) => mapEstoqueRow(r, origem)), origem);
 }
@@ -87,17 +87,17 @@ function normalizarNome(s: string): string {
  * arquivo que o usuário sobe varia entre exportações (ex.: "ARM 40",
  * "Posições Ocupadas ARM40", "Base Bloqueados 09-2026" etc.) -- um nome
  * candidato fixo (como usávamos antes) só bate por sorte. */
-const ORIGEM_PATTERNS: Record<Exclude<EstoqueOrigem, "GLP">, RegExp> = {
+const ORIGEM_PATTERNS: Record<Exclude<EstoqueOrigem, "PRINCIPAL">, RegExp> = {
   ARM40: /arm\s*-?\s*40/,
   BLOQUEADOS: /bloque/,
 };
-const GLP_PATTERN = /\bglp\b|posicoes? ocupadas|posicao ocupada/;
+const PRINCIPAL_PATTERN = /\bprincipal\b|posicoes? ocupadas|posicao ocupada/;
 
 /** Decide qual aba do arquivo é cada origem: primeiro reserva as abas que
- * batem com ARM40/Bloqueados (mais específicas), depois procura GLP nas
- * abas que sobraram -- assim "Posições Ocupadas ARM40" nunca vira GLP só
+ * batem com ARM40/Bloqueados (mais específicas), depois procura PRINCIPAL nas
+ * abas que sobraram -- assim "Posições Ocupadas ARM40" nunca vira PRINCIPAL só
  * por conter "posições ocupadas". Se nada bater com nenhum padrão, devolve
- * vazio (o chamador cai pro comportamento antigo: arquivo inteiro = GLP). */
+ * vazio (o chamador cai pro comportamento antigo: arquivo inteiro = PRINCIPAL). */
 async function resolverAbasPorOrigem(buffer: Uint8Array): Promise<Partial<Record<EstoqueOrigem, string>>> {
   const nomes = await listSheetNames(buffer);
   const usados = new Set<string>();
@@ -110,14 +110,18 @@ async function resolverAbasPorOrigem(buffer: Uint8Array): Promise<Partial<Record
       usados.add(match);
     }
   }
-  const glpMatch = nomes.find((n) => !usados.has(n) && GLP_PATTERN.test(normalizarNome(n)));
-  if (glpMatch) resultado.GLP = glpMatch;
+  const principalMatch = nomes.find((n) => !usados.has(n) && PRINCIPAL_PATTERN.test(normalizarNome(n)));
+  if (principalMatch) resultado.PRINCIPAL = principalMatch;
+  // aba com outro nome qualquer (ex.: a sigla do armazém): vale a primeira que tiver a coluna de estoque
+  else for (const n of nomes) {
+    if (!usados.has(n) && (await loadRowsByExactSheet(buffer, [n], "Codigo do produto"))) { resultado.PRINCIPAL = n; break; }
+  }
 
   return resultado;
 }
 
 /** Um único envio de "Armazenagem — Estoque atual" cobre as 3 áreas do
- * galpão: procura a aba de cada origem (GLP/ARM40/BLOQUEADOS) dentro do
+ * galpão: procura a aba de cada origem (PRINCIPAL/ARM40/BLOQUEADOS) dentro do
  * mesmo arquivo pelo nome (ver `resolverAbasPorOrigem`) e ingere cada uma
  * na sua fatia da tabela `estoque` (sem apagar as outras -- ver
  * `ingestEstoqueFromRows`/migration 015). Uma origem cuja aba não aparece
@@ -125,14 +129,14 @@ async function resolverAbasPorOrigem(buffer: Uint8Array): Promise<Partial<Record
  * "zerou": pode ser só um arquivo antigo, de uma área só). Se nenhuma das
  * 3 abas for identificada (arquivo antigo, só com "Relatório de Posições
  * Ocupadas" sem nome de área), cai pro comportamento anterior: tudo como
- * GLP, pegando a primeira aba com a coluna certa. */
+ * PRINCIPAL, pegando a primeira aba com a coluna certa. */
 export async function ingestEstoque(conn: Base, buffer: Uint8Array): Promise<number> {
   const abas = await resolverAbasPorOrigem(buffer);
   const origens = Object.keys(abas) as EstoqueOrigem[];
 
   if (origens.length === 0) {
     const rows = await loadRowsBySheet(buffer, "Relatório de Posições Ocupadas", "Codigo do produto");
-    const n = await ingestEstoqueFromRows(conn, rows, "GLP");
+    const n = await ingestEstoqueFromRows(conn, rows, "PRINCIPAL");
     if (n === 0) throw new Error('Nenhuma linha de estoque foi lida do arquivo (confira a coluna "Codigo do produto"). O estoque anterior foi mantido.');
     return n;
   }

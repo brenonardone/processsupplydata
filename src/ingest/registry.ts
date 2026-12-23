@@ -36,9 +36,9 @@ export const UPLOAD_KINDS: { kind: UploadKind; label: string; hint: string; repl
   { kind: "expedicao_pedidos", label: "Expedição — Pedidos", hint: "expedicao.xlsx (BASE B2B/BASE B2C) ou o relatório combinado atual (Planilha1, com coluna ORIGEM PV) — cumulativo: pedido que reaparece é atualizado, novo entra, antigos ficam", replace: false },
   { kind: "expedicao_itens", label: "Expedição — Itens de separação", hint: "expedicao.xlsx (PROD B2B/PROD B2C) ou o extrato combinado de conferência (Planilha1) — envie os Pedidos antes para o canal ser identificado — cumulativo: OS que reaparece é atualizada, nova entra, antigas ficam", replace: false },
   { kind: "armazenagem_capacidade", label: "Armazenagem — Capacidade (layout)", hint: "armazenagem.xlsx, aba Capacidade", replace: true },
-  { kind: "armazenagem_estoque", label: "Armazenagem — Estoque atual", hint: "Relatório de Posições Ocupadas (snapshot) — se o arquivo tiver abas separadas por área (GLP/ARM40/Bloqueados), as 3 são lidas e alocadas automaticamente, sem apagar umas às outras", replace: true },
-  { kind: "movimentacao", label: "Movimentação de estoque", hint: "Extrato de movimentação (GLP/ARM40/BLOQUEADOS) — soma ao histórico, mas reenviar um período já existente substitui só aquele período (sem duplicar)", replace: false },
-  { kind: "recebimento", label: "Recebimento — Itens por carreta", hint: "recebimento.xlsm — abas CONTROLE DE TRANSF. EG X GLP e MP-ME GLP (log item-a-item, 1 linha por produto/lote) — cumulativo por NF", replace: false },
+  { kind: "armazenagem_estoque", label: "Armazenagem — Estoque atual", hint: "Relatório de Posições Ocupadas (snapshot) — se o arquivo tiver abas separadas por área (PRINCIPAL/ARM40/Bloqueados), as 3 são lidas e alocadas automaticamente, sem apagar umas às outras", replace: true },
+  { kind: "movimentacao", label: "Movimentação de estoque", hint: "Extrato de movimentação (PRINCIPAL/ARM40/BLOQUEADOS) — soma ao histórico, mas reenviar um período já existente substitui só aquele período (sem duplicar)", replace: false },
+  { kind: "recebimento", label: "Recebimento — Itens por carreta", hint: "recebimento.xlsm — todas as abas com a coluna NFT (log item-a-item, 1 linha por produto/lote) — cumulativo por NF", replace: false },
   { kind: "recebimento_resumo", label: "Recebimento — Resumo por carreta (R$)", hint: "recebimento.xlsm, aba CONTROLE DE TRANSF - ENVIO (1 linha por NF/carreta, com valor total em R$ e qtd de paletes) — cumulativo por NF", replace: false },
   { kind: "devolucao", label: "Devolução", hint: "controle_devolucao.xlsx, aba DEVOLUÇÃO — cumulativo por documento (CD/ANO + NF/NFD)", replace: false },
   { kind: "avarias", label: "Avarias & Vencidos", hint: "avarias.xlsx, aba BASE — cumulativo: os dias do arquivo são substituídos, o resto fica", replace: false },
@@ -63,7 +63,7 @@ export async function runIngestionFromRows(kind: UploadKind, conn: Base, rows: R
     case "armazenagem_capacidade":
       return ingestCapacidadeFromRows(conn, rows);
     case "armazenagem_estoque":
-      return ingestEstoqueFromRows(conn, rows, "GLP");
+      return ingestEstoqueFromRows(conn, rows, "PRINCIPAL");
     case "movimentacao":
       return ingestMovimentacaoFromRows(conn, rows);
     case "recebimento":

@@ -43,7 +43,7 @@ const GRUPOS: { titulo: string; tipos: UploadKind[] }[] = [
 const TELAS = ["inicio", "controle", "ritmo", "uploads", "ajustes"] as const;
 type Tela = (typeof TELAS)[number];
 /** Abas do Controle Geral que funcionam sem servidor. */
-const ABAS = ["recebimento", "recebimento_terceiros", "armazenagem", "estoque_marketing", "arm40_unidades", "movimentacao", "planta_galpao", "devolucao", "dev_cruzamento",
+const ABAS = ["recebimento", "recebimento_terceiros", "armazenagem", "estoque_marketing", "arm40_unidades", "movimentacao", "devolucao", "dev_cruzamento",
   "avarias", "expedicao", "transp_b2b", "transp_destinos", "transp_km", "clientes_servico", "financeiro", "conferentes", "indicadores_conferentes", "inventario_ciclico", "condicoes_ambientais"];
 
 let R: Resumo;
@@ -60,13 +60,13 @@ const vazio = () => `<section class="card vazio"><h2>Nenhuma planilha carregada<
 
 function telaInicio() {
   const n = R.numeros;
-  if (!n) { view.innerHTML = `<div class="wrap">${cabecalho("Controle Geral GLP", "Indicadores do armazém a partir das planilhas da operação.")}${vazio()}</div>`; return; }
+  if (!n) { view.innerHTML = `<div class="wrap">${cabecalho("Controle Geral", "Indicadores do armazém a partir das planilhas da operação.")}${vazio()}</div>`; return; }
   const kpi = (aba: string, tipo: UploadKind[], rotulo: string, valor: string, sub: string) => {
     const tem = tipo.some((t) => R.ultima[t]);
     return `<a class="kpi" href="#controle/${aba}"><span>${rotulo}</span><b>${tem ? valor : "—"}</b><em>${tem ? sub : "planilha não enviada"}</em></a>`;
   };
   view.innerHTML = `<div class="wrap">
-    ${cabecalho("Controle Geral GLP", n.periodo[0] ? `Pedidos emitidos de ${dataBr(n.periodo[0])} a ${dataBr(n.periodo[1])}. Toque num indicador para abrir a área.` : "Toque num indicador para abrir a área.")}
+    ${cabecalho("Controle Geral", n.periodo[0] ? `Pedidos emitidos de ${dataBr(n.periodo[0])} a ${dataBr(n.periodo[1])}. Toque num indicador para abrir a área.` : "Toque num indicador para abrir a área.")}
     ${selo()}
     <section class="kpis" aria-label="Indicadores">
       ${kpi("expedicao", ["expedicao_pedidos"], "Pedidos", num(n.pedidos), `${num(n.faturados)} faturados`)}
@@ -92,14 +92,20 @@ function telaUploads() {
 }
 
 function telaAjustes() {
+  const campo = (nome: "codigo_fabrica" | "codigo_cd" | "cliente_interno" | "prefixo_login", rotulo: string, ajuda: string, obrigatorio = false) =>
+    `<label>${rotulo}<input name="${nome}" maxlength="60" autocomplete="off" ${obrigatorio ? "required" : ""} value="${esc(R.config[nome])}"></label>${ajuda ? `<small>${ajuda}</small>` : ""}`;
   view.innerHTML = `<div class="wrap">${cabecalho("Dados e ajustes", "Os dados ficam só neste navegador. Para usar em outro aparelho, baixe a cópia aqui e restaure lá.")}${selo()}
     <div class="cols">
       <section class="card"><h2>Cópia dos dados</h2><p>Um arquivo com tudo o que foi carregado. Contém dados da operação: guarde em local seguro.</p>
         <div class="acoes"><button data-acao="copia" ${R.temDados ? "" : "disabled"}>Baixar cópia</button><label class="btn">Restaurar cópia<input type="file" id="restaurar" accept=".json" hidden></label></div></section>
-      <form class="card" id="form-config"><h2>Ajustes dos painéis</h2>
+      <form class="card" id="form-config"><h2>Ajustes dos painéis</h2>${R.exemplo ? "<p>Disponível depois que você enviar uma planilha ou apagar o exemplo.</p>" : "<p>Ficam salvos só neste navegador.</p>"}
         <label>Ignorar registros antes de<input type="date" name="inicio" value="${esc(R.config.data_inicio_historico ?? "")}"></label><small>Em branco, usa todo o histórico. Ao salvar, os registros anteriores à data são removidos.</small>
         <label>Distância da fábrica ao CD, só ida (km)<input type="number" name="km" min="0.5" max="500" step="0.5" required value="${R.config.km_fabrica_cd}"></label>
-        <div class="acoes"><button class="pri">Salvar ajustes</button></div></form>
+        ${campo("codigo_fabrica", "Código da fábrica na coluna ORIGEM", "Usado nas carretas, nos km e nas transferências.", true)}
+        ${campo("codigo_cd", "Código do seu armazém na coluna DESTINO", "", true)}
+        ${campo("cliente_interno", "Início do nome da própria empresa em CLI NOME", "Separa as vendas internas no Financeiro. Em branco, não separa.")}
+        ${campo("prefixo_login", "Texto antes do nome no login do operador", "Por exemplo, \"empresa.\" em empresa.anasilva.")}
+        <div class="acoes"><button class="pri" ${R.exemplo ? "disabled" : ""}>Salvar ajustes</button></div></form>
       <section class="card"><h2>Apagar tudo</h2><p>Remove todas as planilhas carregadas neste navegador. Não dá para desfazer.</p>
         <div class="acoes"><button class="dan" data-acao="apagar" ${R.temDados ? "" : "disabled"}>Apagar dados</button></div></section>
     </div></div>`;
@@ -110,7 +116,6 @@ async function telaPainel(qual: "controle" | "ritmo", aba: string, vez: number) 
   if (!R.temDados) { view.innerHTML = `<div class="wrap">${cabecalho(qual === "controle" ? "Controle Geral" : "Ritmo Operacional", "")}${vazio()}</div>`; return; }
   view.innerHTML = `<div class="carregando" role="status">Calculando os indicadores…</div>`;
   const dados: Record<string, unknown> = await pedir(qual);
-  if (qual === "controle") dados.GALPAO_3D = await fetch("paginas/galpao3d.html").then((r) => (r.ok ? r.text() : null)).catch(() => null);
   if (vez !== desenho) return; // a pessoa já foi para outra tela
   (window as any).__PAINEL__ = { dados, abas: qual === "controle" ? ABAS : undefined };
   const f = document.createElement("iframe");
@@ -168,9 +173,9 @@ view.addEventListener("change", async (e) => {
 });
 view.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const f = new FormData(e.target as HTMLFormElement), inicio = String(f.get("inicio") ?? "");
+  const f = new FormData(e.target as HTMLFormElement), inicio = String(f.get("inicio") ?? ""), txt = (n: string) => String(f.get(n) ?? "").trim();
   try {
-    const saiu = await pedir("config", { km_fabrica_cd: Number(f.get("km")), data_inicio_historico: inicio || null });
+    const saiu = await pedir("config", { km_fabrica_cd: Number(f.get("km")), data_inicio_historico: inicio || null, codigo_fabrica: txt("codigo_fabrica"), codigo_cd: txt("codigo_cd"), cliente_interno: txt("cliente_interno"), prefixo_login: txt("prefixo_login") });
     await recarregar();
     toast(saiu ? `Ajustes salvos · ${plural(saiu, "registro removido", "registros removidos")}` : "Ajustes salvos");
   } catch (err) { toast((err as Error).message, true); }
@@ -186,7 +191,7 @@ view.addEventListener("click", async (e) => {
     else if (b.dataset.acao === "copia") {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([await pedir("copia")], { type: "application/json" }));
-      a.download = `controle-geral-glp_${agora().slice(0, 10)}.json`;
+      a.download = `controle-geral_${agora().slice(0, 10)}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     }
