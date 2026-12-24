@@ -260,9 +260,6 @@ const ROTAS: Rota[] = [
 const arquivo = (nome: string, tipo: string, dados: string | Uint8Array, baixar = true) => new RespostaArquivo({ nome, tipo, dados, baixar });
 class RespostaArquivo { constructor(readonly a: Arquivo) {} }
 
-/** Só GET deixa a base como está; o resto grava (ver trabalhador.ts). */
-export const soLeitura = (p: Pedido) => p.metodo === "GET" || p.url === "/api/planilha";
-
 export async function atender(pedido: Pedido): Promise<Resposta> {
   const u = new URL(pedido.url.replace(/^\/api/, "") || "/", "http://app");
   const caminho = u.pathname.replace(/(.)\/$/, "$1");

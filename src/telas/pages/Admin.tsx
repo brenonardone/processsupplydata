@@ -562,7 +562,7 @@ function UsersPanel() {
       {msg && <p className="muted" role="status">{msg}</p>}
       <p className="muted" style={{ maxWidth: 720 }}>
         O nome assina as contagens feitas aqui. Contas com senha, perfis de acesso e o chat entre pessoas não existem nesta versão:
-        eles precisam de um servidor, e este app guarda tudo só neste navegador.
+        eles precisam de um servidor, e este app guarda tudo neste navegador (e no seu GitHub, se a sincronização estiver ligada).
       </p>
     </div>
   );

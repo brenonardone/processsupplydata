@@ -1,3 +1,4 @@
+import { filtrarLocais, type Locais } from "./dados/locais";
 import { base, type Linha } from "./dados/tabelas";
 import { gerarExemplo } from "./exemplo";
 import { ingestEstoqueFromRows } from "./ingest/armazenagem";
@@ -78,12 +79,53 @@ export function salvarConfig(c: Omit<Config, "km_fabrica_cd_confirmado">): numbe
   return aplicarCorte(base, c.data_inicio_historico);
 }
 
-export const exportarCopia = () => JSON.stringify({ tipo: TIPO_COPIA, versao: VERSAO_COPIA, tabelas: base.tabelas });
-export function restaurarCopia(texto: string) {
-  let o: { tipo?: string; versao?: number; tabelas?: Record<string, Linha[]> } | null = null;
+type Tabelas = Record<string, Linha[]>;
+interface Copia { tabelas: Tabelas; local?: Locais; atualizadoEm: string | null }
+
+/** `local`: o que as páginas guardam fora da base (ver dados/locais.ts). */
+export const exportarCopia = (local: Locais = {}, atualizadoEm?: string) =>
+  JSON.stringify({ tipo: TIPO_COPIA, versao: VERSAO_COPIA, ...(atualizadoEm ? { atualizadoEm } : {}), tabelas: base.tabelas, local });
+
+/** Confere e lê uma cópia, venha de arquivo, do GitHub ou da lista do aparelho. */
+export function lerCopia(texto: string): Copia {
+  let o: { tipo?: string; versao?: number; tabelas?: Tabelas; local?: unknown; atualizadoEm?: unknown } | null = null;
   try { o = JSON.parse(texto); } catch { /* tratado abaixo */ }
-  if (o?.tipo !== TIPO_COPIA || o.versao !== VERSAO_COPIA || !o.tabelas) throw new Error("Este arquivo não é uma cópia de dados deste app.");
-  base.tabelas = o.tabelas;
+  const t = o?.tabelas, objeto = (v: unknown) => !!v && typeof v === "object" && !Array.isArray(v);
+  if (o?.tipo !== TIPO_COPIA || o.versao !== VERSAO_COPIA || !objeto(t) || !Object.values(t!).every((l) => Array.isArray(l) && l.every(objeto))) {
+    throw new Error("Este arquivo não é uma cópia de dados deste app.");
+  }
+  const em = typeof o.atualizadoEm === "string" ? new Date(o.atualizadoEm) : null;
+  return { tabelas: t!, local: filtrarLocais(o.local), atualizadoEm: em && !isNaN(+em) ? em.toISOString() : null };
+}
+/** Só entra se os painéis abrirem com ela; quem chama desfaz se der erro. */
+export async function restaurarCopia(texto: string, manterNome = false) {
+  const nome = lerConfig().nome_usuario;
+  base.tabelas = lerCopia(texto).tabelas;
+  if (manterNome && nome) base.tabelas["config"] = [{ ...lerConfig(), nome_usuario: nome }];
+  await resumo();
+}
+
+/** O que há numa versão dos dados: serve para comparar e para a pessoa escolher. */
+export function situacaoDos({ tabelas, local = {} }: Pick<Copia, "tabelas" | "local">) {
+  const cargas = (tabelas["uploads"] ?? []).filter((u) => u.status === "ok");
+  const cheias = Object.keys(tabelas).filter((k) => k !== "app" && tabelas[k]!.length).sort();
+  const exemplo = !!tabelas["app"]?.[0]?.exemplo;
+  const contagens = tabelas["inventario_contagens"]?.length ?? 0;
+  return {
+    exemplo,
+    vazio: exemplo || (!cheias.some((k) => k !== "numeracao" && (k !== "uploads" || cargas.length)) && !Object.keys(local).length),
+    hash: impressao(JSON.stringify([cheias.map((k) => [k, tabelas[k]]), Object.keys(local).sort().map((k) => [k, local[k]])])),
+    descricao: [`${cargas.length} ${cargas.length === 1 ? "planilha enviada" : "planilhas enviadas"}`, cargas.length ? `última em ${cargas.at(-1)!.em.slice(0, 16).replace(/(\d+)-(\d+)-(\d+)/, "$3/$2/$1")}` : "",
+      contagens ? `${contagens} ${contagens === 1 ? "contagem" : "contagens"}` : "", local["cg-marketing-app"] ? "lançamentos do Marketing App" : ""].filter(Boolean).join(" · "),
+  };
+}
+/** Impressão de 53 bits do conteúdo (cyrb53). */
+function impressao(s: string): string {
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return `${s.length}-${(4294967296 * (2097151 & b) + (a >>> 0)).toString(36)}`;
 }
 
 export async function resumo() {
